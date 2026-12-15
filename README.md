@@ -8,6 +8,29 @@ Banda is a native build of Bazel with TruffleStar, Elide’s Starlark runtime. T
 
 Preview 3 is based on Bazel 9.3.3 and runs on Apple silicon, Linux ARM64, and Linux x86-64 (Haswell target). Linux x86-64 also has a fully static musl build.
 
+## Use Banda with Bazelisk
+
+With [Bazelisk](https://github.com/bazelbuild/bazelisk#installation) installed as `bazel`, use these two files at the root of your Bazel workspace. This setup was tested with Bazelisk 1.29.0.
+
+**`.bazelversion`** pins the upstream Bazel version. Keep this file as-is if it already contains the following line.
+
+```text
+9.3.3
+```
+
+**`.bazeliskrc`** selects Banda Preview 3. Set these two keys in the file. Remove any conflicting `BAZELISK_BASE_URL` setting.
+
+```ini
+BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.3
+BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.3/bazel-%v-trufflestar-native-%o-%m
+```
+
+Run `bazel --version` in the workspace. Expect `bazel 9.3.3-trufflestar.3`. If your executable is named `bazelisk`, run `bazelisk --version`.
+
+[Bazelisk’s URL template](https://github.com/bazelbuild/bazelisk/blob/v1.29.0/README.md#where-does-bazelisk-get-bazel-from) fills in the version, OS and architecture. The separate cache keeps stock Bazel 9.3.3 and Banda from sharing a download. When switching previews, update the suffix in both settings. Environment variables can override these files.
+
+The template selects glibc on Linux. For **static Linux x86-64** only, append `-musl` to both the URL and the cache directory. To return to stock Bazel, remove the two Banda settings and keep `.bazelversion`.
+
 ## How fast is Preview 3?
 
 On a small C++ project, the first daemon build took **543 ms with Banda** and **1,933 ms with stock Bazel** on Linux x86-64 with glibc. Repeating the build without edits took **31.5 ms** and **86.5 ms**, respectively. Banda used **9% more peak server memory** on the first build.
