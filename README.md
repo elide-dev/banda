@@ -2,13 +2,21 @@
 
 Banda is a native build of Bazel with TruffleStar, Elide’s Starlark runtime. The Bazel server runs without an installed JVM. Your build can still require a JDK or other toolchains.
 
-**Banda is an experimental preview and remains closed-source.** This repository publishes binaries, release notes, and benchmark results.
+**Banda is an experimental preview and remains closed-source.**
+
+## Install Preview 4
+
+Preview 4 fixes a [Linux crash during Python toolchain setup](https://github.com/elide-dev/banda/issues/1). It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
+
+Open [Software in Elide Cloud](https://console.elide.cloud/software) in a licensed organization. Select Banda `9.3.3-trufflestar.4` for downloads, checksums and setup instructions for `~/.netrc`, Bazelisk and mise.
+
+If you already use Preview 3 with Bazelisk, keep `.bazelversion` at `9.3.3`. Replace the GitHub download URL and cache directory in `.bazeliskrc` with the values from Cloud. Keep credentials in `~/.netrc` and out of your workspace. Verify that `bazel --version` prints `bazel 9.3.3-trufflestar.4`.
+
+[Preview 4 release notes](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4)
+
+## Install public Preview 3 with Bazelisk
 
 [Download Preview 3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.3) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.3.3-trufflestar.3/SHA256SUMS)
-
-Preview 3 is based on Bazel 9.3.3 and runs on Apple silicon, Linux ARM64, and Linux x86-64 (Haswell target). Linux x86-64 also has a fully static musl build.
-
-## Use Banda with Bazelisk
 
 With [Bazelisk](https://github.com/bazelbuild/bazelisk#installation) installed as `bazel`, use these two files at the root of your Bazel workspace. This setup was tested with Bazelisk 1.29.0.
 
@@ -27,7 +35,7 @@ BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-tru
 
 Run `bazel --version` in the workspace. Expect `bazel 9.3.3-trufflestar.3`. If your executable is named `bazelisk`, run `bazelisk --version`.
 
-[Bazelisk’s URL template](https://github.com/bazelbuild/bazelisk/blob/v1.29.0/README.md#where-does-bazelisk-get-bazel-from) fills in the version, OS and architecture. The separate cache keeps stock Bazel 9.3.3 and Banda from sharing a download. When switching previews, update the suffix in both settings. Environment variables can override these files.
+[Bazelisk’s URL template](https://github.com/bazelbuild/bazelisk/blob/v1.29.0/README.md#where-does-bazelisk-get-bazel-from) fills in the version, OS and architecture. The separate cache keeps stock Bazel 9.3.3 and Banda from sharing a download. Environment variables can override these files.
 
 The template selects glibc on Linux. For **static Linux x86-64** only, append `-musl` to both the URL and the cache directory. To return to stock Bazel, remove the two Banda settings and keep `.bazelversion`.
 
