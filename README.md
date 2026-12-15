@@ -8,11 +8,95 @@ Banda is a native build of Bazel with TruffleStar, Elide’s Starlark runtime. T
 
 Preview 4 fixes a [Linux crash during Python toolchain setup](https://github.com/elide-dev/banda/issues/1). It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
 
-Open [Software in Elide Cloud](https://console.elide.cloud/software) in a licensed organization. Select Banda `9.3.3-trufflestar.4` for downloads, checksums and setup instructions for `~/.netrc`, Bazelisk and mise.
+[Preview 4 release notes](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.3.3-trufflestar.4/SHA256SUMS)
 
-If you already use Preview 3 with Bazelisk, keep `.bazelversion` at `9.3.3`. Replace the GitHub download URL and cache directory in `.bazeliskrc` with the values from Cloud. Keep credentials in `~/.netrc` and out of your workspace. Verify that `bazel --version` prints `bazel 9.3.3-trufflestar.4`.
+Open [Software in Elide Cloud](https://console.elide.cloud/software) in a licensed organization and select Banda `9.3.3-trufflestar.4`. Ask a workspace owner or admin to create a key scoped only to `banda:download`. Put the following entry in `~/.netrc`, replace the placeholder with that key, and run `chmod 600 ~/.netrc`. Keep the key out of your repository.
 
-[Preview 4 release notes](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4)
+```text
+machine api.elide.cloud
+  login banda
+  password YOUR_WORKSPACE_API_KEY
+```
+
+Choose one installer. Both should report `bazel 9.3.3-trufflestar.4`.
+
+### Bazelisk
+
+Keep `.bazelversion` at the workspace root pinned to the upstream Bazel version.
+
+```text
+9.3.3
+```
+
+Replace the Preview 3 settings in `.bazeliskrc` with these two lines. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
+
+```ini
+BAZELISK_HOME=~/.cache/bazelisk-banda/licensed-9.3.3-trufflestar.4
+BAZELISK_FORMAT_URL=https://api.elide.cloud/v1/bundles/files/banda/%v-trufflestar.4/%o-%m
+```
+
+Run `bazelisk --version` from the workspace, or `bazel --version` if Bazelisk is installed as `bazel`. The template selects glibc on Linux. For static Linux x86-64, append `-musl` to both values.
+
+### mise
+
+Choose your platform and copy its block into `mise.toml`. Replace any older Banda entry. Leave mise’s netrc support enabled.
+
+<details>
+<summary>macOS on Apple silicon</summary>
+
+```toml
+[tools."http:banda"]
+version = "9.3.3-trufflestar.4"
+url = "https://api.elide.cloud/v1/bundles/files/banda/9.3.3-trufflestar.4/darwin-arm64"
+bin = "bazel"
+checksum = "sha256:23a85e8c90370f98e914b3e51d27045ebbae9c4e67dd4c58ab8bcb21a98a0a6b"
+```
+
+</details>
+
+<details>
+<summary>Linux ARM64</summary>
+
+```toml
+[tools."http:banda"]
+version = "9.3.3-trufflestar.4"
+url = "https://api.elide.cloud/v1/bundles/files/banda/9.3.3-trufflestar.4/linux-arm64"
+bin = "bazel"
+checksum = "sha256:3160e45a9b279e931e080613079d1de2f23f6606acdc59434ee865561e418a87"
+```
+
+</details>
+
+<details>
+<summary>Linux x86-64 with glibc</summary>
+
+```toml
+[tools."http:banda"]
+version = "9.3.3-trufflestar.4"
+url = "https://api.elide.cloud/v1/bundles/files/banda/9.3.3-trufflestar.4/linux-x86_64"
+bin = "bazel"
+checksum = "sha256:58fefe25a874cbe651d789e3f835f5a0eb5c6f7bd500730079eb6f524340ef5d"
+```
+
+</details>
+
+<details>
+<summary>Static Linux x86-64 with musl</summary>
+
+```toml
+[tools."http:banda-musl"]
+version = "9.3.3-trufflestar.4"
+url = "https://api.elide.cloud/v1/bundles/files/banda/9.3.3-trufflestar.4/linux-x86_64-musl"
+bin = "bazel"
+checksum = "sha256:057982273f342d06caa47562b415b37a259f98d3fa1c66a4d31c38cc6b6565f9"
+```
+
+</details>
+
+```sh
+mise install
+mise exec -- bazel --version
+```
 
 ## Install public Preview 3 with Bazelisk
 
