@@ -10,16 +10,18 @@ Preview 5 fixes a [crash in `starlark_doc_extract`](https://github.com/elide-dev
 
 Preview 5 binaries are public for this experimental preview. You can install directly from GitHub without a Cloud account or `~/.netrc` credentials.
 
-[Download Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.3.3-trufflestar.5/SHA256SUMS)
+[Download Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.5) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.5/SHA256SUMS)
 
-Choose one installer. Both should report `bazel 9.3.3-trufflestar.5`.
+For projects pinned to **Bazel 9.3.3**, use [Preview 5 for 9.3.3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5). Keep `.bazelversion` at `9.3.3` for Bazelisk. For mise, replace `9.4.0` with `9.3.3` in both the version and asset pattern.
+
+Choose one installer for **Bazel 9.4.0**. Both should report `bazel 9.4.0-trufflestar.5`.
 
 ### Bazelisk
 
 Keep `.bazelversion` at the workspace root pinned to the upstream Bazel version.
 
 ```text
-9.3.3
+9.4.0
 ```
 
 Set these two keys in `.bazeliskrc` at the workspace root, replacing any Preview 4 values. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
@@ -37,12 +39,12 @@ Add this entry to `mise.toml`. If you already use the GitHub entry, update its v
 
 ```toml
 [tools."github:elide-dev/banda"]
-version = "v9.3.3-trufflestar.5"
-asset_pattern = 'bazel-9.3.3-trufflestar-native-{{ os(macos="darwin") }}-{{ arch(x64="x86_64") }}'
+version = "v9.4.0-trufflestar.5"
+asset_pattern = 'bazel-9.4.0-trufflestar-native-{{ os(macos="darwin") }}-{{ arch(x64="x86_64") }}'
 bin = "bazel"
 ```
 
-The pattern selects glibc on Linux. For static Linux x86-64, set `asset_pattern` to `"bazel-9.3.3-trufflestar-native-linux-x86_64-musl"`.
+The pattern selects glibc on Linux. For static Linux x86-64, set `asset_pattern` to `"bazel-9.4.0-trufflestar-native-linux-x86_64-musl"`.
 
 ```sh
 mise install
