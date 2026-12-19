@@ -51,7 +51,7 @@ mise exec -- bazel --version
 
 ### Other download options
 
-For direct downloads, verify the file against `SHA256SUMS` and run `chmod +x` on the downloaded binary. The macOS executable is ad hoc signed and unnotarized.
+For direct downloads, verify the file against `SHA256SUMS` and run `chmod +x` on the downloaded binary. On macOS the client and server are individually ad hoc signed. Strict `codesign` verification fails on the combined file with its appended archive. Verify the full download using SHA-256. This preview is unnotarized.
 
 Licensed organizations can continue using [Elide Cloud Software](https://console.elide.cloud/software). [Preview 4](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4) remains available on GitHub.
 
