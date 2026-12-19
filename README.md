@@ -4,15 +4,15 @@ Banda is a native build of Bazel with TruffleStar, Elide’s Starlark runtime. T
 
 **Banda is an experimental preview and remains closed-source.**
 
-## Install Preview 4
+## Install Preview 5
 
-Preview 4 fixes a [Linux crash during Python toolchain setup](https://github.com/elide-dev/banda/issues/1). It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
+Preview 5 fixes a [crash in `starlark_doc_extract`](https://github.com/elide-dev/banda/issues/2) when generating API documentation. It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
 
-Preview 4 binaries are public for this experimental preview. You can install directly from GitHub without a Cloud account or `~/.netrc` credentials.
+Preview 5 binaries are public for this experimental preview. You can install directly from GitHub without a Cloud account or `~/.netrc` credentials.
 
-[Download Preview 4](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.3.3-trufflestar.4/SHA256SUMS)
+[Download Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.3.3-trufflestar.5/SHA256SUMS)
 
-Choose one installer. Both should report `bazel 9.3.3-trufflestar.4`.
+Choose one installer. Both should report `bazel 9.3.3-trufflestar.5`.
 
 ### Bazelisk
 
@@ -22,11 +22,11 @@ Keep `.bazelversion` at the workspace root pinned to the upstream Bazel version.
 9.3.3
 ```
 
-Set these two keys in `.bazeliskrc` at the workspace root, replacing any Preview 3 values. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
+Set these two keys in `.bazeliskrc` at the workspace root, replacing any Preview 4 values. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
 
 ```ini
-BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.4
-BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.4/bazel-%v-trufflestar-native-%o-%m
+BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.5
+BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.5/bazel-%v-trufflestar-native-%o-%m
 ```
 
 Run `bazelisk --version` from the workspace, or `bazel --version` if Bazelisk is installed as `bazel`. The template selects glibc on Linux. For static Linux x86-64, append `-musl` to both values.
@@ -37,7 +37,7 @@ Add this entry to `mise.toml`. If you already use the GitHub entry, update its v
 
 ```toml
 [tools."github:elide-dev/banda"]
-version = "v9.3.3-trufflestar.4"
+version = "v9.3.3-trufflestar.5"
 asset_pattern = 'bazel-9.3.3-trufflestar-native-{{ os(macos="darwin") }}-{{ arch(x64="x86_64") }}'
 bin = "bazel"
 ```
@@ -53,7 +53,7 @@ mise exec -- bazel --version
 
 For direct downloads, verify the file against `SHA256SUMS` and run `chmod +x` on the downloaded binary. The macOS executable is ad hoc signed and unnotarized.
 
-Licensed organizations can continue using [Elide Cloud Software](https://console.elide.cloud/software). [Preview 3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.3) remains available on GitHub.
+Licensed organizations can continue using [Elide Cloud Software](https://console.elide.cloud/software). [Preview 4](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4) remains available on GitHub.
 
 ## How fast is Preview 3?
 
