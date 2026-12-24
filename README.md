@@ -4,17 +4,17 @@ Banda is a native build of Bazel with TruffleStar, Elide’s Starlark runtime. T
 
 **Banda is an experimental preview and remains closed-source.**
 
-## Install Preview 5
+## Install Preview 6
 
-Preview 5 fixes a [crash in `starlark_doc_extract`](https://github.com/elide-dev/banda/issues/2) when generating API documentation. It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
+Preview 6 fixes a [macOS server crash on memory pressure warnings](https://github.com/elide-dev/banda/issues/3). It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
 
-Preview 5 binaries are public for this experimental preview. You can install directly from GitHub without a Cloud account or `~/.netrc` credentials.
+Preview 6 binaries are public for this experimental preview. You can install directly from GitHub without a Cloud account or `~/.netrc` credentials.
 
-[Download Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.5) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.5/SHA256SUMS)
+[Download Preview 6](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.6) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.6/SHA256SUMS)
 
-For projects pinned to **Bazel 9.3.3**, use [Preview 5 for 9.3.3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5). Keep `.bazelversion` at `9.3.3` for Bazelisk. For mise, replace `9.4.0` with `9.3.3` in both the version and asset pattern.
+For projects pinned to **Bazel 9.3.3**, use [Preview 5 for 9.3.3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5). Use `9.3.3` in place of `9.4.0` and `trufflestar.5` in place of `trufflestar.6` throughout the instructions below.
 
-Choose one installer for **Bazel 9.4.0**. Both should report `bazel 9.4.0-trufflestar.5`.
+Choose one installer for **Bazel 9.4.0**. Both should report `bazel 9.4.0-trufflestar.6`.
 
 ### Bazelisk
 
@@ -27,8 +27,8 @@ Keep `.bazelversion` at the workspace root pinned to the upstream Bazel version.
 Set these two keys in `.bazeliskrc` at the workspace root, replacing any Preview 4 values. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
 
 ```ini
-BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.5
-BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.5/bazel-%v-trufflestar-native-%o-%m
+BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.6
+BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.6/bazel-%v-trufflestar-native-%o-%m
 ```
 
 Run `bazelisk --version` from the workspace, or `bazel --version` if Bazelisk is installed as `bazel`. The template selects glibc on Linux. For static Linux x86-64, append `-musl` to both values.
@@ -39,7 +39,7 @@ Add this entry to `mise.toml`. If you already use the GitHub entry, update its v
 
 ```toml
 [tools."github:elide-dev/banda"]
-version = "v9.4.0-trufflestar.5"
+version = "v9.4.0-trufflestar.6"
 asset_pattern = 'bazel-9.4.0-trufflestar-native-{{ os(macos="darwin") }}-{{ arch(x64="x86_64") }}'
 bin = "bazel"
 ```
