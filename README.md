@@ -8,7 +8,7 @@ Banda is experimental. This repository hosts installation instructions, release 
 
 ## Install Preview 6
 
-Preview 6 fixes a [macOS server crash on memory pressure warnings](https://github.com/elide-dev/banda/issues/3). It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
+Preview 6 fixes a [macOS server crash on memory pressure warnings](https://github.com/elide-dev/banda/issues/3). It runs on Apple silicon with macOS 26 or later, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
 
 GitHub downloads require no Cloud account.
 
