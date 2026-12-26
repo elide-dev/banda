@@ -89,7 +89,7 @@ This builds a local Community Edition image. Allow space for the SDK and tempora
 
 The [host matrix](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md) tracks work on Windows and Intel Macs. The experimental [Cosmo launcher](https://github.com/elide-dev/trufflestar/tree/main/tools/banda/cosmo) packages the existing Apple silicon and Linux glibc executables in one offline file. Build it locally or use the individual Preview 6 downloads above. Windows and Intel Mac payloads are still missing.
 
-To profile changes, follow the [CodSpeed guide](https://github.com/elide-dev/trufflestar/tree/main/tools/codspeed). It covers batch queries, a repeated C++ build on one daemon and a separate standalone evaluator suite.
+To profile changes, follow the [CodSpeed guide](https://github.com/elide-dev/trufflestar/tree/main/tools/codspeed). It covers offline batch queries, a repeated C++ build on one daemon and [isolated JSON comparisons](https://github.com/elide-dev/trufflestar/tree/main/tools/codspeed#isolated-json-benchmark) with Bazel. The standalone evaluator suite measures a separate Starlark implementation.
 
 ## Benchmarks
 
