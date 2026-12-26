@@ -2,13 +2,15 @@
 
 Banda is a native build of Bazel with TruffleStar, Elide’s Starlark runtime. The Bazel server runs without an installed JVM. Your build can still require a JDK or other toolchains.
 
-**Banda is an experimental preview and remains closed-source.**
+Banda is experimental. This repository hosts installation instructions, release assets and measurements. [TruffleStar](https://github.com/elide-dev/trufflestar) contains the evaluator, Bazel patches, Native Image build and test suite.
+
+[Install](#install-preview-6) · [Build from source](#build-from-source) · [Benchmarks](#benchmarks) · [Report an issue](https://github.com/elide-dev/banda/issues/new)
 
 ## Install Preview 6
 
 Preview 6 fixes a [macOS server crash on memory pressure warnings](https://github.com/elide-dev/banda/issues/3). It runs on Apple silicon, Linux ARM64 and Linux x86-64 (Haswell target, glibc or static musl).
 
-Preview 6 binaries are public for this experimental preview. You can install directly from GitHub without a Cloud account or `~/.netrc` credentials.
+GitHub downloads require no Cloud account.
 
 [Download Preview 6](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.6) · [SHA-256 checksums](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.6/SHA256SUMS)
 
@@ -24,7 +26,7 @@ Keep `.bazelversion` at the workspace root pinned to the upstream Bazel version.
 9.4.0
 ```
 
-Set these two keys in `.bazeliskrc` at the workspace root, replacing any Preview 4 values. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
+Set these two keys in `.bazeliskrc` at the workspace root, replacing older preview values. Remove any conflicting `BAZELISK_BASE_URL`. The separate cache prevents reuse of stock Bazel or an older preview.
 
 ```ini
 BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.6
@@ -53,11 +55,41 @@ mise exec -- bazel --version
 
 ### Other download options
 
-For direct downloads, verify the file against `SHA256SUMS` and run `chmod +x` on the downloaded binary. On macOS the client and server are individually ad hoc signed. Strict `codesign` verification fails on the combined file with its appended archive. Verify the full download using SHA-256. This preview is unnotarized.
+For direct downloads, follow the [verification example](releases/README.md#check-an-individual-download) with the checked-in hashes. On macOS the client and server are individually ad hoc signed. Strict `codesign` verification fails on the combined file with its appended archive. Verify the full download using SHA-256. This preview is unnotarized.
 
-Licensed organizations can continue using [Elide Cloud Software](https://console.elide.cloud/software). [Preview 4](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.4) remains available on GitHub.
+## Check your installation
 
-## How fast is Preview 3?
+From your Bazel workspace, run the following with the installed binary. Use `mise exec -- bazel` if you installed it through mise.
+
+```sh
+bazel --version
+bazel query //...
+bazel --host_jvm_args=-Dtrufflestar.workspace=false query //...
+```
+
+The second query uses Bazel's built-in Starlark evaluator in the same native distribution. Changing startup options restarts the server. To return to stock Bazel, remove the two Banda settings from `.bazeliskrc` or remove the Banda entry from mise and select upstream Bazel 9.4.0.
+
+## Build from source
+
+The [Preview 6 source](https://github.com/elide-dev/trufflestar/tree/ede00814969d0bc7bb6f6c88475a15d42b11077a) pins the Bazel base, Java dependencies and GraalVM builder. With Bazelisk, Python 3.11+, curl and a local C/C++ toolchain installed, run the following on macOS or Linux.
+
+```sh
+git clone --branch v9.4.0-trufflestar.6 --depth 1 https://github.com/elide-dev/trufflestar.git
+cd trufflestar
+mkdir -p dist
+curl -fLsS https://codeload.github.com/bazelbuild/bazel/tar.gz/ae695b6c4615882b8eb53c87ee9f324028f11776 -o dist/bazel.tar.gz
+echo '0bd83cdc816029fc2fb999be1c1ffff4bc1efc819ea27e28839412231fb237b6  dist/bazel.tar.gz' | shasum -a 256 -c -
+integration/native/build-bazel --bazel-archive dist/bazel.tar.gz --output dist/banda
+dist/banda --version
+```
+
+This builds a local Community Edition image. Allow space for the SDK and temporary build tree, plus up to 18 GiB of builder heap. See the [optimized build](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.6/integration/native/README.md#optimized-build) for EE, profile-guided optimization and ThinLTO. The [development branch](https://github.com/elide-dev/trufflestar) targets the next preview.
+
+## Benchmarks
+
+On an Apple M5 Max, Preview 6 repeated a small C++ build in **32.24 ms** versus **69.55 ms** for stock Bazel 9.4.0. On a separate incremental target, a module edit took **45.30 ms** versus **56.11 ms**, with higher server memory use. [See the results, raw samples and method](benchmarks/preview-6/README.md).
+
+### Historical Linux results for Preview 3
 
 On a small C++ project, the first daemon build took **543 ms with Banda** and **1,933 ms with stock Bazel** on Linux x86-64 with glibc. Repeating the build without edits took **31.5 ms** and **86.5 ms**, respectively. Banda used **9% more peak server memory** on the first build.
 
@@ -73,7 +105,7 @@ The static musl build also finished sooner than stock Bazel. Its first daemon bu
   <img src="benchmarks/preview-3/musl-light.svg" alt="Linux static musl. First builds were 3.46× faster in daemon mode and 3.61× faster in batch mode. Peak memory rose 33% and 49%, respectively.">
 </picture>
 
-### What the charts measure
+#### What the charts measure
 
 Elide’s hwbench runner built a C++ library and executable on an AMD Ryzen Threadripper PRO 9965WX. Each chart compares a published Banda binary with stock Bazel 9.3.3 in the same run. Bars show medians across five trials. Whiskers show the full range, including a 474 ms unchanged build for stock Bazel in the glibc run.
 
@@ -82,3 +114,7 @@ Each trial used a fresh Bazel output base with dependencies already downloaded. 
 **Scope matters.** This small project also served as a training workload for profile-guided optimization. The benchmark selected TruffleStar’s JIT for the `//app` package only. Banda normally evaluates the whole workspace. These results describe startup and unchanged builds on this fixture. Larger projects and builds after source edits can behave differently.
 
 [Method and binary hashes](benchmarks/preview-3/README.md) · [glibc samples](benchmarks/preview-3/glibc.csv) · [musl samples](benchmarks/preview-3/musl.csv)
+
+## License
+
+Choose [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT) for original work in this repository. See [third-party notices](THIRD_PARTY.md) for upstream components and [CONTRIBUTING.md](CONTRIBUTING.md) to contribute.

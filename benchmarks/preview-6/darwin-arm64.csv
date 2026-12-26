@@ -1,0 +1,213 @@
+workload,phase,distribution,trial,wall_ms,server_peak_mib
+C++,First,Stock,1,6443.77579,505.516
+C++,First,Stock,2,6130.04983,499.781
+C++,First,Stock,3,6199.33075,508.156
+C++,First,Stock,4,6353.53829,503.469
+C++,First,Stock,5,6125.15117,479.344
+C++,First,Stock,6,6113.46708,492.359
+C++,First,Stock,7,6096.07054,482.156
+C++,First,Stock,8,6154.65533,507.125
+C++,First,Preview 6,1,5105.82112,453.844
+C++,First,Preview 6,2,4940.82350,454.094
+C++,First,Preview 6,3,5110.02567,455.266
+C++,First,Preview 6,4,5101.95088,454.625
+C++,First,Preview 6,5,5335.59821,455.359
+C++,First,Preview 6,6,5321.52946,454.047
+C++,First,Preview 6,7,4958.41125,453.406
+C++,First,Preview 6,8,5111.90233,454.078
+C++,Unchanged,Stock,1,68.65096,427.406
+C++,Unchanged,Stock,2,89.87662,409.328
+C++,Unchanged,Stock,3,68.59546,428.625
+C++,Unchanged,Stock,4,73.11075,420.266
+C++,Unchanged,Stock,5,70.44929,393.969
+C++,Unchanged,Stock,6,67.29917,393.922
+C++,Unchanged,Stock,7,65.61917,397.906
+C++,Unchanged,Stock,8,80.78175,429.812
+C++,Unchanged,Preview 6,1,31.13854,472.000
+C++,Unchanged,Preview 6,2,32.18967,472.016
+C++,Unchanged,Preview 6,3,32.65846,473.250
+C++,Unchanged,Preview 6,4,32.28108,472.562
+C++,Unchanged,Preview 6,5,33.95225,473.344
+C++,Unchanged,Preview 6,6,33.48004,472.016
+C++,Unchanged,Preview 6,7,31.54700,471.609
+C++,Unchanged,Preview 6,8,32.02633,472.125
+TruffleCEL,Unchanged,Stock,1,66.87429,363.078
+TruffleCEL,Unchanged,Stock,2,49.13062,367.938
+TruffleCEL,Unchanged,Stock,3,50.42025,391.328
+TruffleCEL,Unchanged,Stock,4,52.54950,402.859
+TruffleCEL,Unchanged,Stock,5,66.35342,420.281
+TruffleCEL,Unchanged,Stock,6,49.24558,481.750
+TruffleCEL,Unchanged,Stock,7,45.83358,477.328
+TruffleCEL,Unchanged,Stock,8,51.00287,475.469
+TruffleCEL,Unchanged,Stock,9,49.53083,480.406
+TruffleCEL,Unchanged,Stock,10,45.92987,477.984
+TruffleCEL,Unchanged,Stock,11,44.15900,481.953
+TruffleCEL,Unchanged,Stock,12,43.25654,481.109
+TruffleCEL,Unchanged,Stock,13,44.27521,482.156
+TruffleCEL,Unchanged,Stock,14,43.36325,482.203
+TruffleCEL,Unchanged,Stock,15,54.91092,482.156
+TruffleCEL,Unchanged,Stock,16,43.60962,488.188
+TruffleCEL,Unchanged,Stock,17,45.09175,488.219
+TruffleCEL,Unchanged,Stock,18,47.57312,484.906
+TruffleCEL,Unchanged,Stock,19,45.47121,487.281
+TruffleCEL,Unchanged,Stock,20,41.84333,489.359
+TruffleCEL,Unchanged,Stock,21,43.03571,492.047
+TruffleCEL,Unchanged,Stock,22,46.89571,493.562
+TruffleCEL,Unchanged,Stock,23,57.38271,493.828
+TruffleCEL,Unchanged,Stock,24,61.76212,491.734
+TruffleCEL,Unchanged,Stock,25,54.11246,488.688
+TruffleCEL,Unchanged,Stock,26,41.52296,490.641
+TruffleCEL,Unchanged,Stock,27,46.40908,493.031
+TruffleCEL,Unchanged,Stock,28,58.10333,490.328
+TruffleCEL,Unchanged,Stock,29,53.98746,490.531
+TruffleCEL,Unchanged,Stock,30,58.47008,496.922
+TruffleCEL,Unchanged,Preview 6,1,37.82217,264.234
+TruffleCEL,Unchanged,Preview 6,2,40.93133,305.484
+TruffleCEL,Unchanged,Preview 6,3,42.20525,346.750
+TruffleCEL,Unchanged,Preview 6,4,45.79125,387.750
+TruffleCEL,Unchanged,Preview 6,5,41.87012,455.688
+TruffleCEL,Unchanged,Preview 6,6,32.94671,496.516
+TruffleCEL,Unchanged,Preview 6,7,43.31946,537.344
+TruffleCEL,Unchanged,Preview 6,8,40.41083,576.797
+TruffleCEL,Unchanged,Preview 6,9,41.69621,605.188
+TruffleCEL,Unchanged,Preview 6,10,56.83021,631.297
+TruffleCEL,Unchanged,Preview 6,11,56.71117,666.625
+TruffleCEL,Unchanged,Preview 6,12,45.11000,691.250
+TruffleCEL,Unchanged,Preview 6,13,47.74383,713.844
+TruffleCEL,Unchanged,Preview 6,14,45.47029,738.703
+TruffleCEL,Unchanged,Preview 6,15,51.61383,755.891
+TruffleCEL,Unchanged,Preview 6,16,42.01158,777.859
+TruffleCEL,Unchanged,Preview 6,17,30.84675,801.188
+TruffleCEL,Unchanged,Preview 6,18,34.22512,820.766
+TruffleCEL,Unchanged,Preview 6,19,36.38025,838.906
+TruffleCEL,Unchanged,Preview 6,20,39.20925,878.203
+TruffleCEL,Unchanged,Preview 6,21,35.59712,912.938
+TruffleCEL,Unchanged,Preview 6,22,41.79942,947.703
+TruffleCEL,Unchanged,Preview 6,23,38.66600,982.547
+TruffleCEL,Unchanged,Preview 6,24,39.41917,1017.297
+TruffleCEL,Unchanged,Preview 6,25,54.31967,1052.219
+TruffleCEL,Unchanged,Preview 6,26,39.23108,1087.125
+TruffleCEL,Unchanged,Preview 6,27,36.48933,1114.359
+TruffleCEL,Unchanged,Preview 6,28,33.22075,1136.719
+TruffleCEL,Unchanged,Preview 6,29,34.11729,1170.078
+TruffleCEL,Unchanged,Preview 6,30,34.71354,1189.094
+TruffleCEL,BUILD edit,Stock,1,84.79004,361.594
+TruffleCEL,BUILD edit,Stock,2,64.49446,376.891
+TruffleCEL,BUILD edit,Stock,3,57.67042,398.234
+TruffleCEL,BUILD edit,Stock,4,63.10738,409.844
+TruffleCEL,BUILD edit,Stock,5,73.04008,466.734
+TruffleCEL,BUILD edit,Stock,6,56.54138,475.234
+TruffleCEL,BUILD edit,Stock,7,67.43525,473.156
+TruffleCEL,BUILD edit,Stock,8,56.34067,479.391
+TruffleCEL,BUILD edit,Stock,9,52.30842,476.594
+TruffleCEL,BUILD edit,Stock,10,56.95604,482.125
+TruffleCEL,BUILD edit,Stock,11,48.46154,483.812
+TruffleCEL,BUILD edit,Stock,12,47.14596,484.250
+TruffleCEL,BUILD edit,Stock,13,56.53946,481.172
+TruffleCEL,BUILD edit,Stock,14,45.86950,485.688
+TruffleCEL,BUILD edit,Stock,15,61.43496,484.000
+TruffleCEL,BUILD edit,Stock,16,52.42021,488.797
+TruffleCEL,BUILD edit,Stock,17,48.61192,489.047
+TruffleCEL,BUILD edit,Stock,18,51.80258,490.469
+TruffleCEL,BUILD edit,Stock,19,45.27762,491.109
+TruffleCEL,BUILD edit,Stock,20,52.92863,489.109
+TruffleCEL,BUILD edit,Stock,21,46.37404,489.359
+TruffleCEL,BUILD edit,Stock,22,67.12021,487.359
+TruffleCEL,BUILD edit,Stock,23,68.96567,490.891
+TruffleCEL,BUILD edit,Stock,24,65.34742,491.734
+TruffleCEL,BUILD edit,Stock,25,65.61767,488.625
+TruffleCEL,BUILD edit,Stock,26,56.00521,493.891
+TruffleCEL,BUILD edit,Stock,27,55.99279,492.734
+TruffleCEL,BUILD edit,Stock,28,75.49650,493.109
+TruffleCEL,BUILD edit,Stock,29,56.00563,492.516
+TruffleCEL,BUILD edit,Stock,30,62.45821,492.906
+TruffleCEL,BUILD edit,Preview 6,1,51.51275,278.719
+TruffleCEL,BUILD edit,Preview 6,2,44.81087,320.078
+TruffleCEL,BUILD edit,Preview 6,3,47.41221,361.203
+TruffleCEL,BUILD edit,Preview 6,4,67.33712,428.750
+TruffleCEL,BUILD edit,Preview 6,5,44.40104,470.188
+TruffleCEL,BUILD edit,Preview 6,6,36.93517,511.000
+TruffleCEL,BUILD edit,Preview 6,7,52.29854,558.234
+TruffleCEL,BUILD edit,Preview 6,8,48.20529,586.703
+TruffleCEL,BUILD edit,Preview 6,9,47.75604,612.812
+TruffleCEL,BUILD edit,Preview 6,10,73.64742,649.906
+TruffleCEL,BUILD edit,Preview 6,11,64.85475,676.844
+TruffleCEL,BUILD edit,Preview 6,12,48.33471,699.250
+TruffleCEL,BUILD edit,Preview 6,13,55.69904,726.156
+TruffleCEL,BUILD edit,Preview 6,14,48.36346,745.094
+TruffleCEL,BUILD edit,Preview 6,15,48.78875,763.609
+TruffleCEL,BUILD edit,Preview 6,16,47.11492,787.469
+TruffleCEL,BUILD edit,Preview 6,17,35.74483,807.859
+TruffleCEL,BUILD edit,Preview 6,18,38.17671,826.641
+TruffleCEL,BUILD edit,Preview 6,19,38.34058,848.750
+TruffleCEL,BUILD edit,Preview 6,20,39.93321,890.562
+TruffleCEL,BUILD edit,Preview 6,21,50.24142,925.203
+TruffleCEL,BUILD edit,Preview 6,22,42.75637,960.109
+TruffleCEL,BUILD edit,Preview 6,23,42.60667,994.938
+TruffleCEL,BUILD edit,Preview 6,24,44.42112,1029.766
+TruffleCEL,BUILD edit,Preview 6,25,52.05517,1064.719
+TruffleCEL,BUILD edit,Preview 6,26,42.25983,1099.547
+TruffleCEL,BUILD edit,Preview 6,27,42.40817,1122.516
+TruffleCEL,BUILD edit,Preview 6,28,35.92908,1144.172
+TruffleCEL,BUILD edit,Preview 6,29,38.99008,1177.141
+TruffleCEL,BUILD edit,Preview 6,30,39.88038,1195.516
+TruffleCEL,.bzl edit,Stock,1,70.02475,363.094
+TruffleCEL,.bzl edit,Stock,2,62.81175,384.078
+TruffleCEL,.bzl edit,Stock,3,64.77588,401.953
+TruffleCEL,.bzl edit,Stock,4,62.32796,414.406
+TruffleCEL,.bzl edit,Stock,5,61.09008,473.453
+TruffleCEL,.bzl edit,Stock,6,66.12971,471.766
+TruffleCEL,.bzl edit,Stock,7,66.87950,474.422
+TruffleCEL,.bzl edit,Stock,8,54.21771,480.484
+TruffleCEL,.bzl edit,Stock,9,51.54225,479.453
+TruffleCEL,.bzl edit,Stock,10,49.20600,485.719
+TruffleCEL,.bzl edit,Stock,11,50.77733,478.312
+TruffleCEL,.bzl edit,Stock,12,47.74975,484.609
+TruffleCEL,.bzl edit,Stock,13,50.21179,484.547
+TruffleCEL,.bzl edit,Stock,14,62.06158,482.281
+TruffleCEL,.bzl edit,Stock,15,50.60867,488.500
+TruffleCEL,.bzl edit,Stock,16,62.71650,486.016
+TruffleCEL,.bzl edit,Stock,17,53.43113,489.516
+TruffleCEL,.bzl edit,Stock,18,49.73154,489.594
+TruffleCEL,.bzl edit,Stock,19,48.25133,488.688
+TruffleCEL,.bzl edit,Stock,20,49.33042,490.219
+TruffleCEL,.bzl edit,Stock,21,55.68033,492.719
+TruffleCEL,.bzl edit,Stock,22,62.43162,488.344
+TruffleCEL,.bzl edit,Stock,23,79.00937,490.297
+TruffleCEL,.bzl edit,Stock,24,78.76208,491.750
+TruffleCEL,.bzl edit,Stock,25,51.03392,494.203
+TruffleCEL,.bzl edit,Stock,26,62.30467,489.797
+TruffleCEL,.bzl edit,Stock,27,54.94058,495.516
+TruffleCEL,.bzl edit,Stock,28,54.20738,491.906
+TruffleCEL,.bzl edit,Stock,29,56.53608,495.109
+TruffleCEL,.bzl edit,Stock,30,58.00533,493.000
+TruffleCEL,.bzl edit,Preview 6,1,47.99133,293.375
+TruffleCEL,.bzl edit,Preview 6,2,50.67067,334.484
+TruffleCEL,.bzl edit,Preview 6,3,46.67329,375.656
+TruffleCEL,.bzl edit,Preview 6,4,53.97867,443.531
+TruffleCEL,.bzl edit,Preview 6,5,37.36967,484.500
+TruffleCEL,.bzl edit,Preview 6,6,37.91833,525.234
+TruffleCEL,.bzl edit,Preview 6,7,44.66296,568.328
+TruffleCEL,.bzl edit,Preview 6,8,43.21217,596.656
+TruffleCEL,.bzl edit,Preview 6,9,60.97117,622.750
+TruffleCEL,.bzl edit,Preview 6,10,67.98250,658.125
+TruffleCEL,.bzl edit,Preview 6,11,52.47529,684.797
+TruffleCEL,.bzl edit,Preview 6,12,49.49525,707.297
+TruffleCEL,.bzl edit,Preview 6,13,52.35096,733.469
+TruffleCEL,.bzl edit,Preview 6,14,52.98204,750.656
+TruffleCEL,.bzl edit,Preview 6,15,48.53429,771.422
+TruffleCEL,.bzl edit,Preview 6,16,35.04554,795.062
+TruffleCEL,.bzl edit,Preview 6,17,36.66746,815.469
+TruffleCEL,.bzl edit,Preview 6,18,37.54133,834.438
+TruffleCEL,.bzl edit,Preview 6,19,40.73700,865.891
+TruffleCEL,.bzl edit,Preview 6,20,35.75146,902.969
+TruffleCEL,.bzl edit,Preview 6,21,45.36746,937.625
+TruffleCEL,.bzl edit,Preview 6,22,44.54821,972.453
+TruffleCEL,.bzl edit,Preview 6,23,43.49108,1007.312
+TruffleCEL,.bzl edit,Preview 6,24,46.61454,1042.156
+TruffleCEL,.bzl edit,Preview 6,25,47.12700,1077.188
+TruffleCEL,.bzl edit,Preview 6,26,40.14829,1110.078
+TruffleCEL,.bzl edit,Preview 6,27,37.59863,1130.266
+TruffleCEL,.bzl edit,Preview 6,28,45.22783,1165.047
+TruffleCEL,.bzl edit,Preview 6,29,43.85133,1182.797
+TruffleCEL,.bzl edit,Preview 6,30,45.43221,1202.922

@@ -1,0 +1,5 @@
+178360ff66a7c1d7d62bc17acf291238047393499f7801059b78bb47ce259c5e  BAZEL-LICENSES.txt
+a8ab49b5bff39ce5ef4cdd3afe93ce4be4b2ecf1314ef2eda5074ec5868ccab0  bazel-9.4.0-trufflestar-native-darwin-arm64
+a59cc8703502e59bfa6439b2b02c6b69c1953c5d349fa0f2e62e5c735074ddf3  bazel-9.4.0-trufflestar-native-linux-arm64
+2aba38ee496d34dad45756cec7527a1f0931e707a8c17607a2f3f52668466443  bazel-9.4.0-trufflestar-native-linux-x86_64
+e88ae06b26dc9348c906ff5d0f5e4266f59d4d7df96961ca14b930e72e72aa7f  bazel-9.4.0-trufflestar-native-linux-x86_64-musl
