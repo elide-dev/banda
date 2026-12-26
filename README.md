@@ -85,6 +85,12 @@ dist/banda --version
 
 This builds a local Community Edition image. Allow space for the SDK and temporary build tree, plus up to 18 GiB of builder heap. See the [optimized build](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.6/integration/native/README.md#optimized-build) for EE, profile-guided optimization and ThinLTO. The [development branch](https://github.com/elide-dev/trufflestar) targets the next preview.
 
+## Development builds
+
+The [host matrix](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md) tracks work on Windows and Intel Macs. The experimental [Cosmo launcher](https://github.com/elide-dev/trufflestar/tree/main/tools/banda/cosmo) packages the existing Apple silicon and Linux glibc executables in one offline file. Build it locally or use the individual Preview 6 downloads above. Windows and Intel Mac payloads are still missing.
+
+To profile changes, follow the [CodSpeed guide](https://github.com/elide-dev/trufflestar/tree/main/tools/codspeed). It covers batch queries, a repeated C++ build on one daemon and a separate standalone evaluator suite.
+
 ## Benchmarks
 
 On an Apple M5 Max, Preview 6 repeated a small C++ build in **32.24 ms** versus **69.55 ms** for stock Bazel 9.4.0. On a separate incremental target, a module edit took **45.30 ms** versus **56.11 ms**, with higher server memory use. [See the results, raw samples and method](benchmarks/preview-6/README.md).
