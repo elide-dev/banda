@@ -2,7 +2,9 @@
 
 [**Install**](#install-preview-7) · [Benchmarks](#benchmarks) · [VS Code](#vs-code) · [MCP](#bazel-mcp) · [Tern](#tern) · [Toolchain](#toolchain) · [Build from source](#build-from-source) · [Releases](https://github.com/elide-dev/banda/releases)
 
-**Keep your BUILD files, rules and `bazel` commands.** Banda runs Bazel’s server as a native executable and evaluates Starlark with [TruffleStar](https://github.com/elide-dev/trufflestar). You can debug a macro in a live build, query the same workspace from an MCP client and see test results in your terminal.
+**Banda is an open-source native distribution of Bazel.** Keep your BUILD files, rules and `bazel` commands. [TruffleStar](https://github.com/elide-dev/trufflestar) runs your Starlark, so you can debug a macro in a live build. Query the same workspace from an MCP client or watch test results in Tern.
+
+[Source](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.7/integration/native) · [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT) for original work · [Third-party notices](THIRD_PARTY.md) · [Contribute](CONTRIBUTING.md)
 
 On an Apple M4 Max, rebuilding after a BUILD edit took **22 ms** with Banda and **66 ms** with stock Bazel. On Linux x86-64 the same edit took **11 ms** and **48 ms**. These are [medians over 30 edits to one TruffleCEL target](benchmarks/preview-7/ci), with a running server.
 
@@ -158,7 +160,7 @@ Download [TruffleStar 0.1.0 for VS Code](https://github.com/elide-dev/trufflesta
 
 - **Debug Build with Banda** runs a real build. Set a breakpoint in a BUILD file or a loaded macro, select the consuming target and inspect locals and stack frames.
 - **Debug Current File** runs a macro with TruffleStar’s standalone evaluator. Set `"typeSyntax": true` in a standalone launch configuration for annotated modules. Editing and standalone debugging work without Banda.
-- Use **Build** or **Test** above a literal target declaration. The Testing view lists tests, and the Problems panel shows source diagnostics when the private build event stream is available.
+- Use **Build** or **Test** above a literal target declaration. The Testing view lists tests, and the Problems panel shows source diagnostics when the extension has a dedicated Bazel event stream.
 
 See the [extension guide](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.7/editors/vscode) for navigation, saved debug configurations and integration with the official Bazel extension.
 
@@ -229,7 +231,7 @@ This builds a local Community Edition image. Allow space for the SDK and tempora
 
 ### Other platforms
 
-The [host matrix](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md) tracks work on Windows and Intel Macs. The experimental [Cosmo launcher](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.7/tools/banda/cosmo) bundles Preview 6 executables for Apple silicon and Linux glibc. It is a local experiment with no public download.
+The [host matrix](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md) tracks work on Windows and Intel Macs. The experimental [Cosmo launcher](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.7/tools/banda/cosmo) bundles Preview 6 executables for Apple silicon and Linux glibc. Follow the linked instructions to build the launcher locally.
 
 ## License
 
