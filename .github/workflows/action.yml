@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: elide-dev/banda@v9.4.0-trufflestar.8
+      - uses: elide-dev/banda@97f8d110c4d88e981ca3c0cb7d75881baa22a33a # v9.4.0-trufflestar.8
         id: banda
       - name: Check the installed CLI in a fresh step
         env:

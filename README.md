@@ -96,13 +96,13 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: elide-dev/banda@v9.4.0-trufflestar.8
+      - uses: elide-dev/banda@97f8d110c4d88e981ca3c0cb7d75881baa22a33a # v9.4.0-trufflestar.8
         id: banda
       - run: bazel --version
       - run: bazel build //...
 ```
 
-The action works [before or after checkout](.github/workflows/action.yml). The same release tag pins the action and its downloads. The action installs Preview 8. Set `with: {libc: musl}` for static Linux x86-64. The step exposes `path`, `version` and `sha256`. Use `steps.banda.outputs.path` if another tool also changes PATH.
+The action works [before or after checkout](.github/workflows/action.yml). The commit is pinned to the signed Preview 8 tag. The action installs Preview 8. Set `with: {libc: musl}` for static Linux x86-64. The step exposes `path`, `version` and `sha256`. Use `steps.banda.outputs.path` if another tool also changes PATH.
 
 Use a Linux x86-64, Linux ARM64 or Apple silicon runner on macOS 12 or later. On self-hosted runners, check the [CPU requirements](#direct-downloads) and provide Bash, Python 3, system curl and a `RUNNER_TEMP` directory that allows execution. If curl needs a proxy, set `HTTPS_PROXY`.
 
