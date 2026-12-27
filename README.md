@@ -198,6 +198,25 @@ On Linux, a **Closure Compiler** source edit went from 5.67 s to 5.53 s, while i
 
 The [Mac](benchmarks/preview-7/ci/macos-arm64-upstream.md) and [Linux](benchmarks/preview-7/ci/linux-amd64-upstream.md) reports include a third configuration with [Elide 1.7.0-rc.3](https://github.com/elide-dev/elide/releases/tag/v1.7.0-rc.3) and [rules_elide](https://github.com/elide-dev/rules_elide/tree/b597d600ccdcdf442e12ff70f67da2102cfd4cb9). That configuration sped up the Dagger Kotlin edit by 2.20× on the Mac and 2.90× on Linux compared with stock. It also used more memory and slowed several first builds.
 
+### C and C++ projects
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-7/native-dark.svg">
+  <img width="100%" src="benchmarks/preview-7/native-light.svg" alt="Brotli, Snappy, RE2 and Abseil. Unchanged builds ran 2.23–2.33× as fast on macOS and 3.16–4.50× on Linux. All four used more server memory.">
+</picture>
+
+The [Mac](benchmarks/preview-7/ci/macos-arm64-native.md) and [Linux](benchmarks/preview-7/ci/linux-amd64-native.md) builds produced matching object bytes with the same host compilers. Preview 7 won on median time across the four targets and three build phases on both hosts. Peak server RSS on unchanged builds rose **13–46% on macOS** and **33–76% on Linux**.
+
+### Reducing server memory
+
+To try a later first Truffle compilation on Preview 7, put this startup option before the Bazel command. Use the same option on the next build to keep the server running.
+
+```sh
+bazel --host_jvm_args=-Dpolyglot.engine.FirstTierCompilationThreshold=5000 build //...
+```
+
+On the M4 Max, this configuration beat stock Bazel on both time and peak server RSS across all 30 project and phase comparisons. Unchanged builds ran **2.19–2.92× as fast** and used **24–47% less server memory**. On Linux, all 30 comparisons were faster and seven used less peak memory. The [experiment](benchmarks/preview-7/ci#delaying-the-first-truffle-compilation) used the same binaries and compilers as the default comparison. The flag changes when Truffle starts compiling frequently called code.
+
 ### Starting a server and building twice
 
 <picture>

@@ -26,6 +26,51 @@ The chart compares **Banda with the stock compilers** against stock Bazel. Each 
   <img src="../projects-light.svg" alt="Six upstream targets compared on first builds, source edits, unchanged builds and resident memory">
 </picture>
 
+## C and C++ projects
+
+[Linux report](linux-amd64-native.md) · [Raw samples](linux-amd64-native.json) · [Mac report](macos-arm64-native.md) · [Raw samples](macos-arm64-native.json) · [Linux run](https://github.com/elide-dev/trufflestar/actions/runs/52150696287) · [Mac job](https://github.com/elide-dev/trufflestar/actions/runs/52145327890/job/161243528514)
+
+Each pair uses the same host compiler and builds the same static library. The harness edits one C or C++ source on a disposable copy and verifies the member names and object bytes inside each archive. This covers the Brotli encoder, Snappy, RE2 and Abseil Strings. These four upstream targets were held out of PGO training. The first build, edit and unchanged build use the same timing and memory definitions as the Java and Kotlin chart.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../native-dark.svg">
+  <img src="../native-light.svg" alt="Brotli, Snappy, RE2 and Abseil Strings compared with stock Bazel on Linux and macOS">
+</picture>
+
+## Delaying the first Truffle compilation
+
+This experiment uses the published executable with one startup flag. During package loading, some macros run hundreds of times and then stop as Bazel reuses their results. Raising the first-tier threshold lets more of those macros finish without paying the memory cost of compilation. Hot code can still reach the optimizing tier.
+
+```sh
+bazel --host_jvm_args=-Dpolyglot.engine.FirstTierCompilationThreshold=5000 build //...
+```
+
+Keep startup settings the same between invocations to reuse the daemon. Changing the flag restarts the server. To keep the setting across commands, add this line to your personal `~/.bazelrc`.
+
+```text
+startup --host_jvm_args=-Dpolyglot.engine.FirstTierCompilationThreshold=5000
+```
+
+The [Mac run](https://github.com/elide-dev/trufflestar/actions/runs/52145889201) completed all 90 pairs with lower elapsed time and lower server RSS for Banda. See the [per-target report](macos-arm64-threshold.md) and [raw samples](macos-arm64-threshold.json). The narrowest lead was 1.01× on a Closure Compiler edit. Three rounds cannot establish a stable advantage that small.
+
+The [Linux run](https://github.com/elide-dev/trufflestar/actions/runs/52151616863) also finished faster in 90 of 90 pairs, with lower sampled peak RSS in 23. On the unchanged builds, Brotli, Snappy and RE2 used less server memory. The other seven targets used more. See the [Linux report](linux-amd64-threshold.md) and [raw samples](linux-amd64-threshold.json).
+
+| Host | Settings | Faster | Lower phase peak RSS | Both |
+| --- | --- | ---: | ---: | ---: |
+| Apple M4 Max | Default | 30/30 | 3/30 | 3/30 |
+| Apple M4 Max | First tier at 5,000 | 30/30 | 30/30 | 30/30 |
+| Linux x86-64 | Default | 30/30 | 0/30 | 0/30 |
+| Linux x86-64 | First tier at 5,000 | 30/30 | 7/30 | 7/30 |
+
+Each count covers ten targets and three phases, using the median of three pairs per target and phase. The defaults combine the two disjoint project suites above. These trials measured peak RSS only.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../threshold-dark.svg">
+  <img src="../threshold-light.svg" alt="First build, source edit, unchanged build and server RSS with the experimental first-tier threshold set to 5,000">
+</picture>
+
+Both sides use the same compilers. Each ratio uses the stock trials from the same run. The defaults and the threshold experiment ran separately. Comparing their absolute times or RSS across runs also captures differences in machine load and stock JVM behavior. Select `suite=upstream` and `first_tier=5000` to repeat this experiment.
+
 ## C++ and TruffleCEL
 
 Each C++ trial starts a new server with a fresh output base after fetching dependencies, then builds the same executable again. This small C++ fixture was also used for profile-guided optimization. Each TruffleCEL configuration uses its own warmed daemon for 30 cycles. Each cycle repeats the last build, changes a BUILD attribute, then edits a loaded module in a [pinned checkout](https://github.com/elide-dev/trufflecel/tree/b2d861b04420fa6640a98fe9a3390358fb4d76a7). This tests a single rule added by the harness. The full TruffleCEL Java library is measured separately above.
@@ -84,7 +129,7 @@ python3 tools/banda/benchmark_release.py dist/preview-7-replay \
 tools/report-bench dist/preview-7-replay/build.json
 ```
 
-Maintainers can dispatch [Benchmark published Banda releases](https://github.com/elide-dev/trufflestar/actions/workflows/release-benchmarks.yml) on main. Select `fixtures` or `upstream` and `macos-arm64`, `linux-amd64` or `both`. Download the corresponding `published-<platform>` artifact. The upstream suite compares against stock and does not use the earlier preview.
+Maintainers can dispatch [Benchmark published Banda releases](https://github.com/elide-dev/trufflestar/actions/workflows/release-benchmarks.yml) on main. Choose `macos-arm64`, `linux-amd64` or `both`. Select `fixtures` for the C++ example and TruffleCEL edits, `jvm` for the six Java and Kotlin targets, `native` for the four C and C++ targets or `upstream` for all ten. Leave `first_tier` at `default` to reproduce the release charts. Download the corresponding `published-<platform>` artifact. Only the fixtures include Preview 6.
 
 To rebuild the light and dark charts from this repository, start at the **Banda** root. The [renderer](../render.py) uses the [TruffleData chart code and typefaces](https://github.com/elide-dev/truffledata/tree/7750c410277951b93d6c1f8c03dd091077398481/tools/bench) and checks the renderer digest, executable hashes and trial counts.
 

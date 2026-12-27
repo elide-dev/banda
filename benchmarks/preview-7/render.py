@@ -52,12 +52,19 @@ def check_release(meta, host):
 
 
 def panel(cards, title, series, rss=False):
-    rows = []
-    for label, samples in zip(("Banda", "Bazel"), series, strict=True):
-        values = [
+    values = [
+        [
             s["server"]["peak_rss_bytes"] / 2**20 if rss else s["seconds"] * 1000
             for s in samples
         ]
+        for samples in series
+    ]
+    return comparison(cards, title, values, rss)
+
+
+def comparison(cards, title, series, rss):
+    rows = []
+    for label, values in zip(("Banda", "Bazel"), series, strict=True):
         if not all(math.isfinite(v) and v > 0 for v in values):
             raise ValueError(f"Invalid readings for {label}, {title}")
         lo, mid, hi = quantiles(values, n=4, method="inclusive")
@@ -101,7 +108,7 @@ def build_row(cards, file, host, label, count):
         [
             panel(cards, "First build", cold),
             panel(cards, "Unchanged rebuild", warm),
-            panel(cards, "First build · server RSS", cold, True),
+            panel(cards, "First build · peak RSS", cold, True),
         ],
     )
 
@@ -124,7 +131,7 @@ def edits_row(cards, file, host, label):
         [
             panel(cards, "BUILD edit", readings("build_edit")),
             panel(cards, ".bzl edit", readings("module_edit")),
-            panel(cards, "BUILD edit · server RSS", readings("build_edit"), True),
+            panel(cards, "BUILD edit · peak RSS", readings("build_edit"), True),
         ],
     )
 
@@ -141,9 +148,9 @@ def render(cards, theme, title, subtitle, groups, note):
         svg.rect(WIDTH - offset, 34, 12, 12, color, 3)
         svg.text(WIDTH - offset + 20, 45, legend, 13.5, "sans", 550, "ink2")
     y = 143
-    pw = (WIDTH - 2 * PAD - 2 * GAP) / 3
     description = []
     for host, detail, panels in groups:
+        pw = (WIDTH - 2 * PAD - (len(panels) - 1) * GAP) / len(panels)
         svg.line(PAD, y, WIDTH - PAD, y, "border")
         svg.text(PAD, y + 33, host, 19, "display", 650, "eyebrow")
         svg.text(WIDTH - PAD, y + 33, detail, 12.5, "mono", 450, "muted", "end")
@@ -182,10 +189,82 @@ def finish(svg, height, title, description):
     return svg.document(WIDTH, height, title, ". ".join(description) + ".")
 
 
-def projects(cards, theme, hosts):
-    title = "Java and Kotlin builds on six upstream targets"
+JVM = {
+    "guice": "Guice",
+    "flogger": "Flogger",
+    "flogger-checks": "Flogger checks",
+    "closure-compiler": "Closure Compiler",
+    "dagger": "Dagger · Hilt",
+    "trufflecel": "TruffleCEL",
+}
+NATIVE = {
+    "brotli": "Brotli encoder",
+    "snappy": "Snappy",
+    "re2": "RE2",
+    "abseil-cpp": "Abseil Strings",
+}
+
+
+def upstream_samples(platform, host, suite):
+    names = {"projects": JVM, "native": NATIVE}.get(suite, JVM | NATIVE)
+    experiment = suite in ("threshold", "retained")
+    suffix = "upstream" if suite == "projects" else suite
+    lanes = ("stock", "banda", "elide") if suite == "projects" else ("stock", "banda")
+    expected = {
+        (project, lane, r) for project in names for lane in lanes for r in (1, 2, 3)
+    }
+    file = f"{platform}-{suffix}.json"
+    data = json.loads((HERE / "ci" / file).read_text())
+    config = data["config"]
+    if (
+        data["failures"]
+        or config["rounds"] != 3
+        or config.get("control") != "stock"
+        or config.get("banda_first_tier_threshold") != (5000 if experiment else None)
+        or config["jobs"] != 4
+        or config["host"]["platform"] != host
+        or config["projects"].keys() != names.keys()
+    ):
+        raise ValueError(f"Incomplete upstream comparison in {file}")
+    check_release(
+        {
+            "native_version": data["banda"]["version"],
+            "bazel": config["stock"]["version"].removeprefix("bazel "),
+            "sha256": {
+                "native": data["banda"]["sha256"],
+                "stock": config["stock"]["sha256"],
+            },
+        },
+        host,
+    )
+    samples = {(t["project"], t["lane"], t["round"]): t for t in data["trials"]}
+    if len(samples) != len(data["trials"]) or samples.keys() != expected:
+        raise ValueError(f"Duplicate or missing upstream trials in {file}")
+    for project in names:
+        unit, digest = (
+            ("objects", "object_bytes")
+            if project in NATIVE
+            else ("classes", "class_bytes")
+        )
+        for r in (1, 2, 3):
+            a, b = (samples[project, k, r]["output"] for k in ("stock", "banda"))
+            if a != b or not a.get(unit) or not a.get(digest):
+                raise ValueError(f"Unverified output for {project} in {file}")
+    return names, config, samples
+
+
+def projects(cards, theme, hosts, suite):
+    title = {
+        "projects": "Java and Kotlin builds on six upstream targets",
+        "native": "C and C++ builds on four upstream targets",
+        "threshold": "Ten targets with the first-tier threshold set to 5,000",
+    }[suite]
+    experiment = suite == "threshold"
+    label = "BANDA   /   PREVIEW 7"
+    if experiment:
+        label += "   /   STARTUP OPTION EXPERIMENT"
     svg = cards.Svg(theme)
-    svg.text(PAD, 45, "BANDA   /   PREVIEW 7", 13, "mono", 600, "eyebrow")
+    svg.text(PAD, 45, label, 13, "mono", 600, "eyebrow")
     svg.text(PAD, 87, title, 34, "display", 650)
     svg.text(
         PAD,
@@ -196,41 +275,10 @@ def projects(cards, theme, hosts):
         400,
         "ink2",
     )
-    names = {
-        "guice": "Guice",
-        "flogger": "Flogger",
-        "flogger-checks": "Flogger checks",
-        "closure-compiler": "Closure Compiler",
-        "dagger": "Dagger · Hilt",
-        "trufflecel": "TruffleCEL",
-    }
     y = 143
     desc = []
-    for file, host, label in hosts:
-        data = json.loads((HERE / "ci" / file).read_text())
-        config = data["config"]
-        if (
-            data["failures"]
-            or config["rounds"] != 3
-            or config["host"]["platform"] != host
-        ):
-            raise ValueError(f"Incomplete upstream comparison in {file}")
-        check_release(
-            {
-                "native_version": data["banda"]["version"],
-                "bazel": config["stock"]["version"].removeprefix("bazel "),
-                "sha256": {
-                    "native": data["banda"]["sha256"],
-                    "stock": config["stock"]["sha256"],
-                },
-            },
-            host,
-        )
-        samples = {
-            (t["project"], t["lane"], t["round"]): t["phases"] for t in data["trials"]
-        }
-        if len(samples) != len(data["trials"]) or len(samples) != len(names) * 9:
-            raise ValueError("Duplicate or missing upstream trials")
+    for platform, host, label in hosts:
+        names, config, samples = upstream_samples(platform, host, suite)
         svg.line(PAD, y, WIDTH - PAD, y, "border")
         svg.text(PAD, y + 34, label, 19, "display", 650, "eyebrow")
         svg.text(
@@ -244,7 +292,7 @@ def projects(cards, theme, hosts):
             "end",
         )
         desc.append(label)
-        headers = ["First build", "Source edit", "Unchanged", "Hot server RSS"]
+        headers = ["First build", "Source edit", "Unchanged", "Peak RSS · repeat"]
         for i, h in enumerate(headers):
             svg.text(336 + i * 208, y + 70, h, 15, "sans", 600, "ink", "middle")
         y += 82
@@ -255,12 +303,14 @@ def projects(cards, theme, hosts):
                 rss = i == 3
                 values = []
                 for r in (1, 2, 3):
-                    a, b = [samples[project, k, r][phase] for k in ("stock", "banda")]
-                    values.append(
-                        b["server_peak_rss"] / a["server_peak_rss"]
-                        if rss
-                        else a["elapsed_ns"] / b["elapsed_ns"]
+                    metric = "server_peak_rss" if rss else "elapsed_ns"
+                    a, b = (
+                        samples[project, k, r]["phases"][phase][metric]
+                        for k in ("stock", "banda")
                     )
+                    if not all(math.isfinite(v) and v > 0 for v in (a, b)):
+                        raise ValueError(f"Invalid {metric} for {project} on {host}")
+                    values.append(b / a if rss else a / b)
                 ratio = median(values)
                 value = f"{ratio - 1:+.0%}" if rss else f"{ratio:.2f}×"
                 desc.append(headers[i] + " " + value)
@@ -274,7 +324,7 @@ def projects(cards, theme, hosts):
     svg.text(
         PAD,
         y + 26,
-        "Medians of paired ratios. First builds start a new server after fetch. An edit recompiles one source. Hot builds change nothing.",
+        "Medians of paired ratios. First builds start a new server after fetch. An edit recompiles one source. Repeat builds change nothing.",
         13,
         "sans",
         450,
@@ -283,7 +333,7 @@ def projects(cards, theme, hosts):
     svg.text(
         PAD,
         y + 48,
-        "Hot server RSS compares the sampled peak for the Bazel server alone. A positive change means more memory.",
+        "Peak RSS covers only the Bazel server during the unchanged build. A positive change means more memory.",
         13,
         "sans",
         450,
@@ -324,18 +374,20 @@ def main():
             "Each cycle repeats a build, edits a BUILD file, then changes a loaded Starlark module.",
         ),
     }
-    upstream = [
-        ("linux-amd64-upstream.json", "linux-x86_64", linux),
-        ("macos-arm64-upstream.json", "darwin-arm64", mac),
+    hosts = [
+        ("linux-amd64", "linux-x86_64", linux),
+        ("macos-arm64", "darwin-arm64", mac),
     ]
     specs["projects"] = None
+    specs["native"] = None
+    specs["threshold"] = None
     for slug, spec in specs.items():
         for theme in ("light", "dark"):
             path = HERE / f"{slug}-{theme}.svg"
             svg = (
                 render(cards, theme, *spec)
                 if spec
-                else projects(cards, theme, upstream)
+                else projects(cards, theme, hosts, slug)
             )
             ElementTree.fromstring(svg)
             if args.check:

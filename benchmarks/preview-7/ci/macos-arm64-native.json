@@ -1,0 +1,2562 @@
+{
+  "date": "2026-12-27",
+  "revision": "5f9dce06ba6e8d87ae7c4ea2937165ff2c63f15b",
+  "banda_source": "38889a863fdedd493832ce0d40a59bf9afa0b1ab",
+  "banda": {
+    "version": "bazel 9.4.0-trufflestar.7",
+    "sha256": "b778a1ed44155c370c8457a1539e9fa3d2bdbd795d2360404ac13d9409e18d8c"
+  },
+  "config": {
+    "schema": 3,
+    "rss_scope": "bazel-server",
+    "control": "stock",
+    "install_elide_once": false,
+    "protocol": {
+      "runner.py": "75d3fb0f80b858bca8d060ead327271078d07dd64a7c5fa4b86b3569b6e6f832",
+      "metrics.py": "1a48e29f40b5cfd10aa8a3463a27e100ef09fcc46ee571427e32e7e3638dd117",
+      "invoke": "c86b33f98f4b2f157da034116886b007cc7260e6483c9ef9f880cd3dc3bc58c7",
+      "stack.py": "a336d55f2d4a18cd5d0f7e5507d819bd0dfbf4b309e34b6b413081f046f2d93c",
+      "workers.bzl": "799121cd0131f74b594772c3b47ef263d12457bf4f57a4fbf450cead705fbf95",
+      "kotlin.py": "8aa312461746516f239cf51ed62f5df8f9425d94ca31244f776af908da34a982",
+      "native.py": "7f451749c9d8787768b3c3b263f14e63e6e943e276baa2a0a1f06ab0bcadc5f2",
+      "../bench_metrics.py": "5dbfdc0dbc930d54ecf1f5282e6bbf2916bac00b8d2e2b68ae71e90d4c62fc2c"
+    },
+    "host": {
+      "platform": "darwin-arm64",
+      "cpu": "Apple M4 Max",
+      "kernel": "25.5.0",
+      "cores": 16
+    },
+    "jdk": "25.0.2+10-69",
+    "kotlin_language_api": "2.2",
+    "kotlin_jvm_target": "1.8",
+    "stock": {
+      "version": "bazel 9.4.0",
+      "sha256": "e5c965578ee480a1f1ada75f8679db1e32a1b1a6740a5c11100b8f9cbc803266"
+    },
+    "codspeed": "5.8.3",
+    "jobs": 4,
+    "rounds": 3,
+    "overlay": {
+      "rules_elide": "b597d600ccdcdf442e12ff70f67da2102cfd4cb9",
+      "worker_protobuf_sha256": {
+        "4.36.2": "0773e72eaf375e1285df330575bfec5bda5da674d544d0e142a17f89c8f754da",
+        "4.37.1": "fd095d0dfc1823c6278def082433c7d644def7518d81f033f13592b1e3c143b3"
+      },
+      "rules_elide_sha256": "194a7685cb2a3fc1d16ed677f0e9c5303063106efa71758488d90bfd40f95156",
+      "elide": "1.7.0-rc.3",
+      "elide_tgz_sha256": {
+        "linux_amd64": "c99938b7e4dcca92a4294e3daa265625d16a97d222bcd388843412930875b103",
+        "linux_arm64": "731d7a0d270a412f613e79d7fa95b97d85b7f1623a1e1a1d03f3e2f269b0aaae",
+        "macos_arm64": "c73f678f8f9d8ad8fdfc16b19f7f5882253e1ed6318fecc890bb7b077ddaf76e"
+      },
+      "google_bazel_common_rules_jvm_external": "7.3"
+    },
+    "projects": {
+      "brotli": {
+        "repo": "google/brotli",
+        "rev": "eb91887887564007363be8e098a1809bae3967b0",
+        "sha256": "790262e71bf8a9085e60faceea97da64e43a54ebef44ca132ae3b032cf1cbe75",
+        "language": "c",
+        "target": "//:brotlienc",
+        "edit": "c/enc/encode.c",
+        "archive": "libbrotlienc.a",
+        "mnemonic": "CppCompile",
+        "flags": [
+          "--compilation_mode=fastbuild",
+          "--dynamic_mode=off"
+        ]
+      },
+      "snappy": {
+        "repo": "google/snappy",
+        "rev": "946606459314e55d029c85f9a8c46f8809467f0f",
+        "sha256": "78767c8f8d9ac0eb26a7ab04ed33ed9b33b9de7f80434bc66d4792fb55c83cb8",
+        "language": "c++",
+        "target": "//:snappy",
+        "edit": "snappy.cc",
+        "archive": "libsnappy.a",
+        "mnemonic": "CppCompile",
+        "flags": [
+          "--compilation_mode=fastbuild",
+          "--dynamic_mode=off",
+          "--cxxopt=-std=c++17"
+        ]
+      },
+      "re2": {
+        "repo": "google/re2",
+        "rev": "f8d59480c652c6ced3de7de5a54f43769c6feb1a",
+        "sha256": "de56e7730fa8aa2a6a14419011ab1dc9c194e492cba702c07867b30d0198a6db",
+        "language": "c++",
+        "target": "//:re2",
+        "edit": "re2/re2.cc",
+        "archive": "libre2.a",
+        "mnemonic": "CppCompile",
+        "flags": [
+          "--compilation_mode=fastbuild",
+          "--dynamic_mode=off",
+          "--cxxopt=-std=c++17"
+        ]
+      },
+      "abseil-cpp": {
+        "repo": "abseil/abseil-cpp",
+        "rev": "c8713eceb8a95713b52c067c735ef4dd8cdba460",
+        "sha256": "af764ae11b3eb49730e22929c57a34fe5c05d0dab1d4e79d0130e05b157fb1f1",
+        "language": "c++",
+        "target": "//absl/strings:strings",
+        "edit": "absl/strings/str_cat.cc",
+        "archive": "absl/strings/libstrings.a",
+        "mnemonic": "CppCompile",
+        "flags": [
+          "--compilation_mode=fastbuild",
+          "--dynamic_mode=off",
+          "--cxxopt=-std=c++17"
+        ]
+      }
+    },
+    "lanes": {
+      "brotli": [
+        "stock",
+        "banda"
+      ],
+      "snappy": [
+        "stock",
+        "banda"
+      ],
+      "re2": [
+        "stock",
+        "banda"
+      ],
+      "abseil-cpp": [
+        "stock",
+        "banda"
+      ]
+    }
+  },
+  "trials": [
+    {
+      "project": "brotli",
+      "lane": "stock",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 10643971791,
+          "server_peak_rss": 410861568,
+          "server_end_rss": 410861568,
+          "samples": 874,
+          "max_gap_ns": 16815834,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 54,
+          "non_status_actions": 53,
+          "analysis_ms": 309,
+          "execution_ms": 6860,
+          "critical_path": "6.586226166s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "ec0fab9a3944c96d55e429119d8cf0d6e6195a5a29d61642e1f9c683afab5aca",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 250608875,
+          "server_peak_rss": 443334656,
+          "server_end_rss": 441401344,
+          "samples": 21,
+          "max_gap_ns": 15133292,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 2,
+          "execution_ms": 151,
+          "critical_path": "0.147121541s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 88872042,
+          "server_peak_rss": 458129408,
+          "server_end_rss": 458129408,
+          "samples": 7,
+          "max_gap_ns": 12431625,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 3,
+          "execution_ms": 1,
+          "critical_path": "0.001025291s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 23,
+        "object_names": "ccaf4103f06d17cb4d541b1d9d05348e3b8f524f87cfa7e66e3eb55c904ffb80",
+        "object_bytes": "5030b39795d9965abde44cf7ad8a56a16b487e24f44e571a6ce3f5609c7b90ff"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "brotli",
+      "lane": "banda",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 8486690750,
+          "server_peak_rss": 610631680,
+          "server_end_rss": 610631680,
+          "samples": 689,
+          "max_gap_ns": 15165083,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 54,
+          "non_status_actions": 53,
+          "analysis_ms": 97,
+          "execution_ms": 6303,
+          "critical_path": "6.044681375s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "ec0fab9a3944c96d55e429119d8cf0d6e6195a5a29d61642e1f9c683afab5aca",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 183565333,
+          "server_peak_rss": 611827712,
+          "server_end_rss": 611663872,
+          "samples": 15,
+          "max_gap_ns": 15123667,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 142,
+          "critical_path": "0.141026251s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 39630417,
+          "server_peak_rss": 611893248,
+          "server_end_rss": 611893248,
+          "samples": 3,
+          "max_gap_ns": 15090375,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000453833s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 23,
+        "object_names": "ccaf4103f06d17cb4d541b1d9d05348e3b8f524f87cfa7e66e3eb55c904ffb80",
+        "object_bytes": "5030b39795d9965abde44cf7ad8a56a16b487e24f44e571a6ce3f5609c7b90ff"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "snappy",
+      "lane": "banda",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 8696366000,
+          "server_peak_rss": 587268096,
+          "server_end_rss": 587268096,
+          "samples": 711,
+          "max_gap_ns": 15157625,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 16,
+          "non_status_actions": 15,
+          "analysis_ms": 86,
+          "execution_ms": 6355,
+          "critical_path": "6.351939790s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "8da25b8e196d34fa5dd1f818d07a33fa4900b4cda436112ae768ed5646b78426",
+          "cpp_compile": 3,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 381174375,
+          "server_peak_rss": 588070912,
+          "server_end_rss": 588070912,
+          "samples": 30,
+          "max_gap_ns": 15123333,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 338,
+          "critical_path": "0.337600709s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 38040959,
+          "server_peak_rss": 588087296,
+          "server_end_rss": 588087296,
+          "samples": 3,
+          "max_gap_ns": 13520166,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000517917s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 2,
+        "object_names": "e4e29e20b6f15f30a8f2f473aa4b1cbf5f197bf9ba9c31029ca840254c5953b7",
+        "object_bytes": "3806df3cec56a24506e9f72e0fac71aa50b128e4cbae43938c5b748c46a307fa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "snappy",
+      "lane": "stock",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 9752405166,
+          "server_peak_rss": 408371200,
+          "server_end_rss": 406913024,
+          "samples": 810,
+          "max_gap_ns": 16615917,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 16,
+          "non_status_actions": 15,
+          "analysis_ms": 293,
+          "execution_ms": 6014,
+          "critical_path": "5.997175876s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "8da25b8e196d34fa5dd1f818d07a33fa4900b4cda436112ae768ed5646b78426",
+          "cpp_compile": 3,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 450436916,
+          "server_peak_rss": 432619520,
+          "server_end_rss": 432619520,
+          "samples": 38,
+          "max_gap_ns": 15186625,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 2,
+          "execution_ms": 351,
+          "critical_path": "0.346657875s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 84735166,
+          "server_peak_rss": 445677568,
+          "server_end_rss": 445677568,
+          "samples": 7,
+          "max_gap_ns": 15154958,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 2,
+          "execution_ms": 1,
+          "critical_path": "0.001041875s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 2,
+        "object_names": "e4e29e20b6f15f30a8f2f473aa4b1cbf5f197bf9ba9c31029ca840254c5953b7",
+        "object_bytes": "3806df3cec56a24506e9f72e0fac71aa50b128e4cbae43938c5b748c46a307fa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "re2",
+      "lane": "stock",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 33578223084,
+          "server_peak_rss": 741179392,
+          "server_end_rss": 741179392,
+          "samples": 2733,
+          "max_gap_ns": 17736167,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 256,
+          "non_status_actions": 255,
+          "analysis_ms": 435,
+          "execution_ms": 29890,
+          "critical_path": "6.751319459s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "d3a0a90807b5e6b67e9d570d7c281e479f285bd418342257e550474c418960b1",
+          "cpp_compile": 138,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 634500500,
+          "server_peak_rss": 771686400,
+          "server_end_rss": 768147456,
+          "samples": 53,
+          "max_gap_ns": 15239959,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 8,
+          "execution_ms": 510,
+          "critical_path": "0.504939501s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 94618208,
+          "server_peak_rss": 792772608,
+          "server_end_rss": 792772608,
+          "samples": 7,
+          "max_gap_ns": 16878125,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 5,
+          "execution_ms": 1,
+          "critical_path": "0.000961s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 22,
+        "object_names": "4ce05bd24648d36820562826399f060c4a404632d3b1b36a10914241e0f517b6",
+        "object_bytes": "96d1d95e2f0ac4d6cec986138967c39aacbec99951eb54318eadc455957fe6e9"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "re2",
+      "lane": "banda",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 31816858542,
+          "server_peak_rss": 1153286144,
+          "server_end_rss": 1152679936,
+          "samples": 2577,
+          "max_gap_ns": 15237375,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 256,
+          "non_status_actions": 255,
+          "analysis_ms": 162,
+          "execution_ms": 29678,
+          "critical_path": "6.637255333s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "d3a0a90807b5e6b67e9d570d7c281e479f285bd418342257e550474c418960b1",
+          "cpp_compile": 138,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 569703459,
+          "server_peak_rss": 1154465792,
+          "server_end_rss": 1154105344,
+          "samples": 45,
+          "max_gap_ns": 15140000,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 1,
+          "execution_ms": 512,
+          "critical_path": "0.510667417s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 39627125,
+          "server_peak_rss": 1154203648,
+          "server_end_rss": 1154203648,
+          "samples": 3,
+          "max_gap_ns": 11526250,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000434958s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 22,
+        "object_names": "4ce05bd24648d36820562826399f060c4a404632d3b1b36a10914241e0f517b6",
+        "object_bytes": "96d1d95e2f0ac4d6cec986138967c39aacbec99951eb54318eadc455957fe6e9"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "abseil-cpp",
+      "lane": "banda",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 14405596708,
+          "server_peak_rss": 805552128,
+          "server_end_rss": 805552128,
+          "samples": 1175,
+          "max_gap_ns": 16053416,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 62,
+          "non_status_actions": 61,
+          "analysis_ms": 144,
+          "execution_ms": 11281,
+          "critical_path": "6.798875375s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b2ae9dc17cb0573cac43a19d253d583f2c5ce4f9a048946f8479045d65511e90",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 791934125,
+          "server_peak_rss": 806371328,
+          "server_end_rss": 806256640,
+          "samples": 65,
+          "max_gap_ns": 15132167,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 747,
+          "critical_path": "0.746057501s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 39598042,
+          "server_peak_rss": 806289408,
+          "server_end_rss": 806289408,
+          "samples": 3,
+          "max_gap_ns": 14725500,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000407083s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 14,
+        "object_names": "a504acbdd2a5731c604dcba42b76090e90030b64d307341c63d048b07576d4ea",
+        "object_bytes": "fb6011709be44cea84240c42072f5bcfc30858318ff1ea9a58838e0cdb9945aa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "abseil-cpp",
+      "lane": "stock",
+      "round": 1,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 15972147916,
+          "server_peak_rss": 656293888,
+          "server_end_rss": 656293888,
+          "samples": 1311,
+          "max_gap_ns": 18688500,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 62,
+          "non_status_actions": 61,
+          "analysis_ms": 463,
+          "execution_ms": 11344,
+          "critical_path": "6.792487583s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b2ae9dc17cb0573cac43a19d253d583f2c5ce4f9a048946f8479045d65511e90",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 882048459,
+          "server_peak_rss": 688685056,
+          "server_end_rss": 680329216,
+          "samples": 73,
+          "max_gap_ns": 15156417,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 5,
+          "execution_ms": 777,
+          "critical_path": "0.771037542s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 92241875,
+          "server_peak_rss": 698384384,
+          "server_end_rss": 698384384,
+          "samples": 8,
+          "max_gap_ns": 13499166,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 5,
+          "execution_ms": 1,
+          "critical_path": "0.001103250s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 14,
+        "object_names": "a504acbdd2a5731c604dcba42b76090e90030b64d307341c63d048b07576d4ea",
+        "object_bytes": "fb6011709be44cea84240c42072f5bcfc30858318ff1ea9a58838e0cdb9945aa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "brotli",
+      "lane": "banda",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 8320395375,
+          "server_peak_rss": 603914240,
+          "server_end_rss": 603914240,
+          "samples": 677,
+          "max_gap_ns": 15164167,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 54,
+          "non_status_actions": 53,
+          "analysis_ms": 93,
+          "execution_ms": 6136,
+          "critical_path": "5.865785250s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "ec0fab9a3944c96d55e429119d8cf0d6e6195a5a29d61642e1f9c683afab5aca",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 188789583,
+          "server_peak_rss": 605208576,
+          "server_end_rss": 605208576,
+          "samples": 16,
+          "max_gap_ns": 15136958,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 145,
+          "critical_path": "0.143718792s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 39077417,
+          "server_peak_rss": 605093888,
+          "server_end_rss": 605093888,
+          "samples": 3,
+          "max_gap_ns": 15128833,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000416084s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 23,
+        "object_names": "ccaf4103f06d17cb4d541b1d9d05348e3b8f524f87cfa7e66e3eb55c904ffb80",
+        "object_bytes": "5030b39795d9965abde44cf7ad8a56a16b487e24f44e571a6ce3f5609c7b90ff"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "brotli",
+      "lane": "stock",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 9880295167,
+          "server_peak_rss": 424181760,
+          "server_end_rss": 424181760,
+          "samples": 809,
+          "max_gap_ns": 15986709,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 54,
+          "non_status_actions": 53,
+          "analysis_ms": 344,
+          "execution_ms": 6200,
+          "critical_path": "5.911133291s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "ec0fab9a3944c96d55e429119d8cf0d6e6195a5a29d61642e1f9c683afab5aca",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 256670084,
+          "server_peak_rss": 452640768,
+          "server_end_rss": 451395584,
+          "samples": 22,
+          "max_gap_ns": 15137125,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 3,
+          "execution_ms": 154,
+          "critical_path": "0.149797292s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 87310459,
+          "server_peak_rss": 466927616,
+          "server_end_rss": 466927616,
+          "samples": 7,
+          "max_gap_ns": 13098959,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 3,
+          "execution_ms": 1,
+          "critical_path": "0.001047167s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 23,
+        "object_names": "ccaf4103f06d17cb4d541b1d9d05348e3b8f524f87cfa7e66e3eb55c904ffb80",
+        "object_bytes": "5030b39795d9965abde44cf7ad8a56a16b487e24f44e571a6ce3f5609c7b90ff"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "snappy",
+      "lane": "stock",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 9633134625,
+          "server_peak_rss": 404029440,
+          "server_end_rss": 401571840,
+          "samples": 790,
+          "max_gap_ns": 15217584,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 16,
+          "non_status_actions": 15,
+          "analysis_ms": 304,
+          "execution_ms": 5828,
+          "critical_path": "5.810342917s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "8da25b8e196d34fa5dd1f818d07a33fa4900b4cda436112ae768ed5646b78426",
+          "cpp_compile": 3,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 454547375,
+          "server_peak_rss": 425558016,
+          "server_end_rss": 416481280,
+          "samples": 38,
+          "max_gap_ns": 15139709,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 3,
+          "execution_ms": 351,
+          "critical_path": "0.347552500s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 86581625,
+          "server_peak_rss": 435961856,
+          "server_end_rss": 435961856,
+          "samples": 7,
+          "max_gap_ns": 15134167,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 3,
+          "execution_ms": 1,
+          "critical_path": "0.001018541s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 2,
+        "object_names": "e4e29e20b6f15f30a8f2f473aa4b1cbf5f197bf9ba9c31029ca840254c5953b7",
+        "object_bytes": "3806df3cec56a24506e9f72e0fac71aa50b128e4cbae43938c5b748c46a307fa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "snappy",
+      "lane": "banda",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 8137011542,
+          "server_peak_rss": 601636864,
+          "server_end_rss": 601636864,
+          "samples": 662,
+          "max_gap_ns": 15885417,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 16,
+          "non_status_actions": 15,
+          "analysis_ms": 88,
+          "execution_ms": 5836,
+          "critical_path": "5.833380916s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "8da25b8e196d34fa5dd1f818d07a33fa4900b4cda436112ae768ed5646b78426",
+          "cpp_compile": 3,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 389889500,
+          "server_peak_rss": 602849280,
+          "server_end_rss": 602849280,
+          "samples": 31,
+          "max_gap_ns": 15140250,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 350,
+          "critical_path": "0.349241292s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 38872709,
+          "server_peak_rss": 602783744,
+          "server_end_rss": 602783744,
+          "samples": 4,
+          "max_gap_ns": 15112125,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000416250s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 2,
+        "object_names": "e4e29e20b6f15f30a8f2f473aa4b1cbf5f197bf9ba9c31029ca840254c5953b7",
+        "object_bytes": "3806df3cec56a24506e9f72e0fac71aa50b128e4cbae43938c5b748c46a307fa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "re2",
+      "lane": "banda",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 31727389792,
+          "server_peak_rss": 1188741120,
+          "server_end_rss": 1188151296,
+          "samples": 2561,
+          "max_gap_ns": 15754667,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 256,
+          "non_status_actions": 255,
+          "analysis_ms": 163,
+          "execution_ms": 29651,
+          "critical_path": "6.626862541s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "d3a0a90807b5e6b67e9d570d7c281e479f285bd418342257e550474c418960b1",
+          "cpp_compile": 138,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 564977875,
+          "server_peak_rss": 1189969920,
+          "server_end_rss": 1189838848,
+          "samples": 47,
+          "max_gap_ns": 15133000,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 2,
+          "execution_ms": 512,
+          "critical_path": "0.510377792s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 41883583,
+          "server_peak_rss": 1189789696,
+          "server_end_rss": 1189789696,
+          "samples": 4,
+          "max_gap_ns": 12011459,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000492s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 22,
+        "object_names": "4ce05bd24648d36820562826399f060c4a404632d3b1b36a10914241e0f517b6",
+        "object_bytes": "96d1d95e2f0ac4d6cec986138967c39aacbec99951eb54318eadc455957fe6e9"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "re2",
+      "lane": "stock",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 33535130958,
+          "server_peak_rss": 725139456,
+          "server_end_rss": 725139456,
+          "samples": 2728,
+          "max_gap_ns": 18813125,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 256,
+          "non_status_actions": 255,
+          "analysis_ms": 456,
+          "execution_ms": 29848,
+          "critical_path": "6.573714708s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "d3a0a90807b5e6b67e9d570d7c281e479f285bd418342257e550474c418960b1",
+          "cpp_compile": 138,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 651924042,
+          "server_peak_rss": 755712000,
+          "server_end_rss": 749797376,
+          "samples": 53,
+          "max_gap_ns": 15151833,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 8,
+          "execution_ms": 532,
+          "critical_path": "0.526946083s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 95667334,
+          "server_peak_rss": 769622016,
+          "server_end_rss": 769622016,
+          "samples": 8,
+          "max_gap_ns": 13251459,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 6,
+          "execution_ms": 1,
+          "critical_path": "0.000809208s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 22,
+        "object_names": "4ce05bd24648d36820562826399f060c4a404632d3b1b36a10914241e0f517b6",
+        "object_bytes": "96d1d95e2f0ac4d6cec986138967c39aacbec99951eb54318eadc455957fe6e9"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "abseil-cpp",
+      "lane": "stock",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 15924707792,
+          "server_peak_rss": 655032320,
+          "server_end_rss": 655032320,
+          "samples": 1308,
+          "max_gap_ns": 18474042,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 62,
+          "non_status_actions": 61,
+          "analysis_ms": 465,
+          "execution_ms": 11390,
+          "critical_path": "6.772650710s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b2ae9dc17cb0573cac43a19d253d583f2c5ce4f9a048946f8479045d65511e90",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 879213916,
+          "server_peak_rss": 678707200,
+          "server_end_rss": 677969920,
+          "samples": 72,
+          "max_gap_ns": 15145708,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 5,
+          "execution_ms": 771,
+          "critical_path": "0.765442417s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 92486291,
+          "server_peak_rss": 704282624,
+          "server_end_rss": 700252160,
+          "samples": 9,
+          "max_gap_ns": 12490667,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 5,
+          "execution_ms": 1,
+          "critical_path": "0.001109625s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 14,
+        "object_names": "a504acbdd2a5731c604dcba42b76090e90030b64d307341c63d048b07576d4ea",
+        "object_bytes": "fb6011709be44cea84240c42072f5bcfc30858318ff1ea9a58838e0cdb9945aa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "abseil-cpp",
+      "lane": "banda",
+      "round": 2,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 14339941083,
+          "server_peak_rss": 786857984,
+          "server_end_rss": 786268160,
+          "samples": 1173,
+          "max_gap_ns": 15178666,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 62,
+          "non_status_actions": 61,
+          "analysis_ms": 144,
+          "execution_ms": 11297,
+          "critical_path": "6.819768458s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b2ae9dc17cb0573cac43a19d253d583f2c5ce4f9a048946f8479045d65511e90",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 788303708,
+          "server_peak_rss": 788054016,
+          "server_end_rss": 788054016,
+          "samples": 64,
+          "max_gap_ns": 15119125,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 743,
+          "critical_path": "0.741798166s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 39970291,
+          "server_peak_rss": 788037632,
+          "server_end_rss": 788037632,
+          "samples": 4,
+          "max_gap_ns": 12193833,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000465334s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 14,
+        "object_names": "a504acbdd2a5731c604dcba42b76090e90030b64d307341c63d048b07576d4ea",
+        "object_bytes": "fb6011709be44cea84240c42072f5bcfc30858318ff1ea9a58838e0cdb9945aa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "brotli",
+      "lane": "stock",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 9981495334,
+          "server_peak_rss": 419020800,
+          "server_end_rss": 418545664,
+          "samples": 830,
+          "max_gap_ns": 17674458,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 54,
+          "non_status_actions": 53,
+          "analysis_ms": 352,
+          "execution_ms": 6220,
+          "critical_path": "5.919716666s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "ec0fab9a3944c96d55e429119d8cf0d6e6195a5a29d61642e1f9c683afab5aca",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 252609292,
+          "server_peak_rss": 442400768,
+          "server_end_rss": 441171968,
+          "samples": 20,
+          "max_gap_ns": 15163250,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 2,
+          "execution_ms": 152,
+          "critical_path": "0.148280500s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 88781542,
+          "server_peak_rss": 456933376,
+          "server_end_rss": 455720960,
+          "samples": 8,
+          "max_gap_ns": 12709292,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 2,
+          "execution_ms": 1,
+          "critical_path": "0.000915750s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 23,
+        "object_names": "ccaf4103f06d17cb4d541b1d9d05348e3b8f524f87cfa7e66e3eb55c904ffb80",
+        "object_bytes": "5030b39795d9965abde44cf7ad8a56a16b487e24f44e571a6ce3f5609c7b90ff"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "brotli",
+      "lane": "banda",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 8423042292,
+          "server_peak_rss": 606519296,
+          "server_end_rss": 606453760,
+          "samples": 692,
+          "max_gap_ns": 15306666,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 54,
+          "non_status_actions": 53,
+          "analysis_ms": 97,
+          "execution_ms": 6206,
+          "critical_path": "5.958368250s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "ec0fab9a3944c96d55e429119d8cf0d6e6195a5a29d61642e1f9c683afab5aca",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 185478917,
+          "server_peak_rss": 607944704,
+          "server_end_rss": 607830016,
+          "samples": 15,
+          "max_gap_ns": 15119375,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 143,
+          "critical_path": "0.141889125s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 38354375,
+          "server_peak_rss": 608436224,
+          "server_end_rss": 608436224,
+          "samples": 3,
+          "max_gap_ns": 11689833,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000457125s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "4aa7fb926738330eb7781b2ea4345655d14d245cfb523d94c9851c0e398d0c75",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 23,
+        "object_names": "ccaf4103f06d17cb4d541b1d9d05348e3b8f524f87cfa7e66e3eb55c904ffb80",
+        "object_bytes": "5030b39795d9965abde44cf7ad8a56a16b487e24f44e571a6ce3f5609c7b90ff"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "snappy",
+      "lane": "banda",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 8126418666,
+          "server_peak_rss": 594149376,
+          "server_end_rss": 593838080,
+          "samples": 675,
+          "max_gap_ns": 15599333,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 16,
+          "non_status_actions": 15,
+          "analysis_ms": 84,
+          "execution_ms": 5828,
+          "critical_path": "5.825357457s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "8da25b8e196d34fa5dd1f818d07a33fa4900b4cda436112ae768ed5646b78426",
+          "cpp_compile": 3,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 388900000,
+          "server_peak_rss": 595787776,
+          "server_end_rss": 595787776,
+          "samples": 32,
+          "max_gap_ns": 15125042,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 347,
+          "critical_path": "0.346636958s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 37593417,
+          "server_peak_rss": 595722240,
+          "server_end_rss": 595722240,
+          "samples": 3,
+          "max_gap_ns": 11068458,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000426541s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 2,
+        "object_names": "e4e29e20b6f15f30a8f2f473aa4b1cbf5f197bf9ba9c31029ca840254c5953b7",
+        "object_bytes": "3806df3cec56a24506e9f72e0fac71aa50b128e4cbae43938c5b748c46a307fa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "snappy",
+      "lane": "stock",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 9553192041,
+          "server_peak_rss": 406880256,
+          "server_end_rss": 400588800,
+          "samples": 787,
+          "max_gap_ns": 16603750,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 16,
+          "non_status_actions": 15,
+          "analysis_ms": 305,
+          "execution_ms": 5813,
+          "critical_path": "5.796767584s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "8da25b8e196d34fa5dd1f818d07a33fa4900b4cda436112ae768ed5646b78426",
+          "cpp_compile": 3,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 456322291,
+          "server_peak_rss": 415809536,
+          "server_end_rss": 412811264,
+          "samples": 37,
+          "max_gap_ns": 15181083,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 3,
+          "execution_ms": 355,
+          "critical_path": "0.351893750s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 90335625,
+          "server_peak_rss": 432881664,
+          "server_end_rss": 432881664,
+          "samples": 8,
+          "max_gap_ns": 12550125,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 3,
+          "execution_ms": 1,
+          "critical_path": "0.000899917s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "49a427a56d4deb143bfa909dd217e1db1fa9c2766a8ff92f5ea711fd5d5e31f4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 2,
+        "object_names": "e4e29e20b6f15f30a8f2f473aa4b1cbf5f197bf9ba9c31029ca840254c5953b7",
+        "object_bytes": "3806df3cec56a24506e9f72e0fac71aa50b128e4cbae43938c5b748c46a307fa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "re2",
+      "lane": "stock",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 33570094959,
+          "server_peak_rss": 731512832,
+          "server_end_rss": 731512832,
+          "samples": 2728,
+          "max_gap_ns": 16736166,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 256,
+          "non_status_actions": 255,
+          "analysis_ms": 445,
+          "execution_ms": 29918,
+          "critical_path": "6.611983417s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "d3a0a90807b5e6b67e9d570d7c281e479f285bd418342257e550474c418960b1",
+          "cpp_compile": 138,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 655351042,
+          "server_peak_rss": 770326528,
+          "server_end_rss": 763838464,
+          "samples": 53,
+          "max_gap_ns": 15160042,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 9,
+          "execution_ms": 528,
+          "critical_path": "0.522883416s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 95077208,
+          "server_peak_rss": 789200896,
+          "server_end_rss": 789200896,
+          "samples": 7,
+          "max_gap_ns": 13427625,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 6,
+          "execution_ms": 1,
+          "critical_path": "0.000877958s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 22,
+        "object_names": "4ce05bd24648d36820562826399f060c4a404632d3b1b36a10914241e0f517b6",
+        "object_bytes": "96d1d95e2f0ac4d6cec986138967c39aacbec99951eb54318eadc455957fe6e9"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "re2",
+      "lane": "banda",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 31749890708,
+          "server_peak_rss": 1134936064,
+          "server_end_rss": 1134542848,
+          "samples": 2556,
+          "max_gap_ns": 15327750,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 256,
+          "non_status_actions": 255,
+          "analysis_ms": 168,
+          "execution_ms": 29593,
+          "critical_path": "6.577475416s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "d3a0a90807b5e6b67e9d570d7c281e479f285bd418342257e550474c418960b1",
+          "cpp_compile": 138,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 589044833,
+          "server_peak_rss": 1136214016,
+          "server_end_rss": 1135837184,
+          "samples": 47,
+          "max_gap_ns": 15132542,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 1,
+          "execution_ms": 531,
+          "critical_path": "0.529435333s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 41095500,
+          "server_peak_rss": 1135886336,
+          "server_end_rss": 1135886336,
+          "samples": 3,
+          "max_gap_ns": 14008000,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000386542s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b85845c25e721c3ce5e6f007accb109e607866b5b54f6dde68fdcef1f5b89e35",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 22,
+        "object_names": "4ce05bd24648d36820562826399f060c4a404632d3b1b36a10914241e0f517b6",
+        "object_bytes": "96d1d95e2f0ac4d6cec986138967c39aacbec99951eb54318eadc455957fe6e9"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "abseil-cpp",
+      "lane": "banda",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 13885394916,
+          "server_peak_rss": 766558208,
+          "server_end_rss": 765952000,
+          "samples": 1133,
+          "max_gap_ns": 15173292,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 62,
+          "non_status_actions": 61,
+          "analysis_ms": 145,
+          "execution_ms": 10988,
+          "critical_path": "6.577684083s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b2ae9dc17cb0573cac43a19d253d583f2c5ce4f9a048946f8479045d65511e90",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 780385084,
+          "server_peak_rss": 767868928,
+          "server_end_rss": 767868928,
+          "samples": 64,
+          "max_gap_ns": 15136875,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 0,
+          "execution_ms": 735,
+          "critical_path": "0.733600375s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 39247542,
+          "server_peak_rss": 767950848,
+          "server_end_rss": 767950848,
+          "samples": 3,
+          "max_gap_ns": 13051208,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 0,
+          "execution_ms": 0,
+          "critical_path": "0.000446083s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 14,
+        "object_names": "a504acbdd2a5731c604dcba42b76090e90030b64d307341c63d048b07576d4ea",
+        "object_bytes": "fb6011709be44cea84240c42072f5bcfc30858318ff1ea9a58838e0cdb9945aa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    },
+    {
+      "project": "abseil-cpp",
+      "lane": "stock",
+      "round": 3,
+      "phases": {
+        "cold": {
+          "elapsed_ns": 15789485916,
+          "server_peak_rss": 636747776,
+          "server_end_rss": 636747776,
+          "samples": 1296,
+          "max_gap_ns": 16551708,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 62,
+          "non_status_actions": 61,
+          "analysis_ms": 488,
+          "execution_ms": 11273,
+          "critical_path": "6.621817500s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "b2ae9dc17cb0573cac43a19d253d583f2c5ce4f9a048946f8479045d65511e90",
+          "cpp_compile": 29,
+          "cpp_archive": 1
+        },
+        "warm": {
+          "elapsed_ns": 866374000,
+          "server_peak_rss": 665370624,
+          "server_end_rss": 660176896,
+          "samples": 70,
+          "max_gap_ns": 15178667,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 3,
+          "non_status_actions": 2,
+          "analysis_ms": 6,
+          "execution_ms": 757,
+          "critical_path": "0.751775458s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 1,
+          "cpp_archive": 1
+        },
+        "hot": {
+          "elapsed_ns": 92478584,
+          "server_peak_rss": 678117376,
+          "server_end_rss": 678117376,
+          "samples": 7,
+          "max_gap_ns": 15165083,
+          "elide_javac_ms": [],
+          "worker_runtime": {},
+          "routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "target_routes": {
+            "elide": 0,
+            "stock": 0
+          },
+          "actions": 1,
+          "non_status_actions": 0,
+          "analysis_ms": 4,
+          "execution_ms": 1,
+          "critical_path": "0.001295417s",
+          "javac": 0,
+          "kotlin": 0,
+          "digest": "0670717a56c14ac68ef337d34b0e87648370ade54a6bc5020a8bf032c06c34b4",
+          "cpp_compile": 0,
+          "cpp_archive": 0
+        }
+      },
+      "output": {
+        "objects": 14,
+        "object_names": "a504acbdd2a5731c604dcba42b76090e90030b64d307341c63d048b07576d4ea",
+        "object_bytes": "fb6011709be44cea84240c42072f5bcfc30858318ff1ea9a58838e0cdb9945aa"
+      },
+      "routes": {
+        "elide": 0,
+        "stock": 0
+      },
+      "target_routes": {
+        "elide": 0,
+        "stock": 0
+      }
+    }
+  ],
+  "failures": []
+}
