@@ -81,9 +81,12 @@ Open a new shell if Rhun updated your profile. To keep Bazelisk or mise in charg
 
 ### GitHub Actions
 
-Use the same installer in CI. The [setup action](action.yml) checks both the installer and the native executable against the manifests in this repository. It adds `bazel` to the job’s PATH and leaves shell profiles alone.
+Save this as `.github/workflows/build.yml`. The [setup action](action.yml) runs Rhun, checks the installer and the native executable against the pinned manifests, and adds `bazel` to the job’s PATH. It leaves shell profiles alone.
 
 ```yaml
+name: Build with Banda
+on: [push, pull_request]
+
 jobs:
   build:
     runs-on: ubuntu-24.04
@@ -97,7 +100,9 @@ jobs:
       - run: bazel build //...
 ```
 
-The action works before or after checkout on the [supported hosts](#direct-downloads). It needs Bash, Python 3 and curl. Set `with: {libc: musl}` for static Linux x86-64. The step exposes `path`, `version` and `sha256`. Use `steps.banda.outputs.path` if another tool also changes PATH.
+The action works [before or after checkout](.github/workflows/action.yml). The pinned revision installs Preview 7. Set `with: {libc: musl}` for static Linux x86-64. The step exposes `path`, `version` and `sha256`. Use `steps.banda.outputs.path` if another tool also changes PATH.
+
+Use a Linux x86-64, Linux ARM64 or Apple silicon runner on macOS 12 or later. On self-hosted runners, check the [CPU requirements](#direct-downloads) and provide Bash, Python 3, system curl and a `RUNNER_TEMP` directory that allows execution. If curl needs a proxy, set `HTTPS_PROXY`.
 
 ### Direct downloads
 

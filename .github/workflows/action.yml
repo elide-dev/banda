@@ -2,9 +2,8 @@ name: Check Banda setup action
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
+  pull_request:
+    paths: &setup-files
       - action.yml
       - .github/install.py
       - .github/test_install.py
@@ -12,6 +11,9 @@ on:
       - releases/**/SHA256SUMS
       - releases/**/banda.rhun
       - tools/*.py
+  push:
+    branches: [main]
+    paths: *setup-files
 
 permissions:
   contents: read
@@ -33,6 +35,27 @@ jobs:
           test "$(command -v bazel)" = "$BAZEL"
           test "$(bazel --version)" = "bazel $VERSION"
           printf '%s  %s\n' "$SHA256" "$BAZEL" | sha256sum -c -
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build after checkout and reload an edited Starlark module
+        env:
+          BAZEL: ${{ steps.banda.outputs.path }}
+        run: |
+          test "$(command -v bazel)" = "$BAZEL"
+          mkdir sample
+          cd sample
+          echo 'module(name = "sample")' > MODULE.bazel
+          cat > BUILD.bazel <<'EOF'
+          load(":values.bzl", "MESSAGE")
+          genrule(name = "hello", outs = ["hello.txt"], cmd = "echo " + MESSAGE + " > $@")
+          EOF
+          trap 'bazel shutdown' EXIT
+          for message in first second; do
+            echo "MESSAGE = \"$message\"" > values.bzl
+            bazel build //:hello
+            test "$(cat bazel-bin/hello.txt)" = "$message"
+          done
 
   smoke:
     strategy:
