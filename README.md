@@ -95,6 +95,8 @@ To profile changes, follow the [CodSpeed guide](https://github.com/elide-dev/tru
 
 On an Apple M5 Max, Preview 6 repeated a small C++ build in **32.24 ms** versus **69.55 ms** for stock Bazel 9.4.0. On a separate incremental target, a module edit took **45.30 ms** versus **56.11 ms**, with higher server memory use. [See the results, raw samples and method](benchmarks/preview-6/README.md).
 
+**Preview 7 in development.** Two local builds on the same Mac showed a drop in median server RSS from **597 to 268 MiB** after tuning thread allocation buffers and the local command channel. Each build ran 360 commands on the TruffleCEL edit benchmark. The [memory report](https://github.com/elide-dev/trufflestar/tree/main/integration/native/results/memory) includes the raw samples, binary hashes, timing results and reproduction commands.
+
 ### Historical Linux results for Preview 3
 
 On a small C++ project, the first daemon build took **543 ms with Banda** and **1,933 ms with stock Bazel** on Linux x86-64 with glibc. Repeating the build without edits took **31.5 ms** and **86.5 ms**, respectively. Banda used **9% more peak server memory** on the first build.
