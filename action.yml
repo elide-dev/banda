@@ -3,7 +3,7 @@ description: Install the verified native Banda distribution of Bazel with Rhun.
 inputs:
   version:
     description: Exact Banda release version, with or without the leading v.
-    default: 9.4.0-trufflestar.8
+    default: 9.4.0-trufflestar.9
   libc:
     description: Use auto for host selection or musl for static Linux x86-64.
     default: auto

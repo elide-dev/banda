@@ -15,7 +15,7 @@ class InstallerTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name)
-        self.tag = "v9.4.0-trufflestar.8"
+        self.tag = "v9.4.0-trufflestar.9"
         self.pins = {}
         for key in [*installer.NOTICES, *installer.TARGETS]:
             name = (
@@ -72,7 +72,7 @@ class InstallerTests(unittest.TestCase):
     def test_signed_source_and_distribution_select_identical_native_files(self):
         binaries = installer.native_assets(self.tag)
         source = {name + ".sbom.json" for name in binaries.values()} | {
-            "trufflestar-0.1.0.vsix"
+            "trufflestar-0.1.1.vsix"
         }
         distribution = {f"banda-{key}.zip" for key in binaries} | {
             "banda.rhun",
@@ -115,7 +115,7 @@ class InstallerTests(unittest.TestCase):
             installer.signed_inputs(self.base, self.tag, sums, source=True)
 
     def test_release_descriptors_match_their_manifests(self):
-        for tag in (installer.SEPARATE_INSTALLER, self.tag):
+        for tag in (installer.SEPARATE_INSTALLER, "v9.4.0-trufflestar.8", self.tag):
             with self.subTest(tag=tag):
                 self.check_release(tag)
 

@@ -11,7 +11,7 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "9.4.0-trufflestar.8"
+VERSION = "9.4.0-trufflestar.9"
 RELEASE = Path(__file__).resolve().parents[1] / "releases" / f"v{VERSION}"
 INSTALLER = "banda-install.exe"
 URL = f"https://github.com/elide-dev/banda/releases/download/v{VERSION}/{INSTALLER}"

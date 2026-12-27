@@ -2,13 +2,14 @@
 
 | Banda tag | TruffleStar source | Bazel base | Public checksums |
 | --- | --- | --- | --- |
+| [v9.4.0-trufflestar.9](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.9) | [b73ac5a](https://github.com/elide-dev/trufflestar/tree/b73ac5a57f804d6d5c27f7c338405d9e37628733) | [9.4.0](https://github.com/bazelbuild/bazel/tree/ae695b6c4615882b8eb53c87ee9f324028f11776) | [SHA256SUMS](v9.4.0-trufflestar.9/SHA256SUMS) |
 | [v9.4.0-trufflestar.8](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.8) | [8e7f0bb](https://github.com/elide-dev/trufflestar/tree/8e7f0bbd93dd297ade845e00b7bd4f7b6583d1f6) | [9.4.0](https://github.com/bazelbuild/bazel/tree/ae695b6c4615882b8eb53c87ee9f324028f11776) | [SHA256SUMS](v9.4.0-trufflestar.8/SHA256SUMS) |
 | [v9.4.0-trufflestar.7](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.7) | [8612e32](https://github.com/elide-dev/trufflestar/tree/8612e324fa4a6e86cd093b54d49914e4ee5e13c0) | [9.4.0](https://github.com/bazelbuild/bazel/tree/ae695b6c4615882b8eb53c87ee9f324028f11776) | [SHA256SUMS](v9.4.0-trufflestar.7/SHA256SUMS) |
 | [v9.4.0-trufflestar.6](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.6) | [ede0081](https://github.com/elide-dev/trufflestar/tree/ede00814969d0bc7bb6f6c88475a15d42b11077a) | [9.4.0](https://github.com/bazelbuild/bazel/tree/ae695b6c4615882b8eb53c87ee9f324028f11776) | [SHA256SUMS](v9.4.0-trufflestar.6/SHA256SUMS) |
 
 Banda and TruffleStar use the same release tag in separate repositories. The Banda tag identifies the distribution, setup action and installation instructions. The TruffleStar tag identifies the build sources.
 
-Preview 8 ships four Banda executables, the [signed Rhun installer](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.8/banda-install.exe), its four platform archives and license files including [THIRD-PARTY-NOTICES.txt](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.8/THIRD-PARTY-NOTICES.txt) and [BAZEL-LICENSES.txt](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.8/BAZEL-LICENSES.txt). The [VS Code extension](https://github.com/elide-dev/trufflestar/releases/download/v9.4.0-trufflestar.8/trufflestar-0.1.0.vsix) ships separately with TruffleStar. See the [Preview 8 benchmarks](../benchmarks/preview-8/README.md) for Linux x86-64 and Apple silicon.
+Preview 9 ships four Banda executables, the [signed Rhun installer](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.9/banda-install.exe), its four platform archives and license files including [THIRD-PARTY-NOTICES.txt](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.9/THIRD-PARTY-NOTICES.txt) and [BAZEL-LICENSES.txt](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.9/BAZEL-LICENSES.txt). The [VS Code extension](https://github.com/elide-dev/trufflestar/releases/download/v9.4.0-trufflestar.9/trufflestar-0.1.1.vsix) ships separately with TruffleStar. See the [Preview 9 benchmarks](../benchmarks/preview-9/README.md) for Linux x86-64 and Apple silicon.
 
 Projects pinned to Bazel 9.3.3 can use [Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5).
 
@@ -19,7 +20,7 @@ From the root of a trusted checkout of this repository, set `asset` to the file 
 ```sh
 (
   set -eu
-  tag=v9.4.0-trufflestar.8
+  tag=v9.4.0-trufflestar.9
   asset=bazel-9.4.0-trufflestar-native-darwin-arm64
   sums="$PWD/releases/$tag/SHA256SUMS"
   cd "$(mktemp -d)"
@@ -31,16 +32,16 @@ From the root of a trusted checkout of this repository, set `asset` to the file 
 )
 ```
 
-The executable should print `bazel 9.4.0-trufflestar.8`. The final line prints the download directory. A checksum confirms a match with the reviewed file. It does not provide a publisher signature.
+The executable should print `bazel 9.4.0-trufflestar.9`. The final line prints the download directory. A checksum confirms a match with the reviewed file. It does not provide a publisher signature.
 
 ## Verify the signed tag
 
-The Preview 8 Git tag in this repository signs the distribution commit and includes the SHA-256 digest of Banda’s `SHA256SUMS`. With the release signing key already trusted, run these commands in the Banda checkout before using the manifest above.
+The Preview 9 Git tag in this repository signs the distribution commit and includes the SHA-256 digest of Banda’s `SHA256SUMS`. With the release signing key already trusted, run these commands in the Banda checkout before using the manifest above.
 
 ```sh
 (
   set -eu
-  tag=v9.4.0-trufflestar.8
+  tag=v9.4.0-trufflestar.9
   git verify-tag "$tag"
   git show "${tag}:releases/$tag/SHA256SUMS" | cmp - "releases/$tag/SHA256SUMS"
   digest=$(shasum -a 256 "releases/$tag/SHA256SUMS" | cut -d' ' -f1)
@@ -71,7 +72,7 @@ Run from the Banda repository root on macOS or Linux with Python 3.11+, curl, Gn
 
 ```sh
 set -eu
-tag=v9.4.0-trufflestar.8
+tag=v9.4.0-trufflestar.9
 source=../trufflestar
 payloads="$source/dist/release"
 out="$(mktemp -d)/publish"

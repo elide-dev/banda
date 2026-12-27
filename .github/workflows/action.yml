@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: elide-dev/banda@97f8d110c4d88e981ca3c0cb7d75881baa22a33a # v9.4.0-trufflestar.8
+      - uses: elide-dev/banda@v9.4.0-trufflestar.9
         id: banda
       - name: Check the installed CLI in a fresh step
         env:
@@ -33,7 +33,7 @@ jobs:
           SHA256: ${{ steps.banda.outputs.sha256 }}
         run: |
           test "$(command -v bazel)" = "$BAZEL"
-          test "$VERSION" = 9.4.0-trufflestar.8
+          test "$VERSION" = 9.4.0-trufflestar.9
           test "$(bazel --version)" = "bazel $VERSION"
           printf '%s  %s\n' "$SHA256" "$BAZEL" | sha256sum -c -
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -99,7 +99,7 @@ jobs:
           TARGET: ${{ matrix.target }}
         run: |
           test "$(command -v bazel)" = "$BAZEL"
-          test "$VERSION" = 9.4.0-trufflestar.8
+          test "$VERSION" = 9.4.0-trufflestar.9
           grep -Fx "$DIGEST  bazel-9.4.0-trufflestar-native-$TARGET" "releases/v$VERSION/SHA256SUMS"
           test "$(bazel --version)" = "bazel $VERSION"
           fixture=$(mktemp -d "$RUNNER_TEMP/banda-smoke.XXXXXXXX")
