@@ -60,4 +60,27 @@ Check the [CPU targets](https://github.com/elide-dev/trufflestar/blob/main/integ
 3. Compare the final binaries against stock Bazel and the previous public release. Save the raw samples and report both latency and memory. Label candidate measurements until the published hashes match.
 4. Review the dependency notices, SBOM and distribution terms for each build. Include applicable license files with the release. Keep debugging symbols and local build reports separate.
 5. Generate `SHA256SUMS` over the public files only, verify the downloaded assets and commit the exact public manifest here. The optional Cloud workflow in TruffleStar uses a separate manifest.
-6. Update the table, installer examples and benchmark links together. Smoke-test Bazelisk and mise using empty caches.
+6. [Package the signed Rhun installer](#build-and-publish-the-rhun-installer) and update the action. Refresh the table, installer examples and benchmark links together. Smoke-test Bazelisk, mise and Rhun using empty caches.
+
+## Build and publish the Rhun installer
+
+The [installer release](https://github.com/elide-dev/banda/releases/tag/installer-v9.4.0-trufflestar.7) has a separate signed tag. The original Bazelisk and mise downloads, tag and checksum manifest stay unchanged. [Rhun 0.12](https://github.com/elide-dev/rhun/releases/tag/0.12) produces one portable installer. The architecture-specific ZIPs contain the original executable as `bin/bazel` and the corresponding licenses under `share/banda`. No installer runs on subsequent Bazel commands.
+
+After publishing the native release, use a trusted checkout with its signed tag, Python 3.11+, curl, GnuPG and a [Rhun-compatible primary signing key](https://github.com/elide-dev/rhun/blob/0.12/docs/guide.md#sign-a-release). Verify the expected native publisher fingerprint before building. Run from the Banda repository root on macOS or Linux. Use a fresh output directory outside the checkout.
+
+```sh
+tag=v9.4.0-trufflestar.7
+out="$(mktemp -d)/publish"
+git verify-tag "$tag"
+python3 tools/installer.py --tag "$tag" --output "$out" \
+  --signing-key "$(git config --get user.signingkey)"
+(cd "$out" && shasum -a 256 -c SHA256SUMS)
+sh "$out/banda-install.exe" --plan --json --no-path
+```
+
+The [packager](../tools/installer.py) checks the pinned Rhun builder, compares the release manifest with the signed Git tag and verifies every input. Use `--builder PATH` or `--payloads DIR` for local copies. It calls Rhun’s prepare, seal and verify commands and signs the prepared stage with GnuPG. Regenerating a signature can change the installer hash. Keep the exact verified output for publication.
+
+1. Test the matching local ZIP with `--archive FILE --prefix NEW_DIRECTORY --no-path`. Verify the installed digest against the original release, the Bazel version and a real query. Test the packager with `python3 -B -m unittest discover -s tools`.
+2. Commit `banda.rhun` and `SHA256SUMS` from the output under `releases/$tag/installer/`. Update the action version, tests and README pin together. Check the [action matrix](../.github/workflows/action.yml) covers every payload.
+3. Sign the distribution commit as `installer-$tag` and push that tag. Create a draft prerelease with `gh release create "installer-$tag" --verify-tag --prerelease --latest=false --draft "$out"/*`. Compare all GitHub asset digests with the local files before publishing. Keep the native release as the default download.
+4. Test a fresh online install, then push main and require the four action jobs to pass. Check `command -v bazel`, the action outputs, and the local target in each job. Use a new version for changed artifacts.

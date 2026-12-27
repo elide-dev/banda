@@ -10,7 +10,7 @@ On an Apple M4 Max, rebuilding after a BUILD edit took **22 ms** with Banda and 
 
 ## Install Preview 7
 
-This experimental release tracks **Bazel 9.4.0**. Choose [Bazelisk](#bazelisk), [mise](#mise) or a [direct download](#direct-downloads). The server runs without a JVM installation. Your build actions can still need a JDK, compiler or SDK.
+This experimental release tracks **Bazel 9.4.0**. Use [Bazelisk](#bazelisk) for a project pin, [mise](#mise) for a managed toolchain, [Rhun](#rhun) for automatic platform selection or the [GitHub Action](#github-actions) for CI. [Direct downloads](#direct-downloads) are available for all four builds. The server runs without a JVM installation. Your build actions can still need a JDK, compiler or SDK.
 
 ### Bazelisk
 
@@ -51,6 +51,54 @@ mise install
 mise exec -- bazel --version
 ```
 
+### Rhun
+
+**One installer for macOS and Linux.** The [signed Rhun installer](https://github.com/elide-dev/banda/releases/tag/installer-v9.4.0-trufflestar.7) is a 5.7 MiB Cosmopolitan executable. It selects a native release for your CPU, OS and Linux libc, downloads one archive and checks its SHA-256. Your next `bazel` command runs the native binary directly.
+
+Use macOS 12 or later on Apple silicon, or Linux on ARM64 or x86-64. Check the [CPU requirements](#direct-downloads) first. This installs for your account, links `~/.local/bin/bazel` and can add that directory to your shell profile. Rhun refuses to overwrite another launcher.
+
+```sh
+(
+  set -eu
+  work=$(mktemp -d)
+  trap 'rm -f "$work/banda-install.exe"; rmdir "$work"' EXIT
+  cd "$work"
+  curl -fLsS --retry 3 -o banda-install.exe \
+    https://github.com/elide-dev/banda/releases/download/installer-v9.4.0-trufflestar.7/banda-install.exe
+  sha=745884e13be730ab5230677d2b7ff4ed91581bdb9f4f19668145551049ee8130
+  if command -v sha256sum >/dev/null; then
+    echo "$sha  banda-install.exe" | sha256sum -c -
+  else
+    echo "$sha  banda-install.exe" | shasum -a 256 -c -
+  fi
+  chmod +x banda-install.exe
+  sh ./banda-install.exe
+  "$HOME/.local/bin/bazel" --version
+)
+```
+
+Open a new shell if Rhun updated your profile. To keep Bazelisk or mise in charge of `bazel`, use `sh ./banda-install.exe --no-path --prefix "$HOME/banda"` and check `"$HOME/banda/bin/bazel" --version` instead. Use `--plan` to preview the selection. On Linux x86-64, `--libc=musl` requests the static build.
+
+### GitHub Actions
+
+Use the same installer in CI. The [setup action](action.yml) checks both the installer and the native executable against the manifests in this repository. It adds `bazel` to the job’s PATH and leaves shell profiles alone.
+
+```yaml
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: elide-dev/banda@installer-v9.4.0-trufflestar.7
+        id: banda
+      - run: bazel --version
+      - run: bazel build //...
+```
+
+The action works before or after checkout on the [supported hosts](#direct-downloads). It needs Bash, Python 3 and curl. Set `with: {libc: musl}` for static Linux x86-64. The step exposes `path`, `version` and `sha256`. Use `steps.banda.outputs.path` if another tool also changes PATH.
+
 ### Direct downloads
 
 | Platform | Download |
@@ -59,7 +107,7 @@ mise exec -- bazel --version
 | Linux on ARM64 | [glibc](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.7/bazel-9.4.0-trufflestar-native-linux-arm64) |
 | Linux on x86-64, Haswell target | [glibc](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.7/bazel-9.4.0-trufflestar-native-linux-x86_64) · [static musl](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.7/bazel-9.4.0-trufflestar-native-linux-x86_64-musl) |
 
-Use a Haswell-class CPU or newer on x86-64 and Armv8.2-A with crypto, CRC and dot product on Linux ARM64. Check the [full CPU requirements](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.7/integration/native/platforms/README.md#cpu-targets) for older hosts.
+The glibc builds require glibc 2.17 or later. Their C++ helpers also need libstdc++ with GLIBCXX_3.4.21 and CXXABI_1.3.9, and libgcc. Use a Haswell-class CPU or newer on x86-64 and Armv8.2-A with crypto, CRC and dot product on Linux ARM64. Check the [full CPU requirements](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.7/integration/native/platforms/README.md#cpu-targets) for older hosts.
 
 <details>
 <summary><strong>Download, verify and install alongside an existing Bazel</strong></summary>

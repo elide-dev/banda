@@ -1,0 +1,28 @@
+name: Set up Banda
+description: Install the verified native Banda distribution of Bazel with Rhun.
+inputs:
+  version:
+    description: Exact Banda release version, with or without the leading v.
+    default: 9.4.0-trufflestar.7
+  libc:
+    description: Use auto for host selection or musl for static Linux x86-64.
+    default: auto
+outputs:
+  path:
+    description: Absolute path to the installed bazel executable.
+    value: ${{ steps.install.outputs.path }}
+  version:
+    description: Installed Banda version without the leading v.
+    value: ${{ steps.install.outputs.version }}
+  sha256:
+    description: SHA-256 of the installed bazel executable.
+    value: ${{ steps.install.outputs.sha256 }}
+runs:
+  using: composite
+  steps:
+    - id: install
+      shell: bash
+      env:
+        BANDA_VERSION: ${{ inputs.version }}
+        BANDA_LIBC: ${{ inputs.libc }}
+      run: python3 -I "$GITHUB_ACTION_PATH/.github/install.py"

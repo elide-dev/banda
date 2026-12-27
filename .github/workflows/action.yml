@@ -1,0 +1,76 @@
+name: Check Banda setup action
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - action.yml
+      - .github/install.py
+      - .github/test_install.py
+      - .github/workflows/action.yml
+      - releases/**/SHA256SUMS
+      - releases/**/banda.rhun
+      - tools/*.py
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-26
+            target: darwin-arm64
+            libc: auto
+          - runner: ubuntu-24.04
+            target: linux-x86_64
+            libc: auto
+          - runner: ubuntu-24.04-arm
+            target: linux-arm64
+            libc: auto
+          - runner: ubuntu-24.04
+            target: linux-x86_64-musl
+            libc: musl
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check installer safeguards offline
+        run: |
+          python3 -I -B .github/test_install.py
+          python3 -B -m unittest discover -s tools
+      - name: Set up Banda
+        id: banda
+        uses: ./
+        with:
+          libc: ${{ matrix.libc }}
+      - name: Check the selected binary and query a local target
+        shell: bash
+        env:
+          BAZEL: ${{ steps.banda.outputs.path }}
+          VERSION: ${{ steps.banda.outputs.version }}
+          DIGEST: ${{ steps.banda.outputs.sha256 }}
+          TARGET: ${{ matrix.target }}
+        run: |
+          test "$(command -v bazel)" = "$BAZEL"
+          test "$VERSION" = 9.4.0-trufflestar.7
+          grep -Fx "$DIGEST  bazel-9.4.0-trufflestar-native-$TARGET" "releases/v$VERSION/SHA256SUMS"
+          test "$(bazel --version)" = "bazel $VERSION"
+          fixture=$(mktemp -d "$RUNNER_TEMP/banda-smoke.XXXXXXXX")
+          cd "$fixture"
+          mkdir sample tools
+          echo 'module(name = "bazel_tools")' > tools/MODULE.bazel
+          echo 'block *' > offline
+          cd sample
+          echo 'module(name = "sample")' > MODULE.bazel
+          echo 'filegroup(name = "hello")' > BUILD.bazel
+          bazel --batch --ignore_all_rc_files --output_user_root="$fixture/cache" \
+            query --noshow_progress --repository_disable_download \
+            --downloader_config="$fixture/offline" \
+            --override_repository="bazel_tools=$fixture/tools" \
+            --incompatible_autoload_externally= //:hello | grep -Fx '//:hello'
