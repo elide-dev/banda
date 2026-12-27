@@ -95,7 +95,9 @@ To profile changes, follow the [CodSpeed guide](https://github.com/elide-dev/tru
 
 On an Apple M5 Max, Preview 6 repeated a small C++ build in **32.24 ms** versus **69.55 ms** for stock Bazel 9.4.0. On a separate incremental target, a module edit took **45.30 ms** versus **56.11 ms**, with higher server memory use. [See the results, raw samples and method](benchmarks/preview-6/README.md).
 
-**Preview 7 in development.** Two local builds on the same Mac showed a drop in median server RSS from **597 to 268 MiB** after tuning thread allocation buffers and the local command channel. Each build ran 360 commands on the TruffleCEL edit benchmark. The [memory report](https://github.com/elide-dev/trufflestar/tree/main/integration/native/results/memory) includes the raw samples, binary hashes, timing results and reproduction commands. The [instruction report](https://github.com/elide-dev/trufflestar/tree/main/integration/native/results/instructions) separates client work from daemon work and tests the experimental Bemo transport.
+**Preview 7 in development.** On a held-out TruffleCEL target on the same Mac, Banda completed all 180 paired commands faster than stock Bazel 9.4.0. Median time was **26.76 ms** versus **46.17 ms**. Median daemon RSS was **233 MiB** versus **446 MiB**. Combined client and daemon instructions fell **53%**. The commands alternated unchanged builds, BUILD edits and module edits. The target runs one small action.
+
+The [instruction report](https://github.com/elide-dev/trufflestar/tree/main/integration/native/results/instructions) includes the raw samples, hashes and reproduction commands. It isolates the benefit of checking existing workspace links before recreating them. The [memory experiments](https://github.com/elide-dev/trufflestar/tree/main/integration/native/results/memory) cover earlier changes to Shenandoah allocation buffers and the local command channel.
 
 ### Historical Linux results for Preview 3
 
