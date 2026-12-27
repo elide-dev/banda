@@ -97,7 +97,7 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: elide-dev/banda@v9.4.0-trufflestar.9
+      - uses: elide-dev/banda@71fa1a5f71c316b3de8bbb81034e3bc94f7f493b # v9.4.0-trufflestar.9
         id: banda
       - run: bazel --version
       - run: bazel build //...
