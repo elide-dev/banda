@@ -244,7 +244,7 @@ def projects(cards, theme, hosts):
             "end",
         )
         desc.append(label)
-        headers = ["First build", "Source edit", "Unchanged", "Hot tree RSS"]
+        headers = ["First build", "Source edit", "Unchanged", "Hot server RSS"]
         for i, h in enumerate(headers):
             svg.text(336 + i * 208, y + 70, h, 15, "sans", 600, "ink", "middle")
         y += 82
@@ -257,7 +257,7 @@ def projects(cards, theme, hosts):
                 for r in (1, 2, 3):
                     a, b = [samples[project, k, r][phase] for k in ("stock", "banda")]
                     values.append(
-                        b["tree_peak_rss"] / a["tree_peak_rss"]
+                        b["server_peak_rss"] / a["server_peak_rss"]
                         if rss
                         else a["elapsed_ns"] / b["elapsed_ns"]
                     )
@@ -283,7 +283,7 @@ def projects(cards, theme, hosts):
     svg.text(
         PAD,
         y + 48,
-        "Hot tree RSS compares the sampled peak of the server and its descendants. A positive change means more memory.",
+        "Hot server RSS compares the sampled peak for the Bazel server alone. A positive change means more memory.",
         13,
         "sans",
         450,

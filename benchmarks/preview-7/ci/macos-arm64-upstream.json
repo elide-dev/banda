@@ -177,7 +177,6 @@
         "cold": {
           "elapsed_ns": 9419424542,
           "server_peak_rss": 709328896,
-          "tree_peak_rss": 2199715840,
           "server_end_rss": 709328896,
           "samples": 758,
           "max_gap_ns": 31720667,
@@ -196,12 +195,6 @@
           "analysis_ms": 660,
           "execution_ms": 4794,
           "critical_path": "4.242535083s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1070352
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -209,7 +202,6 @@
         "warm": {
           "elapsed_ns": 1224291792,
           "server_peak_rss": 756711424,
-          "tree_peak_rss": 1868791808,
           "server_end_rss": 756711424,
           "samples": 97,
           "max_gap_ns": 16188625,
@@ -228,12 +220,6 @@
           "analysis_ms": 10,
           "execution_ms": 1088,
           "critical_path": "1.083920916s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 748912
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -241,7 +227,6 @@
         "hot": {
           "elapsed_ns": 106432958,
           "server_peak_rss": 788627456,
-          "tree_peak_rss": 1742028800,
           "server_end_rss": 788627456,
           "samples": 8,
           "max_gap_ns": 15366333,
@@ -260,12 +245,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001024083s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 748912
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -293,7 +272,6 @@
         "cold": {
           "elapsed_ns": 7569592792,
           "server_peak_rss": 1011204096,
-          "tree_peak_rss": 2540945408,
           "server_end_rss": 1011204096,
           "samples": 601,
           "max_gap_ns": 22192334,
@@ -312,12 +290,6 @@
           "analysis_ms": 227,
           "execution_ms": 4706,
           "critical_path": "4.209977875s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1055904
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -325,7 +297,6 @@
         "warm": {
           "elapsed_ns": 1129588792,
           "server_peak_rss": 1012367360,
-          "tree_peak_rss": 2186625024,
           "server_end_rss": 1012334592,
           "samples": 87,
           "max_gap_ns": 15373167,
@@ -344,12 +315,6 @@
           "analysis_ms": 0,
           "execution_ms": 1076,
           "critical_path": "1.075215542s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 646048
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -357,7 +322,6 @@
         "hot": {
           "elapsed_ns": 47027125,
           "server_peak_rss": 1012449280,
-          "tree_peak_rss": 1673887744,
           "server_end_rss": 1012416512,
           "samples": 4,
           "max_gap_ns": 13915708,
@@ -376,12 +340,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000509917s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 646048
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -409,7 +367,6 @@
         "cold": {
           "elapsed_ns": 9749369375,
           "server_peak_rss": 1581334528,
-          "tree_peak_rss": 3328327680,
           "server_end_rss": 1580367872,
           "samples": 778,
           "max_gap_ns": 19272875,
@@ -452,20 +409,6 @@
           "analysis_ms": 395,
           "execution_ms": 6434,
           "critical_path": "5.420150708s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 417360
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261632
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 783216
-            }
-          ],
           "javac": 13,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -473,7 +416,6 @@
         "warm": {
           "elapsed_ns": 1241605417,
           "server_peak_rss": 1582252032,
-          "tree_peak_rss": 3757178880,
           "server_end_rss": 1582120960,
           "samples": 95,
           "max_gap_ns": 15398708,
@@ -492,20 +434,6 @@
           "analysis_ms": 1,
           "execution_ms": 1159,
           "critical_path": "1.157615375s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 417312
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261616
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1443728
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -513,7 +441,6 @@
         "hot": {
           "elapsed_ns": 55697333,
           "server_peak_rss": 1584971776,
-          "tree_peak_rss": 3758489600,
           "server_end_rss": 1584971776,
           "samples": 4,
           "max_gap_ns": 11963833,
@@ -532,20 +459,6 @@
           "analysis_ms": 2,
           "execution_ms": 0,
           "critical_path": "0.000490792s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 417312
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261616
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1443728
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -573,7 +486,6 @@
         "cold": {
           "elapsed_ns": 6725063667,
           "server_peak_rss": 1200799744,
-          "tree_peak_rss": 2706817024,
           "server_end_rss": 1200226304,
           "samples": 540,
           "max_gap_ns": 16836375,
@@ -592,12 +504,6 @@
           "analysis_ms": 241,
           "execution_ms": 3678,
           "critical_path": "3.468916623s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 776400
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -605,7 +511,6 @@
         "warm": {
           "elapsed_ns": 211068125,
           "server_peak_rss": 1202536448,
-          "tree_peak_rss": 2332884992,
           "server_end_rss": 1202405376,
           "samples": 17,
           "max_gap_ns": 15242375,
@@ -624,12 +529,6 @@
           "analysis_ms": 1,
           "execution_ms": 127,
           "critical_path": "0.125903916s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 531104
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -637,7 +536,6 @@
         "hot": {
           "elapsed_ns": 50293542,
           "server_peak_rss": 1202470912,
-          "tree_peak_rss": 1746321408,
           "server_end_rss": 1202470912,
           "samples": 4,
           "max_gap_ns": 15241416,
@@ -656,12 +554,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000634875s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 531104
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -689,7 +581,6 @@
         "cold": {
           "elapsed_ns": 7479387458,
           "server_peak_rss": 1737883648,
-          "tree_peak_rss": 3430236160,
           "server_end_rss": 1736769536,
           "samples": 595,
           "max_gap_ns": 23093584,
@@ -732,20 +623,6 @@
           "analysis_ms": 430,
           "execution_ms": 4256,
           "critical_path": "3.418163625s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 426176
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260624
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 181744
-            }
-          ],
           "javac": 12,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -753,7 +630,6 @@
         "warm": {
           "elapsed_ns": 201831375,
           "server_peak_rss": 1738735616,
-          "tree_peak_rss": 2699149312,
           "server_end_rss": 1738522624,
           "samples": 16,
           "max_gap_ns": 15302625,
@@ -777,20 +653,6 @@
           "analysis_ms": 1,
           "execution_ms": 126,
           "critical_path": "0.125476250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 426176
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260608
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 251200
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -798,7 +660,6 @@
         "hot": {
           "elapsed_ns": 46633500,
           "server_peak_rss": 1738686464,
-          "tree_peak_rss": 2699182080,
           "server_end_rss": 1738555392,
           "samples": 4,
           "max_gap_ns": 11727625,
@@ -817,20 +678,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000570042s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 426176
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260608
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 251200
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -858,7 +705,6 @@
         "cold": {
           "elapsed_ns": 8522205458,
           "server_peak_rss": 1042825216,
-          "tree_peak_rss": 2543632384,
           "server_end_rss": 1042825216,
           "samples": 684,
           "max_gap_ns": 21625917,
@@ -877,12 +723,6 @@
           "analysis_ms": 780,
           "execution_ms": 3535,
           "critical_path": "3.386018707s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 861776
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -890,7 +730,6 @@
         "warm": {
           "elapsed_ns": 275947375,
           "server_peak_rss": 1105723392,
-          "tree_peak_rss": 2172534784,
           "server_end_rss": 1090011136,
           "samples": 22,
           "max_gap_ns": 15643625,
@@ -909,12 +748,6 @@
           "analysis_ms": 14,
           "execution_ms": 128,
           "critical_path": "0.125445250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 448576
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -922,7 +755,6 @@
         "hot": {
           "elapsed_ns": 120996667,
           "server_peak_rss": 1108738048,
-          "tree_peak_rss": 1568014336,
           "server_end_rss": 1091567616,
           "samples": 11,
           "max_gap_ns": 12790667,
@@ -941,12 +773,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001071375s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 448576
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -974,7 +800,6 @@
         "cold": {
           "elapsed_ns": 13025494084,
           "server_peak_rss": 1602584576,
-          "tree_peak_rss": 3368910848,
           "server_end_rss": 1602584576,
           "samples": 1049,
           "max_gap_ns": 18686791,
@@ -1013,20 +838,6 @@
           "analysis_ms": 396,
           "execution_ms": 9826,
           "critical_path": "9.112129666s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 337840
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260544
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 768928
-            }
-          ],
           "javac": 7,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1034,7 +845,6 @@
         "warm": {
           "elapsed_ns": 1068991708,
           "server_peak_rss": 1603567616,
-          "tree_peak_rss": 3162423296,
           "server_end_rss": 1603403776,
           "samples": 84,
           "max_gap_ns": 15565167,
@@ -1053,20 +863,6 @@
           "analysis_ms": 1,
           "execution_ms": 988,
           "critical_path": "0.986713250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 337840
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260528
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 923936
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1074,7 +870,6 @@
         "hot": {
           "elapsed_ns": 52712291,
           "server_peak_rss": 1603567616,
-          "tree_peak_rss": 3162406912,
           "server_end_rss": 1603436544,
           "samples": 5,
           "max_gap_ns": 11677750,
@@ -1093,20 +888,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000525291s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 337840
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260528
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 923936
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1134,7 +915,6 @@
         "cold": {
           "elapsed_ns": 12381534209,
           "server_peak_rss": 1154695168,
-          "tree_peak_rss": 2664677376,
           "server_end_rss": 1139818496,
           "samples": 991,
           "max_gap_ns": 27511667,
@@ -1153,12 +933,6 @@
           "analysis_ms": 933,
           "execution_ms": 7369,
           "critical_path": "6.728546834s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 856208
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1166,7 +940,6 @@
         "warm": {
           "elapsed_ns": 1070177708,
           "server_peak_rss": 1156956160,
-          "tree_peak_rss": 2146369536,
           "server_end_rss": 1142046720,
           "samples": 86,
           "max_gap_ns": 15382500,
@@ -1185,12 +958,6 @@
           "analysis_ms": 9,
           "execution_ms": 942,
           "critical_path": "0.939361542s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 641104
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1198,7 +965,6 @@
         "hot": {
           "elapsed_ns": 109848958,
           "server_peak_rss": 1153449984,
-          "tree_peak_rss": 1812070400,
           "server_end_rss": 1143799808,
           "samples": 9,
           "max_gap_ns": 13293209,
@@ -1217,12 +983,6 @@
           "analysis_ms": 9,
           "execution_ms": 1,
           "critical_path": "0.001045750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 641104
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1250,7 +1010,6 @@
         "cold": {
           "elapsed_ns": 10428088167,
           "server_peak_rss": 1368358912,
-          "tree_peak_rss": 2900819968,
           "server_end_rss": 1367146496,
           "samples": 836,
           "max_gap_ns": 17891375,
@@ -1269,12 +1028,6 @@
           "analysis_ms": 356,
           "execution_ms": 7228,
           "critical_path": "6.660666543s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 870336
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1282,7 +1035,6 @@
         "warm": {
           "elapsed_ns": 1009958625,
           "server_peak_rss": 1369227264,
-          "tree_peak_rss": 2429403136,
           "server_end_rss": 1369227264,
           "samples": 79,
           "max_gap_ns": 15368625,
@@ -1301,12 +1053,6 @@
           "analysis_ms": 1,
           "execution_ms": 958,
           "critical_path": "0.957305s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 737360
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1314,7 +1060,6 @@
         "hot": {
           "elapsed_ns": 45193334,
           "server_peak_rss": 1369276416,
-          "tree_peak_rss": 2173026304,
           "server_end_rss": 1369128960,
           "samples": 4,
           "max_gap_ns": 12078333,
@@ -1333,12 +1078,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000428125s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 737360
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -1366,7 +1105,6 @@
         "cold": {
           "elapsed_ns": 16414277333,
           "server_peak_rss": 1108099072,
-          "tree_peak_rss": 2973564928,
           "server_end_rss": 1108099072,
           "samples": 1309,
           "max_gap_ns": 19351208,
@@ -1385,12 +1123,6 @@
           "analysis_ms": 648,
           "execution_ms": 11671,
           "critical_path": "8.698245917s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1677536
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1398,7 +1130,6 @@
         "warm": {
           "elapsed_ns": 5776398375,
           "server_peak_rss": 1129480192,
-          "tree_peak_rss": 2964193280,
           "server_end_rss": 1111654400,
           "samples": 466,
           "max_gap_ns": 16557584,
@@ -1417,12 +1148,6 @@
           "analysis_ms": 9,
           "execution_ms": 5626,
           "critical_path": "5.619784209s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1809168
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1430,7 +1155,6 @@
         "hot": {
           "elapsed_ns": 125166625,
           "server_peak_rss": 1124548608,
-          "tree_peak_rss": 2976923648,
           "server_end_rss": 1112637440,
           "samples": 10,
           "max_gap_ns": 18767667,
@@ -1449,12 +1173,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.000892709s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1809168
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1482,7 +1200,6 @@
         "cold": {
           "elapsed_ns": 14779577625,
           "server_peak_rss": 1088684032,
-          "tree_peak_rss": 2994569216,
           "server_end_rss": 1088684032,
           "samples": 1178,
           "max_gap_ns": 18232625,
@@ -1501,12 +1218,6 @@
           "analysis_ms": 222,
           "execution_ms": 11747,
           "critical_path": "8.859657374s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1658416
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1514,7 +1225,6 @@
         "warm": {
           "elapsed_ns": 5737552250,
           "server_peak_rss": 1090584576,
-          "tree_peak_rss": 2803761152,
           "server_end_rss": 1089634304,
           "samples": 457,
           "max_gap_ns": 19822625,
@@ -1533,12 +1243,6 @@
           "analysis_ms": 1,
           "execution_ms": 5641,
           "critical_path": "5.639278208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1633872
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1546,7 +1250,6 @@
         "hot": {
           "elapsed_ns": 52881584,
           "server_peak_rss": 1090568192,
-          "tree_peak_rss": 2763653120,
           "server_end_rss": 1090568192,
           "samples": 4,
           "max_gap_ns": 12992958,
@@ -1565,12 +1268,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000507333s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1633872
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1598,7 +1295,6 @@
         "cold": {
           "elapsed_ns": 15343572625,
           "server_peak_rss": 1444904960,
-          "tree_peak_rss": 4528357376,
           "server_end_rss": 1444495360,
           "samples": 1224,
           "max_gap_ns": 19654250,
@@ -1637,20 +1333,6 @@
           "analysis_ms": 366,
           "execution_ms": 12023,
           "critical_path": "10.315080542s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261008
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 406176
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 2313760
-            }
-          ],
           "javac": 12,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1658,7 +1340,6 @@
         "warm": {
           "elapsed_ns": 5720594542,
           "server_peak_rss": 1445986304,
-          "tree_peak_rss": 4522213376,
           "server_end_rss": 1445953536,
           "samples": 463,
           "max_gap_ns": 18511833,
@@ -1677,20 +1358,6 @@
           "analysis_ms": 1,
           "execution_ms": 5635,
           "critical_path": "5.632458082s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 164544
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 406064
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 2165344
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1698,7 +1365,6 @@
         "hot": {
           "elapsed_ns": 64948625,
           "server_peak_rss": 1446133760,
-          "tree_peak_rss": 4247584768,
           "server_end_rss": 1446002688,
           "samples": 6,
           "max_gap_ns": 11359834,
@@ -1717,20 +1383,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000414750s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 164544
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 406064
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 2165344
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -1758,7 +1410,6 @@
         "cold": {
           "elapsed_ns": 8213585625,
           "server_peak_rss": 1103446016,
-          "tree_peak_rss": 2094039040,
           "server_end_rss": 1103265792,
           "samples": 668,
           "max_gap_ns": 15950000,
@@ -1777,20 +1428,6 @@
           "analysis_ms": 232,
           "execution_ms": 5462,
           "critical_path": "5.317796669s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 297648
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 469728
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79568
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "ada7274b8b9cbea67ad6f7c80007df664040f690a636838dab30c183f94d4bba"
@@ -1798,7 +1435,6 @@
         "warm": {
           "elapsed_ns": 733627000,
           "server_peak_rss": 1109901312,
-          "tree_peak_rss": 2046279680,
           "server_end_rss": 1109803008,
           "samples": 59,
           "max_gap_ns": 15562917,
@@ -1817,20 +1453,6 @@
           "analysis_ms": 0,
           "execution_ms": 687,
           "critical_path": "0.686189625s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 297648
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 528960
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79552
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -1838,7 +1460,6 @@
         "hot": {
           "elapsed_ns": 45248291,
           "server_peak_rss": 1109868544,
-          "tree_peak_rss": 2045673472,
           "server_end_rss": 1109868544,
           "samples": 3,
           "max_gap_ns": 13036292,
@@ -1857,20 +1478,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000545250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 297648
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 528960
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79552
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -1899,7 +1506,6 @@
         "cold": {
           "elapsed_ns": 7014085250,
           "server_peak_rss": 1674248192,
-          "tree_peak_rss": 2768257024,
           "server_end_rss": 1674248192,
           "samples": 563,
           "max_gap_ns": 19469542,
@@ -1921,24 +1527,6 @@
           "analysis_ms": 346,
           "execution_ms": 3896,
           "critical_path": "3.142455167s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 382576
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260080
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 345168
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 76704
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "f9bce7f0204f38de33734a8abfc930e1b537ba24bef79dca4fb7b0c3fb1fb6f4"
@@ -1946,7 +1534,6 @@
         "warm": {
           "elapsed_ns": 376149375,
           "server_peak_rss": 1674952704,
-          "tree_peak_rss": 2825650176,
           "server_end_rss": 1674952704,
           "samples": 28,
           "max_gap_ns": 15324458,
@@ -1965,24 +1552,6 @@
           "analysis_ms": 1,
           "execution_ms": 326,
           "critical_path": "0.325523916s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 382576
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260080
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 345168
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 76704
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "94d5b5e909e5eec49facbfd2243c1c9db86ff52ab382a06a8f7a2cdbdc2152ed"
@@ -1990,7 +1559,6 @@
         "hot": {
           "elapsed_ns": 49218167,
           "server_peak_rss": 1674838016,
-          "tree_peak_rss": 2819063808,
           "server_end_rss": 1674838016,
           "samples": 4,
           "max_gap_ns": 15258542,
@@ -2009,24 +1577,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000406417s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 382576
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260080
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 345168
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 76704
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "94d5b5e909e5eec49facbfd2243c1c9db86ff52ab382a06a8f7a2cdbdc2152ed"
@@ -2055,7 +1605,6 @@
         "cold": {
           "elapsed_ns": 10010653583,
           "server_peak_rss": 867581952,
-          "tree_peak_rss": 1840791552,
           "server_end_rss": 865665024,
           "samples": 810,
           "max_gap_ns": 23367083,
@@ -2074,20 +1623,6 @@
           "analysis_ms": 669,
           "execution_ms": 5424,
           "critical_path": "5.283658084s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 288352
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 444752
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79120
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "ada7274b8b9cbea67ad6f7c80007df664040f690a636838dab30c183f94d4bba"
@@ -2095,7 +1630,6 @@
         "warm": {
           "elapsed_ns": 828540334,
           "server_peak_rss": 909377536,
-          "tree_peak_rss": 1811087360,
           "server_end_rss": 896106496,
           "samples": 65,
           "max_gap_ns": 15589000,
@@ -2114,20 +1648,6 @@
           "analysis_ms": 9,
           "execution_ms": 701,
           "critical_path": "0.697597167s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 288352
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 486160
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79104
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -2135,7 +1655,6 @@
         "hot": {
           "elapsed_ns": 103500709,
           "server_peak_rss": 925433856,
-          "tree_peak_rss": 1836285952,
           "server_end_rss": 921436160,
           "samples": 9,
           "max_gap_ns": 15215708,
@@ -2154,20 +1673,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.000974875s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 288352
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 486160
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79104
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -2196,7 +1701,6 @@
         "cold": {
           "elapsed_ns": 5999206833,
           "server_peak_rss": 1222361088,
-          "tree_peak_rss": 2852438016,
           "server_end_rss": 1222361088,
           "samples": 480,
           "max_gap_ns": 22037375,
@@ -2223,20 +1727,6 @@
           "analysis_ms": 373,
           "execution_ms": 2874,
           "critical_path": "2.597063707s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261088
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 393600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 96640
-            }
-          ],
           "javac": 7,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -2244,7 +1734,6 @@
         "warm": {
           "elapsed_ns": 59649625,
           "server_peak_rss": 1222672384,
-          "tree_peak_rss": 2078294016,
           "server_end_rss": 1222574080,
           "samples": 5,
           "max_gap_ns": 13999583,
@@ -2268,20 +1757,6 @@
           "analysis_ms": 1,
           "execution_ms": 13,
           "critical_path": "0.012136334s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261088
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 393600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 96640
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -2289,7 +1764,6 @@
         "hot": {
           "elapsed_ns": 1054305584,
           "server_peak_rss": 1222721536,
-          "tree_peak_rss": 2078441472,
           "server_end_rss": 1222524928,
           "samples": 84,
           "max_gap_ns": 15279542,
@@ -2308,20 +1782,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000463917s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261088
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 393600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 96640
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -2349,7 +1809,6 @@
         "cold": {
           "elapsed_ns": 7268513875,
           "server_peak_rss": 780435456,
-          "tree_peak_rss": 2287026176,
           "server_end_rss": 780435456,
           "samples": 592,
           "max_gap_ns": 16681333,
@@ -2368,12 +1827,6 @@
           "analysis_ms": 751,
           "execution_ms": 2273,
           "critical_path": "2.154831456s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 370880
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -2381,7 +1834,6 @@
         "warm": {
           "elapsed_ns": 184427459,
           "server_peak_rss": 817037312,
-          "tree_peak_rss": 1192689664,
           "server_end_rss": 812761088,
           "samples": 14,
           "max_gap_ns": 15317916,
@@ -2400,12 +1852,6 @@
           "analysis_ms": 10,
           "execution_ms": 59,
           "critical_path": "0.055883125s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 370880
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -2413,7 +1859,6 @@
         "hot": {
           "elapsed_ns": 131279459,
           "server_peak_rss": 849149952,
-          "tree_peak_rss": 1229127680,
           "server_end_rss": 849149952,
           "samples": 11,
           "max_gap_ns": 15379084,
@@ -2432,12 +1877,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001190042s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 371072
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -2465,7 +1904,6 @@
         "cold": {
           "elapsed_ns": 5177215084,
           "server_peak_rss": 1048428544,
-          "tree_peak_rss": 2573221888,
           "server_end_rss": 1048428544,
           "samples": 415,
           "max_gap_ns": 20644500,
@@ -2484,12 +1922,6 @@
           "analysis_ms": 218,
           "execution_ms": 2159,
           "critical_path": "2.055840708s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 309792
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -2497,7 +1929,6 @@
         "warm": {
           "elapsed_ns": 101083583,
           "server_peak_rss": 1049985024,
-          "tree_peak_rss": 1390919680,
           "server_end_rss": 1049804800,
           "samples": 8,
           "max_gap_ns": 15300166,
@@ -2516,12 +1947,6 @@
           "analysis_ms": 0,
           "execution_ms": 48,
           "critical_path": "0.047516459s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 309792
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -2529,7 +1954,6 @@
         "hot": {
           "elapsed_ns": 44909375,
           "server_peak_rss": 1049886720,
-          "tree_peak_rss": 1391001600,
           "server_end_rss": 1049886720,
           "samples": 3,
           "max_gap_ns": 15194459,
@@ -2548,12 +1972,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000529250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 309792
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -2581,7 +1999,6 @@
         "cold": {
           "elapsed_ns": 7677136667,
           "server_peak_rss": 1090502656,
-          "tree_peak_rss": 2627698688,
           "server_end_rss": 1090502656,
           "samples": 610,
           "max_gap_ns": 18979292,
@@ -2600,12 +2017,6 @@
           "analysis_ms": 237,
           "execution_ms": 4749,
           "critical_path": "4.251155793s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1095136
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2613,7 +2024,6 @@
         "warm": {
           "elapsed_ns": 1121857917,
           "server_peak_rss": 1091878912,
-          "tree_peak_rss": 2264596480,
           "server_end_rss": 1091878912,
           "samples": 89,
           "max_gap_ns": 15795708,
@@ -2632,12 +2042,6 @@
           "analysis_ms": 0,
           "execution_ms": 1073,
           "critical_path": "1.071721375s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 880992
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2645,7 +2049,6 @@
         "hot": {
           "elapsed_ns": 45388083,
           "server_peak_rss": 1091960832,
-          "tree_peak_rss": 2111815680,
           "server_end_rss": 1091960832,
           "samples": 4,
           "max_gap_ns": 11722417,
@@ -2664,12 +2067,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000505959s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 880992
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2697,7 +2094,6 @@
         "cold": {
           "elapsed_ns": 9482307875,
           "server_peak_rss": 1310031872,
-          "tree_peak_rss": 3591323648,
           "server_end_rss": 1309982720,
           "samples": 749,
           "max_gap_ns": 28843375,
@@ -2740,20 +2136,6 @@
           "analysis_ms": 396,
           "execution_ms": 6381,
           "critical_path": "5.228174959s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 459632
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261632
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 760688
-            }
-          ],
           "javac": 13,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2761,7 +2143,6 @@
         "warm": {
           "elapsed_ns": 1167897833,
           "server_peak_rss": 1310916608,
-          "tree_peak_rss": 3512958976,
           "server_end_rss": 1310851072,
           "samples": 89,
           "max_gap_ns": 15430125,
@@ -2780,20 +2161,6 @@
           "analysis_ms": 1,
           "execution_ms": 1114,
           "critical_path": "1.112245209s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 459616
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1278304
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2801,7 +2168,6 @@
         "hot": {
           "elapsed_ns": 46977083,
           "server_peak_rss": 1310883840,
-          "tree_peak_rss": 3512893440,
           "server_end_rss": 1310883840,
           "samples": 4,
           "max_gap_ns": 12016792,
@@ -2820,20 +2186,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000545041s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 459616
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1278304
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2861,7 +2213,6 @@
         "cold": {
           "elapsed_ns": 9748435125,
           "server_peak_rss": 796622848,
-          "tree_peak_rss": 2283536384,
           "server_end_rss": 796622848,
           "samples": 781,
           "max_gap_ns": 21811708,
@@ -2880,12 +2231,6 @@
           "analysis_ms": 679,
           "execution_ms": 5006,
           "critical_path": "4.376008917s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 654736
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2893,7 +2238,6 @@
         "warm": {
           "elapsed_ns": 1293402500,
           "server_peak_rss": 843776000,
-          "tree_peak_rss": 1840365568,
           "server_end_rss": 832782336,
           "samples": 104,
           "max_gap_ns": 15899125,
@@ -2912,12 +2256,6 @@
           "analysis_ms": 11,
           "execution_ms": 1129,
           "critical_path": "1.124840208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 983968
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2925,7 +2263,6 @@
         "hot": {
           "elapsed_ns": 105712375,
           "server_peak_rss": 863600640,
-          "tree_peak_rss": 1871183872,
           "server_end_rss": 863600640,
           "samples": 8,
           "max_gap_ns": 15279792,
@@ -2944,12 +2281,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.000921541s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 983968
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -2977,7 +2308,6 @@
         "cold": {
           "elapsed_ns": 7161505750,
           "server_peak_rss": 1689600000,
-          "tree_peak_rss": 3535437824,
           "server_end_rss": 1688518656,
           "samples": 573,
           "max_gap_ns": 26800625,
@@ -3020,20 +2350,6 @@
           "analysis_ms": 373,
           "execution_ms": 3987,
           "critical_path": "3.535588958s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260560
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 413872
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 224624
-            }
-          ],
           "javac": 12,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -3041,7 +2357,6 @@
         "warm": {
           "elapsed_ns": 196170917,
           "server_peak_rss": 1690484736,
-          "tree_peak_rss": 2638348288,
           "server_end_rss": 1690337280,
           "samples": 16,
           "max_gap_ns": 15280125,
@@ -3065,20 +2380,6 @@
           "analysis_ms": 1,
           "execution_ms": 120,
           "critical_path": "0.119561583s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260544
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 413872
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 251248
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -3086,7 +2387,6 @@
         "hot": {
           "elapsed_ns": 50056625,
           "server_peak_rss": 1690501120,
-          "tree_peak_rss": 2638381056,
           "server_end_rss": 1690370048,
           "samples": 5,
           "max_gap_ns": 12421916,
@@ -3105,20 +2405,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000488334s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260544
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 413872
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 251248
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -3146,7 +2432,6 @@
         "cold": {
           "elapsed_ns": 8444280834,
           "server_peak_rss": 927432704,
-          "tree_peak_rss": 2431287296,
           "server_end_rss": 927432704,
           "samples": 681,
           "max_gap_ns": 17691250,
@@ -3165,12 +2450,6 @@
           "analysis_ms": 761,
           "execution_ms": 3572,
           "critical_path": "3.379724708s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 852352
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -3178,7 +2457,6 @@
         "warm": {
           "elapsed_ns": 283087458,
           "server_peak_rss": 1023246336,
-          "tree_peak_rss": 2021539840,
           "server_end_rss": 1006419968,
           "samples": 23,
           "max_gap_ns": 15389625,
@@ -3197,12 +2475,6 @@
           "analysis_ms": 21,
           "execution_ms": 134,
           "critical_path": "0.131371875s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 499232
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -3210,7 +2482,6 @@
         "hot": {
           "elapsed_ns": 908953959,
           "server_peak_rss": 1018396672,
-          "tree_peak_rss": 1529511936,
           "server_end_rss": 1008500736,
           "samples": 76,
           "max_gap_ns": 15372667,
@@ -3229,12 +2500,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001163667s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 499232
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -3262,7 +2527,6 @@
         "cold": {
           "elapsed_ns": 6698616917,
           "server_peak_rss": 1325613056,
-          "tree_peak_rss": 2851618816,
           "server_end_rss": 1325318144,
           "samples": 532,
           "max_gap_ns": 19166375,
@@ -3281,12 +2545,6 @@
           "analysis_ms": 241,
           "execution_ms": 3608,
           "critical_path": "3.418762164s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 870848
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -3294,7 +2552,6 @@
         "warm": {
           "elapsed_ns": 207450167,
           "server_peak_rss": 1327218688,
-          "tree_peak_rss": 2526445568,
           "server_end_rss": 1327153152,
           "samples": 16,
           "max_gap_ns": 15250084,
@@ -3313,12 +2570,6 @@
           "analysis_ms": 0,
           "execution_ms": 130,
           "critical_path": "0.129104375s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 551184
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -3326,7 +2577,6 @@
         "hot": {
           "elapsed_ns": 49524250,
           "server_peak_rss": 1327300608,
-          "tree_peak_rss": 1891713024,
           "server_end_rss": 1327300608,
           "samples": 3,
           "max_gap_ns": 11907792,
@@ -3345,12 +2595,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000547750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 551184
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -3378,7 +2622,6 @@
         "cold": {
           "elapsed_ns": 12119475250,
           "server_peak_rss": 1131954176,
-          "tree_peak_rss": 2650947584,
           "server_end_rss": 1123074048,
           "samples": 976,
           "max_gap_ns": 25869208,
@@ -3397,12 +2640,6 @@
           "analysis_ms": 923,
           "execution_ms": 7177,
           "critical_path": "6.724870208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 918976
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3410,7 +2647,6 @@
         "warm": {
           "elapsed_ns": 1102976167,
           "server_peak_rss": 1144750080,
-          "tree_peak_rss": 2156003328,
           "server_end_rss": 1126072320,
           "samples": 85,
           "max_gap_ns": 17277666,
@@ -3429,12 +2665,6 @@
           "analysis_ms": 8,
           "execution_ms": 959,
           "critical_path": "0.955771958s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 629520
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3442,7 +2672,6 @@
         "hot": {
           "elapsed_ns": 115075834,
           "server_peak_rss": 1138163712,
-          "tree_peak_rss": 1782792192,
           "server_end_rss": 1127989248,
           "samples": 10,
           "max_gap_ns": 15282375,
@@ -3461,12 +2690,6 @@
           "analysis_ms": 8,
           "execution_ms": 1,
           "critical_path": "0.000952917s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 629520
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3494,7 +2717,6 @@
         "cold": {
           "elapsed_ns": 10320733375,
           "server_peak_rss": 1389674496,
-          "tree_peak_rss": 2899394560,
           "server_end_rss": 1388822528,
           "samples": 836,
           "max_gap_ns": 16786708,
@@ -3513,12 +2735,6 @@
           "analysis_ms": 344,
           "execution_ms": 7118,
           "critical_path": "6.672128082s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 543728
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3526,7 +2742,6 @@
         "warm": {
           "elapsed_ns": 1040596916,
           "server_peak_rss": 1390772224,
-          "tree_peak_rss": 2448293888,
           "server_end_rss": 1390657536,
           "samples": 83,
           "max_gap_ns": 15299125,
@@ -3545,12 +2760,6 @@
           "analysis_ms": 1,
           "execution_ms": 989,
           "critical_path": "0.988164750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 782912
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3558,7 +2767,6 @@
         "hot": {
           "elapsed_ns": 44997375,
           "server_peak_rss": 1390821376,
-          "tree_peak_rss": 2448457728,
           "server_end_rss": 1390739456,
           "samples": 4,
           "max_gap_ns": 11748041,
@@ -3577,12 +2785,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000445s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 782912
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3610,7 +2812,6 @@
         "cold": {
           "elapsed_ns": 12665842792,
           "server_peak_rss": 1708130304,
-          "tree_peak_rss": 3489300480,
           "server_end_rss": 1707065344,
           "samples": 1016,
           "max_gap_ns": 17911625,
@@ -3649,20 +2850,6 @@
           "analysis_ms": 380,
           "execution_ms": 9411,
           "critical_path": "9.180432500s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 387856
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260544
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 752208
-            }
-          ],
           "javac": 7,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3670,7 +2857,6 @@
         "warm": {
           "elapsed_ns": 1066278292,
           "server_peak_rss": 1708965888,
-          "tree_peak_rss": 3309928448,
           "server_end_rss": 1708867584,
           "samples": 84,
           "max_gap_ns": 15708000,
@@ -3689,20 +2875,6 @@
           "analysis_ms": 2,
           "execution_ms": 1000,
           "critical_path": "0.998863625s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 387856
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260528
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 914208
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3710,7 +2882,6 @@
         "hot": {
           "elapsed_ns": 49693833,
           "server_peak_rss": 1708818432,
-          "tree_peak_rss": 3309666304,
           "server_end_rss": 1708769280,
           "samples": 5,
           "max_gap_ns": 13027833,
@@ -3729,20 +2900,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000540417s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 387856
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260528
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 914208
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -3770,7 +2927,6 @@
         "cold": {
           "elapsed_ns": 14801177750,
           "server_peak_rss": 1121239040,
-          "tree_peak_rss": 3024306176,
           "server_end_rss": 1120534528,
           "samples": 1187,
           "max_gap_ns": 19341666,
@@ -3789,12 +2945,6 @@
           "analysis_ms": 242,
           "execution_ms": 11832,
           "critical_path": "8.909112459s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1664784
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -3802,7 +2952,6 @@
         "warm": {
           "elapsed_ns": 5715863250,
           "server_peak_rss": 1122713600,
-          "tree_peak_rss": 2914222080,
           "server_end_rss": 1122549760,
           "samples": 461,
           "max_gap_ns": 16652292,
@@ -3821,12 +2970,6 @@
           "analysis_ms": 2,
           "execution_ms": 5649,
           "critical_path": "5.646910959s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1749520
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -3834,7 +2977,6 @@
         "hot": {
           "elapsed_ns": 54335875,
           "server_peak_rss": 1122959360,
-          "tree_peak_rss": 2914353152,
           "server_end_rss": 1122959360,
           "samples": 4,
           "max_gap_ns": 15237750,
@@ -3853,12 +2995,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000449208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1749520
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -3886,7 +3022,6 @@
         "cold": {
           "elapsed_ns": 15036914708,
           "server_peak_rss": 1718403072,
-          "tree_peak_rss": 4826677248,
           "server_end_rss": 1717403648,
           "samples": 1187,
           "max_gap_ns": 22291166,
@@ -3925,20 +3060,6 @@
           "analysis_ms": 373,
           "execution_ms": 11817,
           "critical_path": "10.020626207s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 464672
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260992
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 2277872
-            }
-          ],
           "javac": 12,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -3946,7 +3067,6 @@
         "warm": {
           "elapsed_ns": 5750591250,
           "server_peak_rss": 1719238656,
-          "tree_peak_rss": 4823580672,
           "server_end_rss": 1719222272,
           "samples": 455,
           "max_gap_ns": 19779417,
@@ -3965,20 +3085,6 @@
           "analysis_ms": 1,
           "execution_ms": 5690,
           "critical_path": "5.688447042s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 464560
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260976
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1954528
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -3986,7 +3092,6 @@
         "hot": {
           "elapsed_ns": 58623167,
           "server_peak_rss": 1719386112,
-          "tree_peak_rss": 4463591424,
           "server_end_rss": 1719271424,
           "samples": 6,
           "max_gap_ns": 12052583,
@@ -4005,20 +3110,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000467750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 464560
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260976
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1954528
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -4046,7 +3137,6 @@
         "cold": {
           "elapsed_ns": 16844455208,
           "server_peak_rss": 1052868608,
-          "tree_peak_rss": 2999795712,
           "server_end_rss": 1051394048,
           "samples": 1327,
           "max_gap_ns": 25780750,
@@ -4065,12 +3155,6 @@
           "analysis_ms": 704,
           "execution_ms": 11867,
           "critical_path": "8.856978709s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1664288
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -4078,7 +3162,6 @@
         "warm": {
           "elapsed_ns": 5835484833,
           "server_peak_rss": 1072431104,
-          "tree_peak_rss": 2796175360,
           "server_end_rss": 1057177600,
           "samples": 474,
           "max_gap_ns": 19014792,
@@ -4097,12 +3180,6 @@
           "analysis_ms": 8,
           "execution_ms": 5685,
           "critical_path": "5.679183625s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1570320
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -4110,7 +3187,6 @@
         "hot": {
           "elapsed_ns": 110425916,
           "server_peak_rss": 1068777472,
-          "tree_peak_rss": 2676654080,
           "server_end_rss": 1059373056,
           "samples": 9,
           "max_gap_ns": 15240250,
@@ -4129,12 +3205,6 @@
           "analysis_ms": 6,
           "execution_ms": 1,
           "critical_path": "0.000990s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1570320
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -4162,7 +3232,6 @@
         "cold": {
           "elapsed_ns": 6867517291,
           "server_peak_rss": 1393803264,
-          "tree_peak_rss": 2483404800,
           "server_end_rss": 1393803264,
           "samples": 558,
           "max_gap_ns": 18091916,
@@ -4184,24 +3253,6 @@
           "analysis_ms": 346,
           "execution_ms": 3789,
           "critical_path": "3.087736209s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 377776
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 259712
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 346976
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 54576
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "f9bce7f0204f38de33734a8abfc930e1b537ba24bef79dca4fb7b0c3fb1fb6f4"
@@ -4209,7 +3260,6 @@
         "warm": {
           "elapsed_ns": 383140209,
           "server_peak_rss": 1394475008,
-          "tree_peak_rss": 2538913792,
           "server_end_rss": 1394409472,
           "samples": 31,
           "max_gap_ns": 15347291,
@@ -4228,24 +3278,6 @@
           "analysis_ms": 1,
           "execution_ms": 332,
           "critical_path": "0.331372833s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 377776
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 259712
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 346976
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 54576
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "94d5b5e909e5eec49facbfd2243c1c9db86ff52ab382a06a8f7a2cdbdc2152ed"
@@ -4253,7 +3285,6 @@
         "hot": {
           "elapsed_ns": 78102167,
           "server_peak_rss": 1397719040,
-          "tree_peak_rss": 2536161280,
           "server_end_rss": 1397719040,
           "samples": 6,
           "max_gap_ns": 13431250,
@@ -4272,24 +3303,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000474750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 377776
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 259696
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 394704
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79584
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "94d5b5e909e5eec49facbfd2243c1c9db86ff52ab382a06a8f7a2cdbdc2152ed"
@@ -4318,7 +3331,6 @@
         "cold": {
           "elapsed_ns": 9893020708,
           "server_peak_rss": 713261056,
-          "tree_peak_rss": 1676836864,
           "server_end_rss": 711311360,
           "samples": 794,
           "max_gap_ns": 16954292,
@@ -4337,20 +3349,6 @@
           "analysis_ms": 614,
           "execution_ms": 5445,
           "critical_path": "5.307976039s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 280352
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 581680
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 57104
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "ada7274b8b9cbea67ad6f7c80007df664040f690a636838dab30c183f94d4bba"
@@ -4358,7 +3356,6 @@
         "warm": {
           "elapsed_ns": 832143667,
           "server_peak_rss": 744783872,
-          "tree_peak_rss": 1676115968,
           "server_end_rss": 743211008,
           "samples": 67,
           "max_gap_ns": 15399334,
@@ -4377,20 +3374,6 @@
           "analysis_ms": 11,
           "execution_ms": 699,
           "critical_path": "0.695464834s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 280352
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 485392
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79088
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -4398,7 +3381,6 @@
         "hot": {
           "elapsed_ns": 110631208,
           "server_peak_rss": 774979584,
-          "tree_peak_rss": 1701789696,
           "server_end_rss": 774979584,
           "samples": 8,
           "max_gap_ns": 15351667,
@@ -4417,20 +3399,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001053833s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 280352
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 485392
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79088
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -4459,7 +3427,6 @@
         "cold": {
           "elapsed_ns": 8218775166,
           "server_peak_rss": 1079902208,
-          "tree_peak_rss": 2042593280,
           "server_end_rss": 1079263232,
           "samples": 674,
           "max_gap_ns": 19384792,
@@ -4478,20 +3445,6 @@
           "analysis_ms": 219,
           "execution_ms": 5497,
           "critical_path": "5.377430s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 283712
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 577120
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 78864
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "ada7274b8b9cbea67ad6f7c80007df664040f690a636838dab30c183f94d4bba"
@@ -4499,7 +3452,6 @@
         "warm": {
           "elapsed_ns": 749507542,
           "server_peak_rss": 1081475072,
-          "tree_peak_rss": 2005958656,
           "server_end_rss": 1081475072,
           "samples": 59,
           "max_gap_ns": 15684500,
@@ -4518,20 +3470,6 @@
           "analysis_ms": 1,
           "execution_ms": 690,
           "critical_path": "0.689101626s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 283712
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 522208
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79616
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -4539,7 +3477,6 @@
         "hot": {
           "elapsed_ns": 47271583,
           "server_peak_rss": 1081622528,
-          "tree_peak_rss": 2001534976,
           "server_end_rss": 1081458688,
           "samples": 4,
           "max_gap_ns": 13525625,
@@ -4558,20 +3495,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000627084s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 283712
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 522208
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79616
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -4600,7 +3523,6 @@
         "cold": {
           "elapsed_ns": 6957405125,
           "server_peak_rss": 835371008,
-          "tree_peak_rss": 2351136768,
           "server_end_rss": 835371008,
           "samples": 553,
           "max_gap_ns": 23262750,
@@ -4619,12 +3541,6 @@
           "analysis_ms": 655,
           "execution_ms": 2179,
           "critical_path": "2.052993543s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 326144
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -4632,7 +3548,6 @@
         "warm": {
           "elapsed_ns": 207078042,
           "server_peak_rss": 871759872,
-          "tree_peak_rss": 1224851456,
           "server_end_rss": 865239040,
           "samples": 16,
           "max_gap_ns": 17133667,
@@ -4651,12 +3566,6 @@
           "analysis_ms": 9,
           "execution_ms": 62,
           "critical_path": "0.057493208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 351184
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -4664,7 +3573,6 @@
         "hot": {
           "elapsed_ns": 116446042,
           "server_peak_rss": 916275200,
-          "tree_peak_rss": 1275985920,
           "server_end_rss": 912801792,
           "samples": 10,
           "max_gap_ns": 15674791,
@@ -4683,12 +3591,6 @@
           "analysis_ms": 13,
           "execution_ms": 1,
           "critical_path": "0.001000291s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 351184
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -4716,7 +3618,6 @@
         "cold": {
           "elapsed_ns": 5573625583,
           "server_peak_rss": 1054752768,
-          "tree_peak_rss": 2586312704,
           "server_end_rss": 1054752768,
           "samples": 458,
           "max_gap_ns": 17557042,
@@ -4735,12 +3636,6 @@
           "analysis_ms": 453,
           "execution_ms": 2353,
           "critical_path": "2.268292749s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 369552
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -4748,7 +3643,6 @@
         "warm": {
           "elapsed_ns": 113687042,
           "server_peak_rss": 1055211520,
-          "tree_peak_rss": 1411399680,
           "server_end_rss": 1055211520,
           "samples": 9,
           "max_gap_ns": 15276084,
@@ -4767,12 +3661,6 @@
           "analysis_ms": 0,
           "execution_ms": 67,
           "critical_path": "0.066549334s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 369552
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -4780,7 +3668,6 @@
         "hot": {
           "elapsed_ns": 43636833,
           "server_peak_rss": 1055227904,
-          "tree_peak_rss": 1411350528,
           "server_end_rss": 1055096832,
           "samples": 4,
           "max_gap_ns": 15276709,
@@ -4799,12 +3686,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000439458s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 369552
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -4832,7 +3713,6 @@
         "cold": {
           "elapsed_ns": 5992028208,
           "server_peak_rss": 1121828864,
-          "tree_peak_rss": 3358310400,
           "server_end_rss": 1120927744,
           "samples": 478,
           "max_gap_ns": 21185916,
@@ -4859,20 +3739,6 @@
           "analysis_ms": 372,
           "execution_ms": 2848,
           "critical_path": "2.444869417s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 459632
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 86928
-            }
-          ],
           "javac": 7,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -4880,7 +3746,6 @@
         "warm": {
           "elapsed_ns": 61037625,
           "server_peak_rss": 1122828288,
-          "tree_peak_rss": 2046328832,
           "server_end_rss": 1122664448,
           "samples": 6,
           "max_gap_ns": 12747167,
@@ -4904,20 +3769,6 @@
           "analysis_ms": 1,
           "execution_ms": 13,
           "critical_path": "0.012327084s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 459632
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 86928
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -4925,7 +3776,6 @@
         "hot": {
           "elapsed_ns": 50108167,
           "server_peak_rss": 1122992128,
-          "tree_peak_rss": 2046656512,
           "server_end_rss": 1122861056,
           "samples": 4,
           "max_gap_ns": 12676375,
@@ -4944,20 +3794,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000566s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 459632
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261600
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 86928
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -4985,7 +3821,6 @@
         "cold": {
           "elapsed_ns": 9463293166,
           "server_peak_rss": 1479802880,
-          "tree_peak_rss": 3607134208,
           "server_end_rss": 1479802880,
           "samples": 751,
           "max_gap_ns": 18498917,
@@ -5028,20 +3863,6 @@
           "analysis_ms": 354,
           "execution_ms": 6320,
           "critical_path": "5.060413749s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 262096
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 411936
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 789216
-            }
-          ],
           "javac": 13,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5049,7 +3870,6 @@
         "warm": {
           "elapsed_ns": 1209837459,
           "server_peak_rss": 1480212480,
-          "tree_peak_rss": 3652501504,
           "server_end_rss": 1480015872,
           "samples": 93,
           "max_gap_ns": 15503750,
@@ -5068,20 +3888,6 @@
           "analysis_ms": 1,
           "execution_ms": 1134,
           "critical_path": "1.133073333s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 262064
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 411920
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1447376
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5089,7 +3895,6 @@
         "hot": {
           "elapsed_ns": 48899291,
           "server_peak_rss": 1480065024,
-          "tree_peak_rss": 3652272128,
           "server_end_rss": 1480065024,
           "samples": 4,
           "max_gap_ns": 12459416,
@@ -5108,20 +3913,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000466459s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 262064
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 411920
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1447376
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5149,7 +3940,6 @@
         "cold": {
           "elapsed_ns": 9381236541,
           "server_peak_rss": 745504768,
-          "tree_peak_rss": 2245787648,
           "server_end_rss": 745504768,
           "samples": 751,
           "max_gap_ns": 18191917,
@@ -5168,12 +3958,6 @@
           "analysis_ms": 650,
           "execution_ms": 4743,
           "critical_path": "4.239180375s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1059360
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5181,7 +3965,6 @@
         "warm": {
           "elapsed_ns": 1202455333,
           "server_peak_rss": 795230208,
-          "tree_peak_rss": 1897807872,
           "server_end_rss": 782303232,
           "samples": 93,
           "max_gap_ns": 15835291,
@@ -5200,12 +3983,6 @@
           "analysis_ms": 9,
           "execution_ms": 1070,
           "critical_path": "1.065732041s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 727584
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5213,7 +3990,6 @@
         "hot": {
           "elapsed_ns": 102734708,
           "server_peak_rss": 812220416,
-          "tree_peak_rss": 1745453056,
           "server_end_rss": 810729472,
           "samples": 8,
           "max_gap_ns": 13537459,
@@ -5232,12 +4008,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001092500s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 727584
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5265,7 +4035,6 @@
         "cold": {
           "elapsed_ns": 7561170125,
           "server_peak_rss": 1015971840,
-          "tree_peak_rss": 2547466240,
           "server_end_rss": 1015480320,
           "samples": 611,
           "max_gap_ns": 16049708,
@@ -5284,12 +4053,6 @@
           "analysis_ms": 217,
           "execution_ms": 4684,
           "critical_path": "4.210786627s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1081104
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5297,7 +4060,6 @@
         "warm": {
           "elapsed_ns": 1099644875,
           "server_peak_rss": 1017561088,
-          "tree_peak_rss": 2171748352,
           "server_end_rss": 1017561088,
           "samples": 89,
           "max_gap_ns": 15350833,
@@ -5316,12 +4078,6 @@
           "analysis_ms": 0,
           "execution_ms": 1049,
           "critical_path": "1.048383042s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 693904
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5329,7 +4085,6 @@
         "hot": {
           "elapsed_ns": 45414167,
           "server_peak_rss": 1017626624,
-          "tree_peak_rss": 1728102400,
           "server_end_rss": 1017462784,
           "samples": 5,
           "max_gap_ns": 10792917,
@@ -5348,12 +4103,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000505208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 693904
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "8ba32fd243cc795e043ddde05965af36b2d98573e496375bb5949901ae6abc6c"
@@ -5381,7 +4130,6 @@
         "cold": {
           "elapsed_ns": 8793221542,
           "server_peak_rss": 953466880,
-          "tree_peak_rss": 2408415232,
           "server_end_rss": 953466880,
           "samples": 717,
           "max_gap_ns": 19184375,
@@ -5400,12 +4148,6 @@
           "analysis_ms": 822,
           "execution_ms": 3801,
           "critical_path": "3.562260707s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 780416
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -5413,7 +4155,6 @@
         "warm": {
           "elapsed_ns": 288066250,
           "server_peak_rss": 1027489792,
-          "tree_peak_rss": 2072559616,
           "server_end_rss": 1020035072,
           "samples": 23,
           "max_gap_ns": 15354083,
@@ -5432,12 +4173,6 @@
           "analysis_ms": 21,
           "execution_ms": 137,
           "critical_path": "0.134415333s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 458208
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -5445,7 +4180,6 @@
         "hot": {
           "elapsed_ns": 116073042,
           "server_peak_rss": 1037778944,
-          "tree_peak_rss": 1507033088,
           "server_end_rss": 1029373952,
           "samples": 9,
           "max_gap_ns": 15410125,
@@ -5464,12 +4198,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.001109667s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 458208
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -5497,7 +4225,6 @@
         "cold": {
           "elapsed_ns": 6701246792,
           "server_peak_rss": 1227866112,
-          "tree_peak_rss": 2749448192,
           "server_end_rss": 1227325440,
           "samples": 541,
           "max_gap_ns": 17865167,
@@ -5516,12 +4243,6 @@
           "analysis_ms": 266,
           "execution_ms": 3603,
           "critical_path": "3.424672418s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 855232
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -5529,7 +4250,6 @@
         "warm": {
           "elapsed_ns": 228556083,
           "server_peak_rss": 1229930496,
-          "tree_peak_rss": 2355888128,
           "server_end_rss": 1229783040,
           "samples": 19,
           "max_gap_ns": 15270125,
@@ -5548,12 +4268,6 @@
           "analysis_ms": 1,
           "execution_ms": 140,
           "critical_path": "0.139587542s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 494880
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -5561,7 +4275,6 @@
         "hot": {
           "elapsed_ns": 51495791,
           "server_peak_rss": 1229881344,
-          "tree_peak_rss": 1736638464,
           "server_end_rss": 1229881344,
           "samples": 3,
           "max_gap_ns": 14422500,
@@ -5580,12 +4293,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000493958s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 494880
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "bd742ea0206b0a9b5bad2066c2616797d9701b0bb6345149de30a6145111e5e7"
@@ -5613,7 +4320,6 @@
         "cold": {
           "elapsed_ns": 7586971958,
           "server_peak_rss": 1753104384,
-          "tree_peak_rss": 3978952704,
           "server_end_rss": 1753104384,
           "samples": 610,
           "max_gap_ns": 19963750,
@@ -5656,20 +4362,6 @@
           "analysis_ms": 404,
           "execution_ms": 4430,
           "critical_path": "3.620348666s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 421792
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260576
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 249216
-            }
-          ],
           "javac": 12,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -5677,7 +4369,6 @@
         "warm": {
           "elapsed_ns": 175316000,
           "server_peak_rss": 1753448448,
-          "tree_peak_rss": 2709553152,
           "server_end_rss": 1753448448,
           "samples": 13,
           "max_gap_ns": 15272750,
@@ -5701,20 +4392,6 @@
           "analysis_ms": 1,
           "execution_ms": 124,
           "critical_path": "0.123204458s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 421792
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260576
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 249216
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -5722,7 +4399,6 @@
         "hot": {
           "elapsed_ns": 47311458,
           "server_peak_rss": 1754005504,
-          "tree_peak_rss": 2710126592,
           "server_end_rss": 1754005504,
           "samples": 4,
           "max_gap_ns": 15326125,
@@ -5741,20 +4417,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000534250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 421792
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260576
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 249216
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "278605f791d9cf108fe3426481b54823bd21f23f3648394377490d43992aaee3"
@@ -5782,7 +4444,6 @@
         "cold": {
           "elapsed_ns": 11098073833,
           "server_peak_rss": 1294974976,
-          "tree_peak_rss": 2826731520,
           "server_end_rss": 1294352384,
           "samples": 892,
           "max_gap_ns": 17575709,
@@ -5801,12 +4462,6 @@
           "analysis_ms": 358,
           "execution_ms": 7900,
           "critical_path": "7.177180084s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 530432
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -5814,7 +4469,6 @@
         "warm": {
           "elapsed_ns": 1033711583,
           "server_peak_rss": 1296171008,
-          "tree_peak_rss": 2339471360,
           "server_end_rss": 1296171008,
           "samples": 82,
           "max_gap_ns": 15346625,
@@ -5833,12 +4487,6 @@
           "analysis_ms": 1,
           "execution_ms": 982,
           "critical_path": "0.980821750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 768448
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -5846,7 +4494,6 @@
         "hot": {
           "elapsed_ns": 45180833,
           "server_peak_rss": 1296269312,
-          "tree_peak_rss": 2340028416,
           "server_end_rss": 1296121856,
           "samples": 5,
           "max_gap_ns": 11093833,
@@ -5865,12 +4512,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000497166s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 768448
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -5898,7 +4539,6 @@
         "cold": {
           "elapsed_ns": 12907615083,
           "server_peak_rss": 1605976064,
-          "tree_peak_rss": 3183902720,
           "server_end_rss": 1605107712,
           "samples": 1032,
           "max_gap_ns": 18416458,
@@ -5937,20 +4577,6 @@
           "analysis_ms": 405,
           "execution_ms": 9686,
           "critical_path": "9.232436999s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 351024
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260512
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 746976
-            }
-          ],
           "javac": 7,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -5958,7 +4584,6 @@
         "warm": {
           "elapsed_ns": 1043873208,
           "server_peak_rss": 1607319552,
-          "tree_peak_rss": 3166126080,
           "server_end_rss": 1606893568,
           "samples": 83,
           "max_gap_ns": 16215625,
@@ -5977,20 +4602,6 @@
           "analysis_ms": 1,
           "execution_ms": 991,
           "critical_path": "0.990241209s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 351024
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260496
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 910288
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -5998,7 +4609,6 @@
         "hot": {
           "elapsed_ns": 49333291,
           "server_peak_rss": 1606844416,
-          "tree_peak_rss": 3165978624,
           "server_end_rss": 1606844416,
           "samples": 4,
           "max_gap_ns": 15273250,
@@ -6017,20 +4627,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000508583s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 351024
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 260496
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 910288
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -6058,7 +4654,6 @@
         "cold": {
           "elapsed_ns": 11961513041,
           "server_peak_rss": 1109311488,
-          "tree_peak_rss": 2606448640,
           "server_end_rss": 1095024640,
           "samples": 966,
           "max_gap_ns": 21610417,
@@ -6077,12 +4672,6 @@
           "analysis_ms": 913,
           "execution_ms": 6946,
           "critical_path": "6.705537042s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 528032
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -6090,7 +4679,6 @@
         "warm": {
           "elapsed_ns": 1135472917,
           "server_peak_rss": 1116241920,
-          "tree_peak_rss": 2148417536,
           "server_end_rss": 1097236480,
           "samples": 92,
           "max_gap_ns": 15395875,
@@ -6109,12 +4697,6 @@
           "analysis_ms": 8,
           "execution_ms": 1007,
           "critical_path": "1.003664334s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 897424
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -6122,7 +4704,6 @@
         "hot": {
           "elapsed_ns": 116750000,
           "server_peak_rss": 1104773120,
-          "tree_peak_rss": 2155577344,
           "server_end_rss": 1102397440,
           "samples": 9,
           "max_gap_ns": 15410750,
@@ -6141,12 +4722,6 @@
           "analysis_ms": 9,
           "execution_ms": 1,
           "critical_path": "0.001074250s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 897424
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "eee913e7a10cc4dc1b8c87cfe234dd9be5d4295388c677a56cbba7374e8dfb42"
@@ -6174,7 +4749,6 @@
         "cold": {
           "elapsed_ns": 14821363083,
           "server_peak_rss": 1546141696,
-          "tree_peak_rss": 4564959232,
           "server_end_rss": 1545093120,
           "samples": 1171,
           "max_gap_ns": 22479334,
@@ -6213,20 +4787,6 @@
           "analysis_ms": 364,
           "execution_ms": 11622,
           "critical_path": "9.784639459s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261440
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 388016
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 2260752
-            }
-          ],
           "javac": 12,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6234,7 +4794,6 @@
         "warm": {
           "elapsed_ns": 5731156125,
           "server_peak_rss": 1547616256,
-          "tree_peak_rss": 4559142912,
           "server_end_rss": 1547190272,
           "samples": 450,
           "max_gap_ns": 15435334,
@@ -6253,20 +4812,6 @@
           "analysis_ms": 1,
           "execution_ms": 5662,
           "critical_path": "5.659793416s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261440
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 387872
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1837232
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6274,7 +4819,6 @@
         "hot": {
           "elapsed_ns": 64089833,
           "server_peak_rss": 1547255808,
-          "tree_peak_rss": 4093444096,
           "server_end_rss": 1547255808,
           "samples": 5,
           "max_gap_ns": 14677959,
@@ -6293,20 +4837,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000495625s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261440
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 387872
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1837232
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6334,7 +4864,6 @@
         "cold": {
           "elapsed_ns": 16735790583,
           "server_peak_rss": 1079066624,
-          "tree_peak_rss": 2952904704,
           "server_end_rss": 1076871168,
           "samples": 1325,
           "max_gap_ns": 23067167,
@@ -6353,12 +4882,6 @@
           "analysis_ms": 624,
           "execution_ms": 12038,
           "critical_path": "8.839991249s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1601744
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6366,7 +4889,6 @@
         "warm": {
           "elapsed_ns": 5813951791,
           "server_peak_rss": 1098137600,
-          "tree_peak_rss": 2924789760,
           "server_end_rss": 1080049664,
           "samples": 471,
           "max_gap_ns": 15398750,
@@ -6385,12 +4907,6 @@
           "analysis_ms": 9,
           "execution_ms": 5672,
           "critical_path": "5.666522666s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1800832
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6398,7 +4914,6 @@
         "hot": {
           "elapsed_ns": 129649583,
           "server_peak_rss": 1099448320,
-          "tree_peak_rss": 2943320064,
           "server_end_rss": 1081393152,
           "samples": 11,
           "max_gap_ns": 15286542,
@@ -6417,12 +4932,6 @@
           "analysis_ms": 7,
           "execution_ms": 1,
           "critical_path": "0.000956125s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1800656
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6450,7 +4959,6 @@
         "cold": {
           "elapsed_ns": 14679218375,
           "server_peak_rss": 979124224,
-          "tree_peak_rss": 2839281664,
           "server_end_rss": 979058688,
           "samples": 1159,
           "max_gap_ns": 18883959,
@@ -6469,12 +4977,6 @@
           "analysis_ms": 250,
           "execution_ms": 11738,
           "critical_path": "8.864272708s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1645008
-            }
-          ],
           "javac": 10,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6482,7 +4984,6 @@
         "warm": {
           "elapsed_ns": 5684115958,
           "server_peak_rss": 980402176,
-          "tree_peak_rss": 2790539264,
           "server_end_rss": 980271104,
           "samples": 460,
           "max_gap_ns": 15291667,
@@ -6501,12 +5002,6 @@
           "analysis_ms": 1,
           "execution_ms": 5624,
           "critical_path": "5.621675875s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1767680
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6514,7 +5009,6 @@
         "hot": {
           "elapsed_ns": 63718125,
           "server_peak_rss": 980516864,
-          "tree_peak_rss": 2790522880,
           "server_end_rss": 980451328,
           "samples": 5,
           "max_gap_ns": 14424042,
@@ -6533,12 +5027,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000552s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 1767680
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "7dc875580074dbcb4745acecb17b0fd50fd9ae210a0573d455b745c6ed062ac5"
@@ -6566,7 +5054,6 @@
         "cold": {
           "elapsed_ns": 9906191125,
           "server_peak_rss": 742178816,
-          "tree_peak_rss": 1676181504,
           "server_end_rss": 742178816,
           "samples": 800,
           "max_gap_ns": 18157250,
@@ -6585,20 +5072,6 @@
           "analysis_ms": 700,
           "execution_ms": 5379,
           "critical_path": "5.231307377s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 286368
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 554544
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 71104
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "ada7274b8b9cbea67ad6f7c80007df664040f690a636838dab30c183f94d4bba"
@@ -6606,7 +5079,6 @@
         "warm": {
           "elapsed_ns": 839978792,
           "server_peak_rss": 784384000,
-          "tree_peak_rss": 1695727616,
           "server_end_rss": 784384000,
           "samples": 67,
           "max_gap_ns": 15513042,
@@ -6625,20 +5097,6 @@
           "analysis_ms": 13,
           "execution_ms": 710,
           "critical_path": "0.707023750s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 286368
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 462240
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79216
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -6646,7 +5104,6 @@
         "hot": {
           "elapsed_ns": 109636250,
           "server_peak_rss": 812466176,
-          "tree_peak_rss": 1719877632,
           "server_end_rss": 810647552,
           "samples": 10,
           "max_gap_ns": 13845833,
@@ -6665,20 +5122,6 @@
           "analysis_ms": 6,
           "execution_ms": 1,
           "critical_path": "0.000982417s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 286368
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 462240
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79216
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -6707,7 +5150,6 @@
         "cold": {
           "elapsed_ns": 8075211417,
           "server_peak_rss": 922189824,
-          "tree_peak_rss": 1877786624,
           "server_end_rss": 921567232,
           "samples": 667,
           "max_gap_ns": 16905458,
@@ -6726,20 +5168,6 @@
           "analysis_ms": 240,
           "execution_ms": 5347,
           "critical_path": "5.255190626s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 281392
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 572368
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 59936
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "ada7274b8b9cbea67ad6f7c80007df664040f690a636838dab30c183f94d4bba"
@@ -6747,7 +5175,6 @@
         "warm": {
           "elapsed_ns": 725389000,
           "server_peak_rss": 923582464,
-          "tree_peak_rss": 1894531072,
           "server_end_rss": 923582464,
           "samples": 58,
           "max_gap_ns": 15338166,
@@ -6766,20 +5193,6 @@
           "analysis_ms": 0,
           "execution_ms": 679,
           "critical_path": "0.678260458s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 281392
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 512752
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79280
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -6787,7 +5200,6 @@
         "hot": {
           "elapsed_ns": 42228333,
           "server_peak_rss": 923500544,
-          "tree_peak_rss": 1890156544,
           "server_end_rss": 923500544,
           "samples": 3,
           "max_gap_ns": 11763750,
@@ -6806,20 +5218,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000519208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 281392
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 512752
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79280
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "09f2b7a5bc1fdac010cc8b24caaa7d04f163ea8523a8f729e3a62b3e0b093858"
@@ -6848,7 +5246,6 @@
         "cold": {
           "elapsed_ns": 6985658166,
           "server_peak_rss": 1757691904,
-          "tree_peak_rss": 2845769728,
           "server_end_rss": 1757609984,
           "samples": 566,
           "max_gap_ns": 20845917,
@@ -6870,24 +5267,6 @@
           "analysis_ms": 347,
           "execution_ms": 3832,
           "critical_path": "3.103980126s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 374768
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 259616
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 348768
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79504
-            }
-          ],
           "javac": 5,
           "kotlin": 1,
           "digest": "f9bce7f0204f38de33734a8abfc930e1b537ba24bef79dca4fb7b0c3fb1fb6f4"
@@ -6895,7 +5274,6 @@
         "warm": {
           "elapsed_ns": 364930041,
           "server_peak_rss": 1758576640,
-          "tree_peak_rss": 2896150528,
           "server_end_rss": 1758445568,
           "samples": 29,
           "max_gap_ns": 15312250,
@@ -6914,24 +5292,6 @@
           "analysis_ms": 1,
           "execution_ms": 312,
           "critical_path": "0.311093208s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 374768
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 259616
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 348768
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79504
-            }
-          ],
           "javac": 0,
           "kotlin": 1,
           "digest": "94d5b5e909e5eec49facbfd2243c1c9db86ff52ab382a06a8f7a2cdbdc2152ed"
@@ -6939,7 +5299,6 @@
         "hot": {
           "elapsed_ns": 47436792,
           "server_peak_rss": 1758724096,
-          "tree_peak_rss": 2892054528,
           "server_end_rss": 1758724096,
           "samples": 4,
           "max_gap_ns": 11704125,
@@ -6958,24 +5317,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000405125s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 374768
-            },
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 259616
-            },
-            {
-              "mnemonic": "KotlinCompile",
-              "memory_kb": 348768
-            },
-            {
-              "mnemonic": "JdepsMerge",
-              "memory_kb": 79504
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "94d5b5e909e5eec49facbfd2243c1c9db86ff52ab382a06a8f7a2cdbdc2152ed"
@@ -7004,7 +5345,6 @@
         "cold": {
           "elapsed_ns": 5250188875,
           "server_peak_rss": 997441536,
-          "tree_peak_rss": 2512683008,
           "server_end_rss": 996966400,
           "samples": 426,
           "max_gap_ns": 19838625,
@@ -7023,12 +5363,6 @@
           "analysis_ms": 210,
           "execution_ms": 2172,
           "critical_path": "2.080954416s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 367056
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -7036,7 +5370,6 @@
         "warm": {
           "elapsed_ns": 93299666,
           "server_peak_rss": 999112704,
-          "tree_peak_rss": 1344454656,
           "server_end_rss": 999014400,
           "samples": 8,
           "max_gap_ns": 15263667,
@@ -7055,12 +5388,6 @@
           "analysis_ms": 0,
           "execution_ms": 49,
           "critical_path": "0.048529292s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 367056
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -7068,7 +5395,6 @@
         "hot": {
           "elapsed_ns": 44186292,
           "server_peak_rss": 999161856,
-          "tree_peak_rss": 1344634880,
           "server_end_rss": 999161856,
           "samples": 3,
           "max_gap_ns": 11509708,
@@ -7087,12 +5413,6 @@
           "analysis_ms": 0,
           "execution_ms": 0,
           "critical_path": "0.000510709s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 367056
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -7120,7 +5440,6 @@
         "cold": {
           "elapsed_ns": 5913923000,
           "server_peak_rss": 1510604800,
-          "tree_peak_rss": 3177545728,
           "server_end_rss": 1509785600,
           "samples": 472,
           "max_gap_ns": 21387125,
@@ -7147,20 +5466,6 @@
           "analysis_ms": 428,
           "execution_ms": 2796,
           "critical_path": "2.467036750s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261568
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 414000
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 174592
-            }
-          ],
           "javac": 7,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -7168,7 +5473,6 @@
         "warm": {
           "elapsed_ns": 60244291,
           "server_peak_rss": 1511211008,
-          "tree_peak_rss": 2387017728,
           "server_end_rss": 1511211008,
           "samples": 5,
           "max_gap_ns": 12151958,
@@ -7192,20 +5496,6 @@
           "analysis_ms": 1,
           "execution_ms": 13,
           "critical_path": "0.012400750s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261568
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 414000
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 174592
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -7213,7 +5503,6 @@
         "hot": {
           "elapsed_ns": 45850709,
           "server_peak_rss": 1511227392,
-          "tree_peak_rss": 2388099072,
           "server_end_rss": 1511047168,
           "samples": 5,
           "max_gap_ns": 11804375,
@@ -7232,20 +5521,6 @@
           "analysis_ms": 1,
           "execution_ms": 0,
           "critical_path": "0.000409583s",
-          "live_workers": [
-            {
-              "mnemonic": "ElideKotlinc",
-              "memory_kb": 261568
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 414000
-            },
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 174592
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d7874ada0f90bc765642021c30224b3ae38ee5c5b565565d65e1a5277cf774b6"
@@ -7273,7 +5548,6 @@
         "cold": {
           "elapsed_ns": 7044177541,
           "server_peak_rss": 837369856,
-          "tree_peak_rss": 2352398336,
           "server_end_rss": 837369856,
           "samples": 563,
           "max_gap_ns": 20242583,
@@ -7292,12 +5566,6 @@
           "analysis_ms": 712,
           "execution_ms": 2168,
           "critical_path": "2.062984708s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 337568
-            }
-          ],
           "javac": 5,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -7305,7 +5573,6 @@
         "warm": {
           "elapsed_ns": 185910791,
           "server_peak_rss": 878116864,
-          "tree_peak_rss": 1229586432,
           "server_end_rss": 867598336,
           "samples": 15,
           "max_gap_ns": 16148750,
@@ -7324,12 +5591,6 @@
           "analysis_ms": 8,
           "execution_ms": 59,
           "critical_path": "0.055138375s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 337568
-            }
-          ],
           "javac": 1,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -7337,7 +5598,6 @@
         "hot": {
           "elapsed_ns": 115895709,
           "server_peak_rss": 892239872,
-          "tree_peak_rss": 1254342656,
           "server_end_rss": 892239872,
           "samples": 8,
           "max_gap_ns": 15416625,
@@ -7356,12 +5616,6 @@
           "analysis_ms": 8,
           "execution_ms": 1,
           "critical_path": "0.001223s",
-          "live_workers": [
-            {
-              "mnemonic": "Javac",
-              "memory_kb": 337568
-            }
-          ],
           "javac": 0,
           "kotlin": 0,
           "digest": "d0893926af756f20f00979341a6ee6bf12503d74357691fdfc801c3ec348a435"
@@ -7382,5 +5636,6 @@
       }
     }
   ],
-  "failures": []
+  "failures": [],
+  "rss_scope": "bazel-server"
 }

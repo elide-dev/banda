@@ -121,6 +121,8 @@ If you see stock Bazel, check `command -v bazel`, the workspace pin and the Baze
 
 ## Benchmarks
 
+All memory comparisons measure **only the Bazel server process**. They exclude the client, compiler workers and build actions. Times cover the complete command, including the client.
+
 ### After a Starlark edit
 
 <picture>
@@ -134,12 +136,12 @@ The harness changes a BUILD file and a loaded module on a [TruffleCEL target](be
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-7/projects-dark.svg">
-  <img width="100%" src="benchmarks/preview-7/projects-light.svg" alt="Six targets with stock compilers. Unchanged builds were 2.03–2.67× as fast on macOS and 2.19–5.29× on Linux. Peak process tree RSS rose on all six Linux targets.">
+  <img width="100%" src="benchmarks/preview-7/projects-light.svg" alt="Six targets with stock compilers. Unchanged builds were 2.03–2.67× as fast on macOS and 2.19–5.29× on Linux. Peak Bazel server RSS increased by 97–126% on Linux.">
 </picture>
 
-The largest gains came from unchanged builds. On the Mac, a **Guice** build went from 9.42 s to 7.57 s on first use and from 106 ms to 45 ms on repeat. Peak memory on repeat varied by project.
+The largest gains came from unchanged builds. On the Mac, a **Guice** build went from 9.42 s to 7.57 s on first use and from 106 ms to 45 ms on repeat. Across the six unchanged builds, the change in peak Bazel server RSS ranged from −3% to +26%.
 
-On Linux, a **Closure Compiler** source edit went from 5.67 s to 5.53 s, while its unchanged rebuild went from 164 ms to 75 ms. Banda used more memory on all six Linux targets. With just three rounds, individual stalls matter. One unchanged Flogger build was slower than stock.
+On Linux, a **Closure Compiler** source edit went from 5.67 s to 5.53 s, while its unchanged rebuild went from 164 ms to 75 ms. Banda’s server used 97–126% more memory on unchanged builds across the six Linux targets. With just three rounds, individual stalls matter. One unchanged Flogger build was slower than stock.
 
 The [Mac](benchmarks/preview-7/ci/macos-arm64-upstream.md) and [Linux](benchmarks/preview-7/ci/linux-amd64-upstream.md) reports include a third configuration with [Elide 1.7.0-rc.3](https://github.com/elide-dev/elide/releases/tag/v1.7.0-rc.3) and [rules_elide](https://github.com/elide-dev/rules_elide/tree/b597d600ccdcdf442e12ff70f67da2102cfd4cb9). That configuration sped up the Dagger Kotlin edit by 2.20× on the Mac and 2.90× on Linux compared with stock. It also used more memory and slowed several first builds.
 

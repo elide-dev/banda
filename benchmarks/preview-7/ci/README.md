@@ -19,7 +19,7 @@ The revision at the top of each report identifies the benchmark harness. The Mac
 
 The [upstream suite](https://github.com/elide-dev/trufflestar/tree/main/tools/upstream) measures six library targets in five pinned repositories. Three rounds rotate the order of stock Bazel, Banda with the same compilers and Banda with Elide 1.7.0-rc.3 and rules_elide at `b597d600`. Each trial builds in a disposable checkout with four jobs. CodSpeed profiles the cold build after fetching dependencies, the warm build after editing one source and the hot build with unchanged inputs.
 
-The chart compares **Banda with the stock compilers** against stock Bazel. Each time cell is the median of three paired ratios (stock time divided by Banda time). The last column shows the median paired change in peak resident memory of the server and its descendants on the unchanged build. Sampling can miss short peaks and count shared pages more than once. See the reports for absolute values, ranges, class comparisons and Elide worker routing.
+The chart compares **Banda with the stock compilers** against stock Bazel. Each time cell is the median of three paired ratios (stock time divided by Banda time). The last column shows the median paired change in the Bazel server’s sampled peak RSS on unchanged builds. The client, compiler workers, actions and sampler are excluded. Sampling can miss short peaks. We retained the original server measurements from the CI artifacts and removed the separate worker and process tree fields. See the reports for absolute values, ranges, class comparisons and Elide worker routing.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="../projects-dark.svg">
