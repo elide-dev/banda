@@ -17,6 +17,23 @@ permissions:
   contents: read
 
 jobs:
+  published:
+    name: Use the published action before checkout
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: elide-dev/banda@e40e11c2f33a790f0240878e1b112b3623e064b3 # installer-v9.4.0-trufflestar.7
+        id: banda
+      - name: Check the installed CLI in a fresh step
+        env:
+          BAZEL: ${{ steps.banda.outputs.path }}
+          VERSION: ${{ steps.banda.outputs.version }}
+          SHA256: ${{ steps.banda.outputs.sha256 }}
+        run: |
+          test "$(command -v bazel)" = "$BAZEL"
+          test "$(bazel --version)" = "bazel $VERSION"
+          printf '%s  %s\n' "$SHA256" "$BAZEL" | sha256sum -c -
+
   smoke:
     strategy:
       fail-fast: false
