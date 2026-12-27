@@ -136,7 +136,7 @@ def edits_row(cards, file, host, label):
     )
 
 
-def render(cards, theme, title, subtitle, groups, note):
+def render(cards, theme, title, subtitle, groups, note, *, retained=False):
     svg = cards.Svg(theme)
     svg.text(PAD, 45, "BANDA   /   PREVIEW 7", 13, "mono", 600, "eyebrow")
     svg.text(PAD, 87, title, 34, "display", 650)
@@ -169,7 +169,9 @@ def render(cards, theme, title, subtitle, groups, note):
     svg.text(
         PAD,
         y + 26,
-        "Bars show medians. Whiskers show the middle half of trials. RSS is sampled for the server process only.",
+        "Bars show medians of ten target medians. Whiskers span the middle half of targets. Only the Bazel server is counted."
+        if retained
+        else "Bars show medians. Whiskers show the middle half of trials. RSS is sampled for the server process only.",
         13,
         "sans",
         450,
@@ -251,6 +253,53 @@ def upstream_samples(platform, host, suite):
             if a != b or not a.get(unit) or not a.get(digest):
                 raise ValueError(f"Unverified output for {project} in {file}")
     return names, config, samples
+
+
+def memory_row(cards, platform, host, label):
+    names, config, samples = upstream_samples(platform, host, "retained")
+    if (
+        config["retention"]["idle_seconds"] != 12
+        or config["rss_scope"] != "bazel-server"
+    ):
+        raise ValueError(f"Unexpected RSS measurement protocol for {host}")
+    for t in samples.values():
+        record = t["retention"]
+        if (
+            not 0 <= record["gc_count_before"] < record["gc_count_after"]
+            or record["idle_ns"] < 12_000_000_000
+            or set(t["phases"]) != {"cold", "warm", "hot"}
+            or any(
+                x["server_peak_rss"] <= 0 or x["samples"] <= 0
+                for x in t["phases"].values()
+            )
+            or any(
+                record[key] <= 0
+                for key in ("rss_before_gc", "rss_after_gc", "rss_after_idle")
+            )
+        ):
+            raise ValueError(f"Incomplete post-GC sample for {host}")
+
+    def summarized(title, value):
+        series = [
+            [
+                median(value(samples[project, lane, r]) for r in (1, 2, 3)) / 2**20
+                for project in names
+            ]
+            for lane in ("banda", "stock")
+        ]
+        return comparison(cards, title, series, True)
+
+    return (
+        label,
+        config["host"]["cpu"].replace(" 24-Cores", "") + "   /   3 rounds",
+        [
+            summarized("Post-GC RSS", lambda t: t["retention"]["rss_after_idle"]),
+            summarized(
+                "Peak RSS",
+                lambda t: max(p["server_peak_rss"] for p in t["phases"].values()),
+            ),
+        ],
+    )
 
 
 def projects(cards, theme, hosts, suite):
@@ -378,6 +427,12 @@ def main():
         ("linux-amd64", "linux-x86_64", linux),
         ("macos-arm64", "darwin-arm64", mac),
     ]
+    specs["retained"] = (
+        "Bazel server memory across ten targets",
+        "Preview 7 with the first-tier threshold set to 5,000. Both sides use the same Java, Kotlin, C and C++ compilers.",
+        [memory_row(cards, *hosts[0])],
+        "Post-GC RSS follows a confirmed collection and 12 seconds idle. Peak RSS spans the first build, source edit and unchanged build.",
+    )
     specs["projects"] = None
     specs["native"] = None
     specs["threshold"] = None
@@ -385,7 +440,7 @@ def main():
         for theme in ("light", "dark"):
             path = HERE / f"{slug}-{theme}.svg"
             svg = (
-                render(cards, theme, *spec)
+                render(cards, theme, *spec, retained=slug == "retained")
                 if spec
                 else projects(cards, theme, hosts, slug)
             )

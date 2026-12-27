@@ -6,7 +6,9 @@
 
 [Source](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.7/integration/native) · [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT) for original work · [Third-party notices](THIRD_PARTY.md) · [Contribute](CONTRIBUTING.md)
 
-On an Apple M4 Max, rebuilding after a BUILD edit took **22 ms** with Banda and **66 ms** with stock Bazel. On Linux x86-64 the same edit took **11 ms** and **48 ms**. These are [medians over 30 edits to one TruffleCEL target](benchmarks/preview-7/ci), with a running server.
+**198 MiB of post-GC server memory** versus 526 MiB for stock Bazel 9.4.0. Across [ten Linux targets](#server-memory), Preview 7 with [one startup option](#reducing-server-memory) retained less memory on every target. Peak RSS during builds was higher, at 748 versus 544 MiB.
+
+On an Apple M4 Max, rebuilding after a BUILD edit took **22 ms** with Banda and **66 ms** with stock Bazel. On Linux x86-64 the same edit took **11 ms** and **48 ms**. These are [medians over 30 edits to one TruffleCEL target](benchmarks/preview-7/ci), using the default settings.
 
 ## Install Preview 7
 
@@ -175,6 +177,17 @@ If you see stock Bazel, check `command -v bazel`, the workspace pin and the Baze
 ## Benchmarks
 
 All memory comparisons measure **only the Bazel server process**. They exclude the client, compiler workers and build actions. Times cover the complete command, including the client.
+
+### Server memory
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-7/retained-dark.svg">
+  <img width="100%" src="benchmarks/preview-7/retained-light.svg" alt="On Linux with a first-tier threshold of 5,000, Banda used 197.6 vs 526.2 MiB after GC and peaked at 747.7 vs 543.9 MiB across ten target medians.">
+</picture>
+
+**Post-GC RSS** measures what stays resident after a confirmed garbage collection and 12 seconds without commands. **Peak RSS** is the highest sampled reading during the first build, a source edit and an unchanged build. Each bar takes the median of three rounds per target, then the median across ten targets.
+
+The [Linux run](benchmarks/preview-7/ci/linux-amd64-retained.md) used the [5,000 threshold](#reducing-server-memory) and the same compilers for both servers. Banda finished faster on all 30 median timing comparisons. It used less post-GC memory on ten of ten targets and less peak memory on three. The [protocol and raw results](benchmarks/preview-7/ci#server-memory-after-collection) include the immediate reading and the change after GC. The following charts use Preview 7 defaults and report peak RSS.
 
 ### After a Starlark edit
 

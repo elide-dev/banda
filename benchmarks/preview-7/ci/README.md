@@ -9,6 +9,23 @@ On December 27, 2026, we compared the [published executables](../../../releases/
 
 The Linux host is a dedicated hardware benchmark runner. The Mac belongs to a CI pool. Jobs start in fresh directories with private homes and caches. We do not require a freshly booted machine, evict OS caches or certify exclusive use of the Mac. Compare binaries **within** each host. The toolchains and target CPUs differ.
 
+## Server memory after collection
+
+[Linux report](linux-amd64-retained.md) · [Raw samples](linux-amd64-retained.json) · [CI job](https://github.com/elide-dev/trufflestar/actions/runs/52152427546/job/161266223277)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../retained-dark.svg">
+  <img src="../retained-light.svg" alt="Post-GC RSS and peak RSS across ten targets with Banda's first-tier threshold set to 5,000">
+</picture>
+
+This is a separate run of the [5,000 threshold experiment](#delaying-the-first-truffle-compilation). The ten targets use the same compilers as stock. All timed builds finish before we request a collection. In one `bazel info` call, the harness reads the server PID and the GC count, requests `used-heap-size-after-gc` and reads the count again. The PID must match the original server and the count must increase.
+
+**Post-GC RSS** is server RSS after the request and 12 seconds idle. **Peak RSS** is the maximum sampled server RSS during the three builds of the same trial. The chart takes the median of each target’s three trials and then the median across the ten targets. Whiskers span the middle half of the target medians.
+
+**RSS change after GC** is the settled reading minus the reading before the request, calculated for each trial. A negative number means less resident memory. It includes idle work and the time required to return pages to the OS. It cannot measure the size of discarded objects. See the [memory protocol](https://github.com/elide-dev/trufflestar/tree/main/tools/upstream#post-gc-rss-and-peak-rss).
+
+The [Linux data](linux-amd64-retained.md) covers 60 daemon lifetimes. Banda used less post-GC memory on all ten targets, with median peak RSS below stock on Brotli, Snappy and RE2. Select `suite=upstream` and `first_tier=5000` in the release replay workflow to repeat this comparison.
+
 ## Java and Kotlin builds
 
 [Linux report](linux-amd64-upstream.md) · [Raw samples](linux-amd64-upstream.json) · [Linux run](https://github.com/elide-dev/trufflestar/actions/runs/52135530593/job/161223832993)
