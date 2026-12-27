@@ -1,0 +1,17 @@
+workload,phase,distribution,trial,wall_ms,server_peak_mib,client_instructions,server_instructions
+C++,First,Preview 7 with Bazel evaluator,1,4634.54575,254.406,91805748,8091157145
+C++,First,Preview 7 with Bazel evaluator,2,4660.84633,250.609,93665116,8144831139
+C++,First,Preview 7 with Bazel evaluator,3,4653.59721,253.875,91152959,7494668876
+C++,First,Preview 7 with Bazel evaluator,4,4818.21983,251.219,91581595,8116383998
+C++,First,Preview 7 with Bazel evaluator,5,4680.75129,258.375,91048046,8115016616
+C++,First,Preview 7 with Bazel evaluator,6,4744.72642,255.922,91327405,8097112286
+C++,First,Preview 7 with Bazel evaluator,7,4812.53058,249.062,91512419,8067992352
+C++,First,Preview 7 with Bazel evaluator,8,4680.81979,248.688,91273357,8097572377
+C++,Unchanged,Preview 7 with Bazel evaluator,1,24.83746,254.109,73670285,252916043
+C++,Unchanged,Preview 7 with Bazel evaluator,2,26.12288,250.250,74027881,251797279
+C++,Unchanged,Preview 7 with Bazel evaluator,3,28.22600,257.234,74136874,799015265
+C++,Unchanged,Preview 7 with Bazel evaluator,4,27.63221,250.938,73926257,253714614
+C++,Unchanged,Preview 7 with Bazel evaluator,5,22.14371,258.109,73604840,250182648
+C++,Unchanged,Preview 7 with Bazel evaluator,6,22.59392,255.656,73678531,248277726
+C++,Unchanged,Preview 7 with Bazel evaluator,7,27.00658,248.766,73804622,256561931
+C++,Unchanged,Preview 7 with Bazel evaluator,8,22.37908,248.406,73426670,249723038

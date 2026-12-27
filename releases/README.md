@@ -2,18 +2,23 @@
 
 | Banda tag | TruffleStar source | Bazel base | Public checksums |
 | --- | --- | --- | --- |
+| [v9.4.0-trufflestar.7](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.7) | [8612e32](https://github.com/elide-dev/trufflestar/tree/8612e324fa4a6e86cd093b54d49914e4ee5e13c0) | [9.4.0](https://github.com/bazelbuild/bazel/tree/ae695b6c4615882b8eb53c87ee9f324028f11776) | [SHA256SUMS](v9.4.0-trufflestar.7/SHA256SUMS) |
 | [v9.4.0-trufflestar.6](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.6) | [ede0081](https://github.com/elide-dev/trufflestar/tree/ede00814969d0bc7bb6f6c88475a15d42b11077a) | [9.4.0](https://github.com/bazelbuild/bazel/tree/ae695b6c4615882b8eb53c87ee9f324028f11776) | [SHA256SUMS](v9.4.0-trufflestar.6/SHA256SUMS) |
 
 Banda and TruffleStar use the same release tag in separate repositories. The Banda tag identifies the distribution documentation. The TruffleStar tag identifies the build sources.
 
+Preview 7 ships four Banda executables, [THIRD-PARTY-NOTICES.txt](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.7/THIRD-PARTY-NOTICES.txt) and [BAZEL-LICENSES.txt](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.7/BAZEL-LICENSES.txt). The [VS Code extension](https://github.com/elide-dev/trufflestar/releases/download/v9.4.0-trufflestar.7/trufflestar-0.1.0.vsix) ships separately with TruffleStar. See the [Preview 7 benchmarks](../benchmarks/preview-7/README.md) for the Apple silicon comparison.
+
+Projects pinned to Bazel 9.3.3 can use [Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5).
+
 ## Check an individual download
 
-From a trusted checkout of this repository, set `asset` to the file for your platform. This example downloads the Apple silicon binary into a fresh directory and checks it before running it. Linux users can substitute `linux-arm64`, `linux-x86_64` or `linux-x86_64-musl`.
+From the root of a trusted checkout of this repository, set `asset` to the file for your platform. This example downloads the Apple silicon binary into a fresh directory and checks it before running it. Linux users can replace `darwin-arm64` with `linux-arm64`, `linux-x86_64` or `linux-x86_64-musl`.
 
 ```sh
 (
   set -eu
-  tag=v9.4.0-trufflestar.6
+  tag=v9.4.0-trufflestar.7
   asset=bazel-9.4.0-trufflestar-native-darwin-arm64
   sums="$PWD/releases/$tag/SHA256SUMS"
   cd "$(mktemp -d)"
@@ -25,7 +30,24 @@ From a trusted checkout of this repository, set `asset` to the file for your pla
 )
 ```
 
-The final line prints the download directory. A checksum confirms a match with the reviewed file. It does not provide a publisher signature.
+The executable should print `bazel 9.4.0-trufflestar.7`. The final line prints the download directory. A checksum confirms a match with the reviewed file. It does not provide a publisher signature.
+
+## Verify the signed tag
+
+The Preview 7 Git tag in this repository signs the distribution commit and includes the SHA-256 digest of Banda’s `SHA256SUMS`. With the release signing key already trusted, run these commands in the Banda checkout before using the manifest above.
+
+```sh
+(
+  set -eu
+  tag=v9.4.0-trufflestar.7
+  git verify-tag "$tag"
+  git show "${tag}:releases/$tag/SHA256SUMS" | cmp - "releases/$tag/SHA256SUMS"
+  digest=$(shasum -a 256 "releases/$tag/SHA256SUMS" | cut -d' ' -f1)
+  git for-each-ref --format='%(contents)' "refs/tags/$tag" | grep -Fx "SHA256SUMS digest $digest"
+)
+```
+
+TruffleStar’s signed tag covers its own manifest, which also lists the VS Code extension and server software inventories. The two manifests have different digests. The four executable hashes match across both releases.
 
 ## Prepare the next preview
 
