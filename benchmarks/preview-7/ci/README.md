@@ -4,7 +4,7 @@ On December 27, 2026, we compared the [published executables](../../../releases/
 
 | Runner | Processor | C++ | TruffleCEL edits | Java and Kotlin |
 | --- | --- | --- | --- | --- |
-| [macos-arm64-cipool](https://github.com/elide-dev/trufflestar/actions/runs/52140855731) | Apple M4 Max | [8 trials](macos-arm64-build.json) | [30 cycles](macos-arm64-edits.json) | See the [workflow](https://github.com/elide-dev/trufflestar/actions/workflows/release-benchmarks.yml) |
+| [macos-arm64-cipool](https://github.com/elide-dev/trufflestar/actions/runs/52140855731) | Apple M4 Max | [8 trials](macos-arm64-build.json) | [30 cycles](macos-arm64-edits.json) | [6 targets](macos-arm64-upstream.md) |
 | [linux-amd64-hwbench](https://github.com/elide-dev/trufflestar/actions/runs/52141334379) | AMD Ryzen Threadripper PRO 9965WX | [8 trials](linux-amd64-build.json) | [30 cycles](linux-amd64-edits.json) | [6 targets](linux-amd64-upstream.md) |
 
 The Linux host is a dedicated hardware benchmark runner. The Mac belongs to a CI pool. Jobs start in fresh directories with private homes and caches. We do not require a freshly booted machine, evict OS caches or certify exclusive use of the Mac. Compare binaries **within** each host. The toolchains and target CPUs differ.
@@ -13,6 +13,9 @@ The Linux host is a dedicated hardware benchmark runner. The Mac belongs to a CI
 
 [Linux report](linux-amd64-upstream.md) · [Raw samples](linux-amd64-upstream.json) · [Linux run](https://github.com/elide-dev/trufflestar/actions/runs/52135530593/job/161223832993)
 
+[Mac report](macos-arm64-upstream.md) · [Raw samples](macos-arm64-upstream.json) · [Mac run](https://github.com/elide-dev/trufflestar/actions/runs/52141878972)
+
+The revision at the top of each report identifies the benchmark harness. The Mac job fetched Preview 7 by its pinned release manifest. The Linux job reused the verified build artifact. Both SHA-256 digests match the public downloads.
 
 The [upstream suite](https://github.com/elide-dev/trufflestar/tree/main/tools/upstream) measures six library targets in five pinned repositories. Three rounds rotate the order of stock Bazel, Banda with the same compilers and Banda with Elide 1.7.0-rc.3 and rules_elide at `b597d600`. Each trial builds in a disposable checkout with four jobs. CodSpeed profiles the cold build after fetching dependencies, the warm build after editing one source and the hot build with unchanged inputs.
 

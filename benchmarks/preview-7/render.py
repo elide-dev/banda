@@ -324,7 +324,10 @@ def main():
             "Each cycle repeats a build, edits a BUILD file, then changes a loaded Starlark module.",
         ),
     }
-    upstream = [("linux-amd64-upstream.json", "linux-x86_64", linux)]
+    upstream = [
+        ("linux-amd64-upstream.json", "linux-x86_64", linux),
+        ("macos-arm64-upstream.json", "darwin-arm64", mac),
+    ]
     specs["projects"] = None
     for slug, spec in specs.items():
         for theme in ("light", "dark"):
