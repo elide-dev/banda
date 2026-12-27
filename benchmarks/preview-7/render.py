@@ -1,0 +1,346 @@
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["fonttools==4.69.1", "brotli==1.2.1"]
+# ///
+"""Render the checked-in trial data using TruffleData's benchmark typography."""
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import math
+import os
+from pathlib import Path
+from statistics import median, quantiles
+import sys
+from xml.etree import ElementTree
+
+HERE = Path(__file__).resolve().parent
+PIN = "a6f35025f7ff5cbf3a4ca4726563af56db353bd2131d805d79754c6fc590387f"
+BASE = "9.4.0"
+WIDTH, PAD, GAP = 1104, 38, 39
+STOCK = {
+    "darwin-arm64": "e5c965578ee480a1f1ada75f8679db1e32a1b1a6740a5c11100b8f9cbc803266",
+    "linux-x86_64": "f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685",
+}
+
+
+def renderer(checkout):
+    path = checkout / "tools/bench/cards.py"
+    if hashlib.sha256(path.read_bytes()).hexdigest() != PIN:
+        raise ValueError("Use the TruffleData 0.30.0 renderer")
+    spec = importlib.util.spec_from_file_location("cards", path)
+    cards = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = cards
+    spec.loader.exec_module(cards)
+    return cards
+
+
+def check_release(meta, host):
+    name = f"bazel-{BASE}-trufflestar-native-{host}"
+    sums = HERE.parents[1] / f"releases/v{BASE}-trufflestar.7/SHA256SUMS"
+    (sha,) = [
+        h for h, file in map(str.split, sums.read_text().splitlines()) if file == name
+    ]
+    if (
+        meta["native_version"] != f"bazel {BASE}-trufflestar.7"
+        or meta["bazel"] != BASE
+        or meta["sha256"]["native"] != sha
+        or meta["sha256"]["stock"] != STOCK[host]
+    ):
+        raise ValueError(f"Unverified binary pair for {host}")
+
+
+def panel(cards, title, series, rss=False):
+    rows = []
+    for label, samples in zip(("Banda", "Bazel"), series, strict=True):
+        values = [
+            s["server"]["peak_rss_bytes"] / 2**20 if rss else s["seconds"] * 1000
+            for s in samples
+        ]
+        if not all(math.isfinite(v) and v > 0 for v in values):
+            raise ValueError(f"Invalid readings for {label}, {title}")
+        lo, mid, hi = quantiles(values, n=4, method="inclusive")
+        assert mid == median(values)
+        rows.append(
+            cards.Row(
+                label,
+                mid,
+                lo,
+                hi,
+                label == "Banda",
+                f"{mid:,.1f}" if rss else f"{mid:,.2f}",
+            )
+        )
+    a, b = (r.value for r in rows)
+    if rss:
+        change = abs(a / b - 1)
+        text = f"{change:.0%} {'less' if a < b else 'more'} memory"
+    else:
+        text = f"{b / a:.2f}× as fast" if a < b else f"{a / b:.2f}× the time"
+    return cards.Panel(
+        title, "MiB" if rss else "ms", rows, chip=(text, "good" if a < b else "bad")
+    )
+
+
+def build_row(cards, file, host, label, count):
+    data = json.loads((HERE / file).read_text())
+    meta = data["metadata"]
+    check_release(meta, host)
+    if not meta["complete"] or meta["matrix"] != "release":
+        raise ValueError(f"Incomplete release comparison in {file}")
+    pair = [data["observations"][k + ", daemon"] for k in ("Banda", "Stock")]
+    if any(len(config) != count for config in pair):
+        raise ValueError("Missing build trials")
+    cold, warm = (
+        [[v[phase] for v in config] for config in pair] for phase in ("cold", "warm")
+    )
+    return (
+        label,
+        f"{meta['cpu'].replace(' 24-Cores', '')}   /   {count} trials",
+        [
+            panel(cards, "First build", cold),
+            panel(cards, "Unchanged rebuild", warm),
+            panel(cards, "First build · server RSS", cold, True),
+        ],
+    )
+
+
+def edits_row(cards, file, host, label):
+    data = json.loads((HERE / file).read_text())
+    check_release(data, host)
+    if data["revision"] != "b2d861b04420fa6640a98fe9a3390358fb4d76a7":
+        raise ValueError("Unexpected TruffleCEL revision")
+
+    def readings(key):
+        pair = [data["observations"][k][key] for k in ("default", "stock")]
+        if any(len(v) != 30 for v in pair):
+            raise ValueError("Missing edit trials")
+        return pair
+
+    return (
+        label,
+        f"{data['cpu'].replace(' 24-Cores', '')}   /   30 cycles",
+        [
+            panel(cards, "BUILD edit", readings("build_edit")),
+            panel(cards, ".bzl edit", readings("module_edit")),
+            panel(cards, "BUILD edit · server RSS", readings("build_edit"), True),
+        ],
+    )
+
+
+def render(cards, theme, title, subtitle, groups, note):
+    svg = cards.Svg(theme)
+    svg.text(PAD, 45, "BANDA   /   PREVIEW 7", 13, "mono", 600, "eyebrow")
+    svg.text(PAD, 87, title, 34, "display", 650)
+    svg.text(PAD, 117, subtitle, 15, "sans", 400, "ink2")
+    for offset, color, legend in [
+        (222, "ours", "Banda"),
+        (123, "other", "Bazel 9.4.0"),
+    ]:
+        svg.rect(WIDTH - offset, 34, 12, 12, color, 3)
+        svg.text(WIDTH - offset + 20, 45, legend, 13.5, "sans", 550, "ink2")
+    y = 143
+    pw = (WIDTH - 2 * PAD - 2 * GAP) / 3
+    description = []
+    for host, detail, panels in groups:
+        svg.line(PAD, y, WIDTH - PAD, y, "border")
+        svg.text(PAD, y + 33, host, 19, "display", 650, "eyebrow")
+        svg.text(WIDTH - PAD, y + 33, detail, 12.5, "mono", 450, "muted", "end")
+        description.append(host)
+        for i, p in enumerate(panels):
+            bottom = cards._panel(svg, p, PAD + i * (pw + GAP), y + 69, pw)
+            description.append(
+                p.title
+                + " ( "
+                + p.unit
+                + " ) "
+                + ", ".join(r.label + " " + r.text for r in p.rows)
+            )
+        y = bottom + 16
+    svg.line(PAD, y, WIDTH - PAD, y, "border")
+    svg.text(
+        PAD,
+        y + 26,
+        "Bars show medians. Whiskers show the middle half of trials. RSS is sampled for the server process only.",
+        13,
+        "sans",
+        450,
+        "muted",
+    )
+    svg.text(PAD, y + 48, note, 13, "sans", 450, "ink2")
+    height = int(y + 74)
+    return finish(svg, height, title, description)
+
+
+def finish(svg, height, title, description):
+    svg.parts[:0] = [
+        '<defs><linearGradient id="accent" x1="0" x2="1"><stop stop-color="#662d91"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#e7008c"/></linearGradient></defs>',
+        f'<rect x=".5" y=".5" width="{WIDTH - 1}" height="{height - 1}" rx="16" fill="{svg.t["surface"]}" stroke="{svg.t["border"]}"/>',
+        f'<rect x="13" width="{WIDTH - 26}" height="4" rx="2" fill="url(#accent)"/>',
+    ]
+    return svg.document(WIDTH, height, title, ". ".join(description) + ".")
+
+
+def projects(cards, theme, hosts):
+    title = "Java and Kotlin builds on six upstream targets"
+    svg = cards.Svg(theme)
+    svg.text(PAD, 45, "BANDA   /   PREVIEW 7", 13, "mono", 600, "eyebrow")
+    svg.text(PAD, 87, title, 34, "display", 650)
+    svg.text(
+        PAD,
+        117,
+        "Same project, same compilers. Each cell compares Banda with stock Bazel 9.4.0. Higher speedups are better.",
+        15,
+        "sans",
+        400,
+        "ink2",
+    )
+    names = {
+        "guice": "Guice",
+        "flogger": "Flogger",
+        "flogger-checks": "Flogger checks",
+        "closure-compiler": "Closure Compiler",
+        "dagger": "Dagger · Hilt",
+        "trufflecel": "TruffleCEL",
+    }
+    y = 143
+    desc = []
+    for file, host, label in hosts:
+        data = json.loads((HERE / "ci" / file).read_text())
+        config = data["config"]
+        if (
+            data["failures"]
+            or config["rounds"] != 3
+            or config["host"]["platform"] != host
+        ):
+            raise ValueError(f"Incomplete upstream comparison in {file}")
+        check_release(
+            {
+                "native_version": data["banda"]["version"],
+                "bazel": config["stock"]["version"].removeprefix("bazel "),
+                "sha256": {
+                    "native": data["banda"]["sha256"],
+                    "stock": config["stock"]["sha256"],
+                },
+            },
+            host,
+        )
+        samples = {
+            (t["project"], t["lane"], t["round"]): t["phases"] for t in data["trials"]
+        }
+        if len(samples) != len(data["trials"]) or len(samples) != len(names) * 9:
+            raise ValueError("Duplicate or missing upstream trials")
+        svg.line(PAD, y, WIDTH - PAD, y, "border")
+        svg.text(PAD, y + 34, label, 19, "display", 650, "eyebrow")
+        svg.text(
+            WIDTH - PAD,
+            y + 34,
+            config["host"]["cpu"].replace(" 24-Cores", "") + "   /   3 rounds",
+            12.5,
+            "mono",
+            450,
+            "muted",
+            "end",
+        )
+        desc.append(label)
+        headers = ["First build", "Source edit", "Unchanged", "Hot tree RSS"]
+        for i, h in enumerate(headers):
+            svg.text(336 + i * 208, y + 70, h, 15, "sans", 600, "ink", "middle")
+        y += 82
+        for project, name in names.items():
+            svg.text(PAD, y + 23, name, 15, "sans", 550, "ink2")
+            desc.append(name)
+            for i, phase in enumerate(["cold", "warm", "hot", "hot"]):
+                rss = i == 3
+                values = []
+                for r in (1, 2, 3):
+                    a, b = [samples[project, k, r][phase] for k in ("stock", "banda")]
+                    values.append(
+                        b["tree_peak_rss"] / a["tree_peak_rss"]
+                        if rss
+                        else a["elapsed_ns"] / b["elapsed_ns"]
+                    )
+                ratio = median(values)
+                value = f"{ratio - 1:+.0%}" if rss else f"{ratio:.2f}×"
+                desc.append(headers[i] + " " + value)
+                tone = "good" if (ratio < 1 if rss else ratio > 1) else "bad"
+                x = 336 + i * 208
+                svg.rect(x - 99, y, 198, 34, tone + "_bg", 6)
+                svg.text(x, y + 23, value, 16, "mono", 600, tone, "middle")
+            y += 40
+        y += 16
+    svg.line(PAD, y, WIDTH - PAD, y, "border")
+    svg.text(
+        PAD,
+        y + 26,
+        "Medians of paired ratios. First builds start a new server after fetch. An edit recompiles one source. Hot builds change nothing.",
+        13,
+        "sans",
+        450,
+        "muted",
+    )
+    svg.text(
+        PAD,
+        y + 48,
+        "Hot tree RSS compares the sampled peak of the server and its descendants. A positive change means more memory.",
+        13,
+        "sans",
+        450,
+        "ink2",
+    )
+    return finish(svg, y + 74, title, desc)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "truffledata", type=Path, help="Checkout of elide-dev/truffledata v0.30.0"
+    )
+    parser.add_argument("--check", action="store_true")
+    args = parser.parse_args()
+    # Keep timestamps in embedded WOFF2 subsets independent of the render date.
+    os.environ["SOURCE_DATE_EPOCH"] = "1798329600"
+    cards = renderer(args.truffledata)
+    mac = "macOS  ·  Apple silicon"
+    linux = "Linux  ·  x86-64  ·  glibc"
+    specs = {
+        "builds": (
+            "C++ builds with a persistent Bazel server",
+            "A fresh output base for each first build. The next command reuses its server without changing inputs.",
+            [
+                build_row(cards, "ci/linux-amd64-build.json", "linux-x86_64", linux, 8),
+                build_row(cards, "ci/macos-arm64-build.json", "darwin-arm64", mac, 8),
+            ],
+            "The C++ fixture was used for PGO. One Linux Banda rebuild took 1,018 ms. See the full ranges in the report.",
+        ),
+        "edits": (
+            "Incremental builds on TruffleCEL",
+            "One rule in a held-out project. The harness checks the output and server identity after each change.",
+            [
+                edits_row(cards, "ci/linux-amd64-edits.json", "linux-x86_64", linux),
+                edits_row(cards, "ci/macos-arm64-edits.json", "darwin-arm64", mac),
+            ],
+            "Each cycle repeats a build, edits a BUILD file, then changes a loaded Starlark module.",
+        ),
+    }
+    upstream = [("linux-amd64-upstream.json", "linux-x86_64", linux)]
+    specs["projects"] = None
+    for slug, spec in specs.items():
+        for theme in ("light", "dark"):
+            path = HERE / f"{slug}-{theme}.svg"
+            svg = (
+                render(cards, theme, *spec)
+                if spec
+                else projects(cards, theme, upstream)
+            )
+            ElementTree.fromstring(svg)
+            if args.check:
+                if path.read_text() != svg:
+                    raise SystemExit(f"Stale chart: {path}")
+            else:
+                path.write_text(svg)
+
+
+if __name__ == "__main__":
+    main()

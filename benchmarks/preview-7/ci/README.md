@@ -1,0 +1,93 @@
+# Preview 7 on the Mac CI pool and Linux benchmark runner
+
+On December 27, 2026, we compared the [published executables](../../../releases/v9.4.0-trufflestar.7/SHA256SUMS) with [stock Bazel 9.4.0](https://github.com/bazelbuild/bazel/releases/tag/9.4.0) and [Preview 6](../../../releases/v9.4.0-trufflestar.6/SHA256SUMS). Each report includes SHA-256 digests. The Linux binary uses glibc. [Static musl](../linux-x86_64.md) and the [earlier local M5 Max run](../README.md) are separate experiments.
+
+| Runner | Processor | C++ | TruffleCEL edits | Java and Kotlin |
+| --- | --- | --- | --- | --- |
+| [macos-arm64-cipool](https://github.com/elide-dev/trufflestar/actions/runs/52140855731) | Apple M4 Max | [8 trials](macos-arm64-build.json) | [30 cycles](macos-arm64-edits.json) | See the [workflow](https://github.com/elide-dev/trufflestar/actions/workflows/release-benchmarks.yml) |
+| [linux-amd64-hwbench](https://github.com/elide-dev/trufflestar/actions/runs/52141334379) | AMD Ryzen Threadripper PRO 9965WX | [8 trials](linux-amd64-build.json) | [30 cycles](linux-amd64-edits.json) | [6 targets](linux-amd64-upstream.md) |
+
+The Linux host is a dedicated hardware benchmark runner. The Mac belongs to a CI pool. Jobs start in fresh directories with private homes and caches. We do not require a freshly booted machine, evict OS caches or certify exclusive use of the Mac. Compare binaries **within** each host. The toolchains and target CPUs differ.
+
+## Java and Kotlin builds
+
+[Linux report](linux-amd64-upstream.md) · [Raw samples](linux-amd64-upstream.json) · [Linux run](https://github.com/elide-dev/trufflestar/actions/runs/52135530593/job/161223832993)
+
+
+The [upstream suite](https://github.com/elide-dev/trufflestar/tree/main/tools/upstream) measures six library targets in five pinned repositories. Three rounds rotate the order of stock Bazel, Banda with the same compilers and Banda with Elide 1.7.0-rc.3 and rules_elide at `b597d600`. Each trial builds in a disposable checkout with four jobs. CodSpeed profiles the cold build after fetching dependencies, the warm build after editing one source and the hot build with unchanged inputs.
+
+The chart compares **Banda with the stock compilers** against stock Bazel. Each time cell is the median of three paired ratios (stock time divided by Banda time). The last column shows the median paired change in peak resident memory of the server and its descendants on the unchanged build. Sampling can miss short peaks and count shared pages more than once. See the reports for absolute values, ranges, class comparisons and Elide worker routing.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="../projects-dark.svg">
+  <img src="../projects-light.svg" alt="Six upstream targets compared on first builds, source edits, unchanged builds and resident memory">
+</picture>
+
+## C++ and TruffleCEL
+
+Each C++ trial starts a new server with a fresh output base after fetching dependencies, then builds the same executable again. This small C++ fixture was also used for profile-guided optimization. Each TruffleCEL configuration uses its own warmed daemon for 30 cycles. Each cycle repeats the last build, changes a BUILD attribute, then edits a loaded module in a [pinned checkout](https://github.com/elide-dev/trufflecel/tree/b2d861b04420fa6640a98fe9a3390358fb4d76a7). This tests a single rule added by the harness. The full TruffleCEL Java library is measured separately above.
+
+Wall time includes the client. The chart bars are medians, whiskers span the middle half of samples and speedups divide the two medians. The tables also include the full range and nearest-rank p95 for 30-cycle runs. RSS here is the median sampled peak of the server alone, in MiB. Instructions are medians of the client and server total, in millions. Linux counts user instructions from counter attachment. Darwin uses process resource counters. Further controls in the raw files include the same Banda executable with Bazel’s built-in evaluator.
+
+### Apple M4 Max · 25.5.0
+
+| Task | Version | Median ms | Min–max ms | p95 ms | RSS MiB | Instructions M |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| C++ first | Stock | 4,220.80 | 4,158.99–4,273.60 | — | 524.5 | 60,950.1 |
+| C++ first | Preview 6 | 2,989.73 | 2,960.71–3,035.75 | — | 430.3 | 7,425.8 |
+| C++ first | **Preview 7** | 2,922.44 | 2,886.49–2,975.47 | — | 373.0 | 15,236.7 |
+| C++ unchanged | Stock | 85.83 | 80.44–89.27 | — | 419.4 | 2,082.1 |
+| C++ unchanged | Preview 6 | 31.55 | 31.15–32.63 | — | 446.8 | 353.3 |
+| C++ unchanged | **Preview 7** | 21.69 | 20.25–21.96 | — | 372.7 | 273.4 |
+| TruffleCEL unchanged | Stock | 59.34 | 55.19–84.91 | 69.70 | 449.8 | 612.8 |
+| TruffleCEL unchanged | Preview 6 | 30.87 | 29.06–38.11 | 36.41 | 809.8 | 277.5 |
+| TruffleCEL unchanged | **Preview 7** | 19.19 | 18.24–23.64 | 23.61 | 236.8 | 180.0 |
+| BUILD edit | Stock | 65.76 | 59.49–87.40 | 80.36 | 451.8 | 736.2 |
+| BUILD edit | Preview 6 | 33.64 | 32.38–1,087.23 | 38.36 | 820.8 | 308.0 |
+| BUILD edit | **Preview 7** | 22.01 | 20.59–27.44 | 26.58 | 236.9 | 208.2 |
+| .bzl edit | Stock | 65.81 | 61.31–85.63 | 81.79 | 449.7 | 765.9 |
+| .bzl edit | Preview 6 | 33.71 | 31.92–41.49 | 36.23 | 831.8 | 307.3 |
+| .bzl edit | **Preview 7** | 21.96 | 20.77–28.13 | 26.61 | 236.9 | 207.3 |
+
+### AMD Ryzen Threadripper PRO 9965WX 24-Cores · 6.8.0-155-generic
+
+| Task | Version | Median ms | Min–max ms | p95 ms | RSS MiB | Instructions M |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| C++ first | Stock | 1,938.20 | 1,921.85–2,003.07 | — | 342.8 | 41,780.4 |
+| C++ first | Preview 6 | 562.92 | 558.02–572.10 | — | 425.1 | 5,469.0 |
+| C++ first | **Preview 7** | 567.74 | 540.21–596.48 | — | 514.1 | 10,268.7 |
+| C++ unchanged | Stock | 78.44 | 72.13–82.22 | — | 363.1 | 1,551.6 |
+| C++ unchanged | Preview 6 | 31.63 | 29.60–34.64 | — | 445.3 | 224.9 |
+| C++ unchanged | **Preview 7** | 14.20 | 12.64–1,018.25 | — | 514.6 | 99.8 |
+| TruffleCEL unchanged | Stock | 38.31 | 34.10–71.26 | 49.28 | 368.2 | 331.4 |
+| TruffleCEL unchanged | Preview 6 | 20.57 | 18.53–37.46 | 30.63 | 681.0 | 104.4 |
+| TruffleCEL unchanged | **Preview 7** | 8.43 | 7.73–15.11 | 12.92 | 308.7 | 69.9 |
+| BUILD edit | Stock | 47.73 | 40.38–77.50 | 62.50 | 368.4 | 488.7 |
+| BUILD edit | Preview 6 | 24.69 | 22.32–34.68 | 32.53 | 688.4 | 118.5 |
+| BUILD edit | **Preview 7** | 11.19 | 10.19–17.99 | 17.07 | 308.7 | 80.7 |
+| .bzl edit | Stock | 48.58 | 41.97–68.32 | 63.76 | 368.9 | 404.7 |
+| .bzl edit | Preview 6 | 25.28 | 21.85–36.57 | 33.51 | 695.6 | 118.4 |
+| .bzl edit | **Preview 7** | 11.07 | 10.23–20.01 | 17.32 | 308.7 | 80.6 |
+
+The Linux unchanged C++ median hides one 1,018 ms Banda build. A separate [nine-trial run](../linux-x86_64.md) also saw a long pause. On the Mac, Preview 7 retired more than twice as many instructions as Preview 6 on the first C++ build, despite a slightly lower median time.
+
+## Reproduce the comparison
+
+In a [TruffleStar checkout](https://github.com/elide-dev/trufflestar), run the following on an idle Apple silicon Mac or Linux x86-64 machine with the host build tools installed. The [replay script](https://github.com/elide-dev/trufflestar/blob/main/tools/banda/benchmark_release.py) verifies the downloads against the release pins. Pick a fresh output directory. Linux instruction counters require access to perf events.
+
+```sh
+python3 tools/banda/benchmark_release.py dist/preview-7-replay \
+  --tag v9.4.0-trufflestar.7 --baseline v9.4.0-trufflestar.6
+tools/report-bench dist/preview-7-replay/build.json
+```
+
+Maintainers can dispatch [Benchmark published Banda releases](https://github.com/elide-dev/trufflestar/actions/workflows/release-benchmarks.yml) on main. Select `fixtures` or `upstream` and `macos-arm64`, `linux-amd64` or `both`. Download the corresponding `published-<platform>` artifact. The upstream suite compares against stock and does not use the earlier preview.
+
+To rebuild the light and dark charts from this repository, start at the **Banda** root. The [renderer](../render.py) uses the [TruffleData chart code and typefaces](https://github.com/elide-dev/truffledata/tree/7750c410277951b93d6c1f8c03dd091077398481/tools/bench) and checks the renderer digest, executable hashes and trial counts.
+
+```sh
+git clone --depth 1 --branch v0.30.0 https://github.com/elide-dev/truffledata.git ../truffledata
+uv run benchmarks/preview-7/render.py ../truffledata --check
+```
+
+Omit `--check` to write the SVGs. See the [font notices](../../../THIRD_PARTY.md).

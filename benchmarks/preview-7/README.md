@@ -1,4 +1,8 @@
-# Banda Preview 7 on Apple silicon
+# Banda Preview 7 benchmarks
+
+**[Start with the Mac and Linux CI results](ci/README.md)** for the release comparison, raw data, ranges and reproduction commands. The local run below used a different machine with other activity during measurement. It is separate from the CI figures in the main README.
+
+## Local Apple M5 Max run
 
 On an Apple M5 Max, Preview 7 took **20.30 ms** after a BUILD edit on the TruffleCEL probe, down from **36.81 ms** in Preview 6 and **49.67 ms** in stock Bazel. Median sampled peak server memory fell to **227 MiB**, compared with **790 MiB** and **473 MiB** respectively.
 
