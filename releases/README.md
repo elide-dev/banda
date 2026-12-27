@@ -29,6 +29,10 @@ The final line prints the download directory. A checksum confirms a match with t
 
 ## Prepare the next preview
 
+The [Bazel version matrix](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md#bazel-version-qualification) is manual and disabled by default. The 7.x, 8.x and 10 RC entries track compatibility work. Keep installer examples on the verified release until each new version passes native qualification.
+
+Check the [CPU targets](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md#cpu-targets) for the candidate. Test the same AMD64 package with and without AVX-512. Record the hardware and binary digest alongside the measurements.
+
 1. Record the source commit, Bazel version, GraalVM and LLVM releases, build flags and supported CPU targets. Use a new tag for changed artifacts.
 2. Run the [native verification suite](https://github.com/elide-dev/trufflestar/tree/main/integration/native) on each target. Check the macOS pressure regression and Linux glibc and static builds separately.
 3. Compare the final binaries against stock Bazel and the previous public release. Save the raw samples and report both latency and memory. Label candidate measurements until the published hashes match.
