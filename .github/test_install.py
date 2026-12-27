@@ -12,7 +12,7 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import install  # noqa: E402
 
-BAZEL = b"#!/bin/sh\necho bazel 9.4.0-trufflestar.7\n"
+BAZEL = f"#!/bin/sh\necho bazel {install.VERSION}\n".encode()
 RUNTIME = (
     b"""set -eu
 test "$1" = --github-actions
@@ -38,7 +38,6 @@ class SetupTest(unittest.TestCase):
         self.root = Path(
             stack.enter_context(TemporaryDirectory(prefix="banda test "))
         ).resolve()
-        (self.root / "installer").mkdir()
         self.output = self.root / "output"
         self.path = self.root / "path"
         stack.enter_context(
@@ -69,15 +68,14 @@ class SetupTest(unittest.TestCase):
         self.pin()
 
     def pin(self, musl=False):
-        (self.root / "installer/SHA256SUMS").write_text(
-            sha256(self.installer).hexdigest() + "  banda-install.exe\n"
-        )
         assets = ["linux-x86_64", "linux-x86_64-musl"]
         checksums = [sha256(BAZEL).hexdigest(), "0" * 64]
         if musl:
             checksums.reverse()
         (self.root / "SHA256SUMS").write_text(
-            "".join(
+            sha256(self.installer).hexdigest()
+            + "  banda-install.exe\n"
+            + "".join(
                 f"{digest}  bazel-9.4.0-trufflestar-native-{target}\n"
                 for digest, target in zip(checksums, assets)
             )
@@ -133,7 +131,7 @@ class SetupTest(unittest.TestCase):
         self.download.assert_not_called()
 
     def test_reject_symlink_and_duplicate_pin(self):
-        sums = self.root / "installer/SHA256SUMS"
+        sums = self.root / "SHA256SUMS"
         link = self.root / "bazel"
         link.symlink_to(sums)
         with self.assertRaises(ValueError):
@@ -142,6 +140,14 @@ class SetupTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             install.install()
         self.download.assert_not_called()
+
+    def test_action_and_download_use_the_same_release(self):
+        config = Path(__file__).resolve().parents[1] / "action.yml"
+        self.assertIn(f"    default: {install.VERSION}\n", config.read_text())
+        self.assertEqual(
+            install.URL,
+            f"https://github.com/elide-dev/banda/releases/download/v{install.VERSION}/banda-install.exe",
+        )
 
 
 if __name__ == "__main__":

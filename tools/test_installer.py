@@ -1,8 +1,10 @@
 """Offline tests of the release packager and the pinned descriptor."""
 
 from pathlib import Path
+import subprocess
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 from zipfile import ZipFile
 
 import installer
@@ -13,7 +15,7 @@ class InstallerTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name)
-        self.tag = "v9.4.0-trufflestar.7"
+        self.tag = "v9.4.0-trufflestar.8"
         self.pins = {}
         for key in [*installer.NOTICES, *installer.TARGETS]:
             name = (
@@ -48,7 +50,7 @@ class InstallerTests(unittest.TestCase):
                 total = sum(f.file_size for f in archive.infolist())
             self.assertIn(
                 f"{target} store {path.stat().st_size} {installer.digest(path)} "
-                f"{installer.RELEASES}/installer-{self.tag}/{name}\n"
+                f"{installer.RELEASES}/{self.tag}/{name}\n"
                 f"contents 8 {total} bin,share\n",
                 text,
             )
@@ -67,14 +69,68 @@ class InstallerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 installer.manifest(bad)
 
-    def test_release_descriptor_matches_both_manifests(self):
-        release = installer.ROOT / "releases" / self.tag
-        folder = release / "installer"
+    def test_signed_source_and_distribution_select_identical_native_files(self):
+        binaries = installer.native_assets(self.tag)
+        source = {name + ".sbom.json" for name in binaries.values()} | {
+            "trufflestar-0.1.0.vsix"
+        }
+        distribution = {f"banda-{key}.zip" for key in binaries} | {
+            "banda.rhun",
+            "banda-install.exe",
+        }
+        text = "".join(f"{sha}  {name}\n" for name, sha in self.pins.items())
+        sums = self.base / "SHA256SUMS"
+        for is_source, extra in [(True, source), (False, distribution)]:
+            sums.write_text(text + "".join(f"{'e' * 64}  {name}\n" for name in extra))
+            signed = f"{self.tag}\nSHA256SUMS digest {installer.digest(sums)}\n"
+            with patch.object(
+                subprocess, "check_output", return_value=signed
+            ) as verify:
+                pins = installer.signed_inputs(
+                    self.base, self.tag, sums, source=is_source
+                )
+                self.assertEqual(pins, self.pins)
+                args = verify.call_args.args[0]
+                self.assertEqual(args[:2], ["git", "verify-tag"])
+                self.assertEqual(args[-1], "refs/tags/" + self.tag)
+                with self.assertRaisesRegex(ValueError, "signed SHA256SUMS"):
+                    installer.signed_inputs(
+                        self.base, self.tag + "0", sums, source=is_source
+                    )
+                with self.assertRaises(ValueError):
+                    installer.signed_inputs(
+                        self.base, self.tag, sums, source=not is_source
+                    )
+                sums.write_text(text)
+                with self.assertRaisesRegex(ValueError, "signed SHA256SUMS"):
+                    installer.signed_inputs(self.base, self.tag, sums, source=is_source)
+        with (
+            patch.object(
+                subprocess,
+                "check_output",
+                side_effect=subprocess.CalledProcessError(1, "git"),
+            ),
+            self.assertRaises(subprocess.CalledProcessError),
+        ):
+            installer.signed_inputs(self.base, self.tag, sums, source=True)
+
+    def test_release_descriptors_match_their_manifests(self):
+        for tag in (installer.SEPARATE_INSTALLER, self.tag):
+            with self.subTest(tag=tag):
+                self.check_release(tag)
+
+    def check_release(self, tag):
+        release = installer.ROOT / "releases" / tag
+        legacy = tag == installer.SEPARATE_INSTALLER
+        folder = release / "installer" if legacy else release
+        download_tag = "installer-" + tag if legacy else tag
         assets = installer.manifest((folder / "SHA256SUMS").read_text())
         files = installer.manifest((release / "SHA256SUMS").read_text())
         descriptor = folder / "banda.rhun"
         installer.check(descriptor, assets["banda.rhun"])
         text = descriptor.read_text()
+        self.assertTrue(text.startswith(f"Banda {tag[1:]} "))
+        self.assertIn("banda-install.exe", assets)
         self.assertEqual(text.count("contents "), len(installer.TARGETS))
         for key, spec in installer.TARGETS.items():
             self.assertIn("bazel-9.4.0-trufflestar-native-" + key, files)
@@ -83,7 +139,7 @@ class InstallerTests(unittest.TestCase):
             self.assertTrue(line.startswith(spec + " store "))
             self.assertTrue(
                 line.endswith(
-                    f"{assets[name]} {installer.RELEASES}/installer-{self.tag}/{name}"
+                    f"{assets[name]} {installer.RELEASES}/{download_tag}/{name}"
                 )
             )
 

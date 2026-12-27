@@ -11,10 +11,10 @@ import subprocess
 import sys
 import tempfile
 
-VERSION = "9.4.0-trufflestar.7"
+VERSION = "9.4.0-trufflestar.8"
 RELEASE = Path(__file__).resolve().parents[1] / "releases" / f"v{VERSION}"
 INSTALLER = "banda-install.exe"
-URL = f"https://github.com/elide-dev/banda/releases/download/installer-v{VERSION}/{INSTALLER}"
+URL = f"https://github.com/elide-dev/banda/releases/download/v{VERSION}/{INSTALLER}"
 
 
 def targets(version, libc):
@@ -79,7 +79,7 @@ def download(installer, env):
 def install():
     libc = os.environ["BANDA_LIBC"]
     hosts = targets(os.environ["BANDA_VERSION"], libc)
-    installer_pin = pin(RELEASE / "installer", INSTALLER)
+    installer_pin = pin(RELEASE, INSTALLER)
     allowed = {pin(RELEASE, f"bazel-9.4.0-trufflestar-native-{host}") for host in hosts}
     temp = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
     if any(ch in str(temp) for ch in "\r\n:"):

@@ -1,0 +1,1868 @@
+{
+  "columns": [
+    "cold_s",
+    "warm_s",
+    "cold_instructions",
+    "warm_instructions",
+    "cold_rss_bytes",
+    "warm_rss_bytes",
+    "cold_client_instructions",
+    "warm_client_instructions",
+    "cold_client_rss_bytes",
+    "warm_client_rss_bytes"
+  ],
+  "samples": {
+    "Stock, daemon": [
+      [
+        1.9189559299848042,
+        0.08051818300737068,
+        41375818907,
+        2050324030,
+        357445632,
+        378511360,
+        2039198,
+        16531103,
+        13524992,
+        13389824
+      ],
+      [
+        1.9209205000079237,
+        0.731096133007668,
+        41773173461,
+        2087142142,
+        360034304,
+        379285504,
+        2051980,
+        16692530,
+        13471744,
+        13398016
+      ],
+      [
+        1.9162908620201051,
+        0.07699249102734029,
+        41159328136,
+        1409594791,
+        360595456,
+        378937344,
+        2071843,
+        16553605,
+        13496320,
+        13430784
+      ],
+      [
+        1.9139163059880957,
+        0.07758137601194903,
+        41557468366,
+        1678323226,
+        360402944,
+        380186624,
+        2040759,
+        16551078,
+        13467648,
+        13402112
+      ],
+      [
+        1.9028889770270325,
+        0.07714315602788702,
+        41246343024,
+        1405270006,
+        361861120,
+        381169664,
+        2043588,
+        16550387,
+        13488128,
+        13381632
+      ],
+      [
+        1.9233167160418816,
+        0.0836616909946315,
+        41225550373,
+        2027543977,
+        363032576,
+        384958464,
+        2058461,
+        16556778,
+        13496320,
+        13402112
+      ],
+      [
+        1.9268394259852357,
+        0.07461621699621901,
+        40777076216,
+        1347225743,
+        365457408,
+        388325376,
+        2051029,
+        16547007,
+        13529088,
+        13398016
+      ],
+      [
+        1.9339538289932534,
+        0.07817963202251121,
+        41502736218,
+        1742561812,
+        360943616,
+        380166144,
+        2045988,
+        16546770,
+        13467648,
+        13398016
+      ],
+      [
+        1.9023587979609147,
+        0.08197520597605035,
+        41401902928,
+        1562145018,
+        362770432,
+        385044480,
+        2095610,
+        27911808,
+        13492224,
+        13385728
+      ]
+    ],
+    "Banda, daemon": [
+      [
+        0.4715250600129366,
+        0.017656836949754506,
+        4072024362,
+        94717506,
+        439951360,
+        440340480,
+        1592052,
+        8906214,
+        21450752,
+        21446656
+      ],
+      [
+        0.4741698680445552,
+        0.021150166052393615,
+        3830874293,
+        206817604,
+        410873856,
+        438341632,
+        1578805,
+        8881941,
+        21446656,
+        21446656
+      ],
+      [
+        0.47576979495352134,
+        0.015387897030450404,
+        4073684122,
+        94440301,
+        429506560,
+        429645824,
+        1567212,
+        8874604,
+        21446656,
+        21450752
+      ],
+      [
+        0.46593686495907605,
+        0.01723265799228102,
+        4026446753,
+        94536322,
+        421437440,
+        421593088,
+        1589252,
+        8916052,
+        21446656,
+        21446656
+      ],
+      [
+        0.4774067609687336,
+        0.01640919200144708,
+        4127073660,
+        94163001,
+        434831360,
+        437403648,
+        1568399,
+        8871395,
+        21450752,
+        21450752
+      ],
+      [
+        0.4733748519793153,
+        0.016663793998304754,
+        4113834758,
+        94427049,
+        431652864,
+        433987584,
+        1638329,
+        8863499,
+        21446656,
+        21446656
+      ],
+      [
+        0.468552884995006,
+        0.015725551987998188,
+        4054740536,
+        94356822,
+        430964736,
+        435425280,
+        1567064,
+        8841969,
+        21446656,
+        21442560
+      ],
+      [
+        0.4634565699961968,
+        0.01511687901802361,
+        4084882212,
+        94280236,
+        428175360,
+        428363776,
+        1563178,
+        8839748,
+        21446656,
+        21438464
+      ],
+      [
+        0.47702075500274077,
+        0.014696286001708359,
+        4093639177,
+        94263250,
+        432844800,
+        435154944,
+        1581768,
+        8858464,
+        21446656,
+        21438464
+      ]
+    ],
+    "Banda built-in, daemon": [
+      [
+        0.466287889983505,
+        0.015503511007409543,
+        3924397521,
+        94556999,
+        409104384,
+        411484160,
+        1603225,
+        8865815,
+        21450752,
+        21446656
+      ],
+      [
+        0.45785034098662436,
+        0.01710471697151661,
+        3912329788,
+        94823489,
+        412033024,
+        412393472,
+        1583497,
+        8929387,
+        21450752,
+        21442560
+      ],
+      [
+        0.4701911690062843,
+        0.015339843987021595,
+        3892828694,
+        94518790,
+        409382912,
+        409542656,
+        1584197,
+        8874501,
+        21450752,
+        21446656
+      ],
+      [
+        0.46209889597957954,
+        0.014887865050695837,
+        3846510934,
+        94343471,
+        399876096,
+        402198528,
+        1573270,
+        8861151,
+        21446656,
+        21438464
+      ],
+      [
+        0.45757116796448827,
+        0.7663755679968745,
+        3878538566,
+        95541534,
+        408399872,
+        410664960,
+        1594171,
+        8986827,
+        21446656,
+        21446656
+      ],
+      [
+        0.45926618098746985,
+        0.01541909301886335,
+        3927091422,
+        94108038,
+        419278848,
+        423890944,
+        8830073,
+        8892097,
+        21446656,
+        21454848
+      ],
+      [
+        0.4601186669897288,
+        0.017447361024096608,
+        3931880128,
+        94916767,
+        417423360,
+        421875712,
+        1587447,
+        8929280,
+        21450752,
+        21438464
+      ],
+      [
+        0.4684868110343814,
+        0.015250728989485651,
+        3889570720,
+        94794066,
+        415518720,
+        417918976,
+        1625309,
+        8858466,
+        21463040,
+        21438464
+      ],
+      [
+        0.4608106089872308,
+        0.01583803299581632,
+        3935287894,
+        94443748,
+        415264768,
+        417533952,
+        1637310,
+        8888313,
+        21446656,
+        21450752
+      ]
+    ]
+  },
+  "metadata": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpu": "AMD Ryzen Threadripper PRO 9965WX 24-Cores",
+    "kernel": "6.8.0-155-generic",
+    "diagnostic": false,
+    "bazel": "9.4.0",
+    "native_version": "bazel 9.4.0-trufflestar.8",
+    "matrix": "release",
+    "sha256": {
+      "native": "46b5c030697d7b3d7a35b4cd6e45119014aa700c341c6ce22e8aec26534a5c02",
+      "stock": "f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685"
+    },
+    "baseline_versions": {},
+    "retention": {
+      "idle_seconds": 12,
+      "info_keys": [
+        "server_pid",
+        "used-heap-size",
+        "committed-heap-size",
+        "gc-count",
+        "used-heap-size-after-gc",
+        "gc-count",
+        "committed-heap-size"
+      ],
+      "rss_unit": "bytes"
+    },
+    "complete": true
+  },
+  "observations": {
+    "Stock, daemon": [
+      {
+        "cold": {
+          "seconds": 1.9189559299848042,
+          "server": {
+            "pid": 779230,
+            "instructions": 41375818907,
+            "peak_rss_bytes": 357445632,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 357445632
+          },
+          "client": {
+            "pid": 779228,
+            "instructions": 2039198,
+            "peak_rss_bytes": 13524992,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.08051818300737068,
+          "server": {
+            "pid": 779230,
+            "instructions": 2050324030,
+            "peak_rss_bytes": 378511360,
+            "rss_start_bytes": 357507072,
+            "rss_end_bytes": 365576192
+          },
+          "client": {
+            "pid": 779536,
+            "instructions": 16531103,
+            "peak_rss_bytes": 13389824,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 365584384,
+          "rss_after_gc": 369692672,
+          "rss_after_idle": 361365504,
+          "idle_ns": 12000335335,
+          "info_elapsed_ns": 73423069,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "107MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "146MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9209205000079237,
+          "server": {
+            "pid": 781242,
+            "instructions": 41773173461,
+            "peak_rss_bytes": 360034304,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 360034304
+          },
+          "client": {
+            "pid": 781240,
+            "instructions": 2051980,
+            "peak_rss_bytes": 13471744,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.731096133007668,
+          "server": {
+            "pid": 781242,
+            "instructions": 2087142142,
+            "peak_rss_bytes": 379285504,
+            "rss_start_bytes": 360120320,
+            "rss_end_bytes": 368672768
+          },
+          "client": {
+            "pid": 781547,
+            "instructions": 16692530,
+            "peak_rss_bytes": 13398016,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 368672768,
+          "rss_after_gc": 372932608,
+          "rss_after_idle": 364675072,
+          "idle_ns": 12000346882,
+          "info_elapsed_ns": 73559381,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "117MB",
+          "used_heap_after_gc": "41MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "146MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9162908620201051,
+          "server": {
+            "pid": 782193,
+            "instructions": 41159328136,
+            "peak_rss_bytes": 360595456,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 360595456
+          },
+          "client": {
+            "pid": 782191,
+            "instructions": 2071843,
+            "peak_rss_bytes": 13496320,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.07699249102734029,
+          "server": {
+            "pid": 782193,
+            "instructions": 1409594791,
+            "peak_rss_bytes": 378937344,
+            "rss_start_bytes": 360648704,
+            "rss_end_bytes": 368087040
+          },
+          "client": {
+            "pid": 782510,
+            "instructions": 16553605,
+            "peak_rss_bytes": 13430784,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 368087040,
+          "rss_after_gc": 373792768,
+          "rss_after_idle": 366186496,
+          "idle_ns": 12000340219,
+          "info_elapsed_ns": 74234245,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "113MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "146MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9139163059880957,
+          "server": {
+            "pid": 783153,
+            "instructions": 41557468366,
+            "peak_rss_bytes": 360402944,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 360402944
+          },
+          "client": {
+            "pid": 783151,
+            "instructions": 2040759,
+            "peak_rss_bytes": 13467648,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.07758137601194903,
+          "server": {
+            "pid": 783153,
+            "instructions": 1678323226,
+            "peak_rss_bytes": 380186624,
+            "rss_start_bytes": 360439808,
+            "rss_end_bytes": 367824896
+          },
+          "client": {
+            "pid": 783451,
+            "instructions": 16551078,
+            "peak_rss_bytes": 13402112,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 367828992,
+          "rss_after_gc": 373006336,
+          "rss_after_idle": 373460992,
+          "idle_ns": 12000374770,
+          "info_elapsed_ns": 77530028,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "127MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "155MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9028889770270325,
+          "server": {
+            "pid": 785140,
+            "instructions": 41246343024,
+            "peak_rss_bytes": 361861120,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 361861120
+          },
+          "client": {
+            "pid": 785138,
+            "instructions": 2043588,
+            "peak_rss_bytes": 13488128,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.07714315602788702,
+          "server": {
+            "pid": 785140,
+            "instructions": 1405270006,
+            "peak_rss_bytes": 381169664,
+            "rss_start_bytes": 361926656,
+            "rss_end_bytes": 369213440
+          },
+          "client": {
+            "pid": 785443,
+            "instructions": 16550387,
+            "peak_rss_bytes": 13381632,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 369213440,
+          "rss_after_gc": 373485568,
+          "rss_after_idle": 373714944,
+          "idle_ns": 12000335581,
+          "info_elapsed_ns": 78238221,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "115MB",
+          "used_heap_after_gc": "41MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "155MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9233167160418816,
+          "server": {
+            "pid": 786091,
+            "instructions": 41225550373,
+            "peak_rss_bytes": 363032576,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 363032576
+          },
+          "client": {
+            "pid": 786089,
+            "instructions": 2058461,
+            "peak_rss_bytes": 13496320,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.0836616909946315,
+          "server": {
+            "pid": 786091,
+            "instructions": 2027543977,
+            "peak_rss_bytes": 384958464,
+            "rss_start_bytes": 363061248,
+            "rss_end_bytes": 371605504
+          },
+          "client": {
+            "pid": 786421,
+            "instructions": 16556778,
+            "peak_rss_bytes": 13402112,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 371605504,
+          "rss_after_gc": 377077760,
+          "rss_after_idle": 377581568,
+          "idle_ns": 12000322195,
+          "info_elapsed_ns": 75950743,
+          "gc_count_before": 18,
+          "gc_count_after": 19,
+          "used_heap_before_gc": "46MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "155MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9268394259852357,
+          "server": {
+            "pid": 787073,
+            "instructions": 40777076216,
+            "peak_rss_bytes": 365457408,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 365457408
+          },
+          "client": {
+            "pid": 787071,
+            "instructions": 2051029,
+            "peak_rss_bytes": 13529088,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.07461621699621901,
+          "server": {
+            "pid": 787073,
+            "instructions": 1347225743,
+            "peak_rss_bytes": 388325376,
+            "rss_start_bytes": 365539328,
+            "rss_end_bytes": 373755904
+          },
+          "client": {
+            "pid": 787388,
+            "instructions": 16547007,
+            "peak_rss_bytes": 13398016,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 373764096,
+          "rss_after_gc": 377950208,
+          "rss_after_idle": 378871808,
+          "idle_ns": 12000348184,
+          "info_elapsed_ns": 79434748,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "107MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "155MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9339538289932534,
+          "server": {
+            "pid": 789093,
+            "instructions": 41502736218,
+            "peak_rss_bytes": 360943616,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 360943616
+          },
+          "client": {
+            "pid": 789091,
+            "instructions": 2045988,
+            "peak_rss_bytes": 13467648,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.07817963202251121,
+          "server": {
+            "pid": 789093,
+            "instructions": 1742561812,
+            "peak_rss_bytes": 380166144,
+            "rss_start_bytes": 361029632,
+            "rss_end_bytes": 368275456
+          },
+          "client": {
+            "pid": 789407,
+            "instructions": 16546770,
+            "peak_rss_bytes": 13398016,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 368279552,
+          "rss_after_gc": 372518912,
+          "rss_after_idle": 364511232,
+          "idle_ns": 12000360994,
+          "info_elapsed_ns": 75189006,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "115MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "146MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.9023587979609147,
+          "server": {
+            "pid": 790068,
+            "instructions": 41401902928,
+            "peak_rss_bytes": 362770432,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 362770432
+          },
+          "client": {
+            "pid": 790066,
+            "instructions": 2095610,
+            "peak_rss_bytes": 13492224,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.08197520597605035,
+          "server": {
+            "pid": 790068,
+            "instructions": 1562145018,
+            "peak_rss_bytes": 385044480,
+            "rss_start_bytes": 362852352,
+            "rss_end_bytes": 367988736
+          },
+          "client": {
+            "pid": 790385,
+            "instructions": 27911808,
+            "peak_rss_bytes": 13385728,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 367988736,
+          "rss_after_gc": 372346880,
+          "rss_after_idle": 372654080,
+          "idle_ns": 12000348829,
+          "info_elapsed_ns": 75698762,
+          "gc_count_before": 17,
+          "gc_count_after": 18,
+          "used_heap_before_gc": "110MB",
+          "used_heap_after_gc": "42MB",
+          "committed_heap_before_gc": "155MB",
+          "committed_heap_after_gc": "155MB"
+        }
+      }
+    ],
+    "Banda, daemon": [
+      {
+        "cold": {
+          "seconds": 0.4715250600129366,
+          "server": {
+            "pid": 779836,
+            "instructions": 4072024362,
+            "peak_rss_bytes": 439951360,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 439951360
+          },
+          "client": {
+            "pid": 779834,
+            "instructions": 1592052,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.017656836949754506,
+          "server": {
+            "pid": 779836,
+            "instructions": 94717506,
+            "peak_rss_bytes": 440340480,
+            "rss_start_bytes": 439951360,
+            "rss_end_bytes": 440340480
+          },
+          "client": {
+            "pid": 780108,
+            "instructions": 8906214,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 440340480,
+          "rss_after_gc": 257916928,
+          "rss_after_idle": 258797568,
+          "idle_ns": 12000333933,
+          "info_elapsed_ns": 70408598,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "85MB",
+          "used_heap_after_gc": "47MB",
+          "committed_heap_before_gc": "232MB",
+          "committed_heap_after_gc": "50MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4741698680445552,
+          "server": {
+            "pid": 780546,
+            "instructions": 3830874293,
+            "peak_rss_bytes": 410873856,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 410873856
+          },
+          "client": {
+            "pid": 780544,
+            "instructions": 1578805,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.021150166052393615,
+          "server": {
+            "pid": 780546,
+            "instructions": 206817604,
+            "peak_rss_bytes": 438341632,
+            "rss_start_bytes": 411553792,
+            "rss_end_bytes": 438341632
+          },
+          "client": {
+            "pid": 780819,
+            "instructions": 8881941,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 438972416,
+          "rss_after_gc": 251469824,
+          "rss_after_idle": 251281408,
+          "idle_ns": 12000349217,
+          "info_elapsed_ns": 92861683,
+          "gc_count_before": 6,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "244MB",
+          "used_heap_after_gc": "47MB",
+          "committed_heap_before_gc": "245MB",
+          "committed_heap_after_gc": "49MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.47576979495352134,
+          "server": {
+            "pid": 782807,
+            "instructions": 4073684122,
+            "peak_rss_bytes": 429506560,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 429342720
+          },
+          "client": {
+            "pid": 782805,
+            "instructions": 1567212,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.015387897030450404,
+          "server": {
+            "pid": 782807,
+            "instructions": 94440301,
+            "peak_rss_bytes": 429645824,
+            "rss_start_bytes": 429342720,
+            "rss_end_bytes": 429645824
+          },
+          "client": {
+            "pid": 783072,
+            "instructions": 8874604,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 429645824,
+          "rss_after_gc": 249540608,
+          "rss_after_idle": 250347520,
+          "idle_ns": 12000386259,
+          "info_elapsed_ns": 69879300,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "86MB",
+          "used_heap_after_gc": "48MB",
+          "committed_heap_before_gc": "229MB",
+          "committed_heap_after_gc": "50MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.46593686495907605,
+          "server": {
+            "pid": 783746,
+            "instructions": 4026446753,
+            "peak_rss_bytes": 421437440,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 421285888
+          },
+          "client": {
+            "pid": 783744,
+            "instructions": 1589252,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.01723265799228102,
+          "server": {
+            "pid": 783746,
+            "instructions": 94536322,
+            "peak_rss_bytes": 421593088,
+            "rss_start_bytes": 421285888,
+            "rss_end_bytes": 421593088
+          },
+          "client": {
+            "pid": 784012,
+            "instructions": 8916052,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 421593088,
+          "rss_after_gc": 252575744,
+          "rss_after_idle": 253349888,
+          "idle_ns": 12000332629,
+          "info_elapsed_ns": 70240613,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "86MB",
+          "used_heap_after_gc": "49MB",
+          "committed_heap_before_gc": "220MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4774067609687336,
+          "server": {
+            "pid": 784442,
+            "instructions": 4127073660,
+            "peak_rss_bytes": 434831360,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 434831360
+          },
+          "client": {
+            "pid": 784440,
+            "instructions": 1568399,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.01640919200144708,
+          "server": {
+            "pid": 784442,
+            "instructions": 94163001,
+            "peak_rss_bytes": 437403648,
+            "rss_start_bytes": 434946048,
+            "rss_end_bytes": 437403648
+          },
+          "client": {
+            "pid": 784705,
+            "instructions": 8871395,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 437403648,
+          "rss_after_gc": 253820928,
+          "rss_after_idle": 254636032,
+          "idle_ns": 12000343399,
+          "info_elapsed_ns": 71422819,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "86MB",
+          "used_heap_after_gc": "48MB",
+          "committed_heap_before_gc": "236MB",
+          "committed_heap_after_gc": "50MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4733748519793153,
+          "server": {
+            "pid": 786722,
+            "instructions": 4113834758,
+            "peak_rss_bytes": 431652864,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 431501312
+          },
+          "client": {
+            "pid": 786720,
+            "instructions": 1638329,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.016663793998304754,
+          "server": {
+            "pid": 786722,
+            "instructions": 94427049,
+            "peak_rss_bytes": 433987584,
+            "rss_start_bytes": 431501312,
+            "rss_end_bytes": 433987584
+          },
+          "client": {
+            "pid": 786990,
+            "instructions": 8863499,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 433987584,
+          "rss_after_gc": 252424192,
+          "rss_after_idle": 253235200,
+          "idle_ns": 12000346975,
+          "info_elapsed_ns": 73750247,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "88MB",
+          "used_heap_after_gc": "48MB",
+          "committed_heap_before_gc": "232MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.468552884995006,
+          "server": {
+            "pid": 787687,
+            "instructions": 4054740536,
+            "peak_rss_bytes": 430964736,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 430899200
+          },
+          "client": {
+            "pid": 787685,
+            "instructions": 1567064,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.015725551987998188,
+          "server": {
+            "pid": 787687,
+            "instructions": 94356822,
+            "peak_rss_bytes": 435425280,
+            "rss_start_bytes": 430899200,
+            "rss_end_bytes": 435425280
+          },
+          "client": {
+            "pid": 787959,
+            "instructions": 8841969,
+            "peak_rss_bytes": 21442560,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 435425280,
+          "rss_after_gc": 256548864,
+          "rss_after_idle": 257355776,
+          "idle_ns": 12000376693,
+          "info_elapsed_ns": 72734619,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "86MB",
+          "used_heap_after_gc": "48MB",
+          "committed_heap_before_gc": "231MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4634565699961968,
+          "server": {
+            "pid": 788401,
+            "instructions": 4084882212,
+            "peak_rss_bytes": 428175360,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 428036096
+          },
+          "client": {
+            "pid": 788399,
+            "instructions": 1563178,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.01511687901802361,
+          "server": {
+            "pid": 788401,
+            "instructions": 94280236,
+            "peak_rss_bytes": 428363776,
+            "rss_start_bytes": 428036096,
+            "rss_end_bytes": 428363776
+          },
+          "client": {
+            "pid": 788673,
+            "instructions": 8839748,
+            "peak_rss_bytes": 21438464,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 428363776,
+          "rss_after_gc": 249868288,
+          "rss_after_idle": 250712064,
+          "idle_ns": 12000344137,
+          "info_elapsed_ns": 73279488,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "86MB",
+          "used_heap_after_gc": "47MB",
+          "committed_heap_before_gc": "231MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.47702075500274077,
+          "server": {
+            "pid": 790681,
+            "instructions": 4093639177,
+            "peak_rss_bytes": 432844800,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 432701440
+          },
+          "client": {
+            "pid": 790679,
+            "instructions": 1581768,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.014696286001708359,
+          "server": {
+            "pid": 790681,
+            "instructions": 94263250,
+            "peak_rss_bytes": 435154944,
+            "rss_start_bytes": 432701440,
+            "rss_end_bytes": 435154944
+          },
+          "client": {
+            "pid": 790949,
+            "instructions": 8858464,
+            "peak_rss_bytes": 21438464,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 435154944,
+          "rss_after_gc": 256225280,
+          "rss_after_idle": 257036288,
+          "idle_ns": 12000351021,
+          "info_elapsed_ns": 73358095,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "86MB",
+          "used_heap_after_gc": "47MB",
+          "committed_heap_before_gc": "231MB",
+          "committed_heap_after_gc": "50MB"
+        }
+      }
+    ],
+    "Banda built-in, daemon": [
+      {
+        "cold": {
+          "seconds": 0.466287889983505,
+          "server": {
+            "pid": 780188,
+            "instructions": 3924397521,
+            "peak_rss_bytes": 409104384,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 409055232
+          },
+          "client": {
+            "pid": 780186,
+            "instructions": 1603225,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.015503511007409543,
+          "server": {
+            "pid": 780188,
+            "instructions": 94556999,
+            "peak_rss_bytes": 411484160,
+            "rss_start_bytes": 409055232,
+            "rss_end_bytes": 411484160
+          },
+          "client": {
+            "pid": 780467,
+            "instructions": 8865815,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 411484160,
+          "rss_after_gc": 241508352,
+          "rss_after_idle": 242139136,
+          "idle_ns": 12000338475,
+          "info_elapsed_ns": 62075915,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "80MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "220MB",
+          "committed_heap_after_gc": "48MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.45785034098662436,
+          "server": {
+            "pid": 780897,
+            "instructions": 3912329788,
+            "peak_rss_bytes": 412033024,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 412033024
+          },
+          "client": {
+            "pid": 780895,
+            "instructions": 1583497,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.01710471697151661,
+          "server": {
+            "pid": 780897,
+            "instructions": 94823489,
+            "peak_rss_bytes": 412393472,
+            "rss_start_bytes": 412033024,
+            "rss_end_bytes": 412393472
+          },
+          "client": {
+            "pid": 781161,
+            "instructions": 8929387,
+            "peak_rss_bytes": 21442560,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 412393472,
+          "rss_after_gc": 241442816,
+          "rss_after_idle": 242094080,
+          "idle_ns": 12000322546,
+          "info_elapsed_ns": 61219015,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "81MB",
+          "used_heap_after_gc": "45MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "48MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4701911690062843,
+          "server": {
+            "pid": 781846,
+            "instructions": 3892828694,
+            "peak_rss_bytes": 409382912,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 409239552
+          },
+          "client": {
+            "pid": 781844,
+            "instructions": 1584197,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.015339843987021595,
+          "server": {
+            "pid": 781846,
+            "instructions": 94518790,
+            "peak_rss_bytes": 409542656,
+            "rss_start_bytes": 409239552,
+            "rss_end_bytes": 409542656
+          },
+          "client": {
+            "pid": 782115,
+            "instructions": 8874501,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 409542656,
+          "rss_after_gc": 241180672,
+          "rss_after_idle": 241831936,
+          "idle_ns": 12000366030,
+          "info_elapsed_ns": 60812024,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "81MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "214MB",
+          "committed_heap_after_gc": "47MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.46209889597957954,
+          "server": {
+            "pid": 784093,
+            "instructions": 3846510934,
+            "peak_rss_bytes": 399876096,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 399798272
+          },
+          "client": {
+            "pid": 784091,
+            "instructions": 1573270,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.014887865050695837,
+          "server": {
+            "pid": 784093,
+            "instructions": 94343471,
+            "peak_rss_bytes": 402198528,
+            "rss_start_bytes": 399798272,
+            "rss_end_bytes": 402198528
+          },
+          "client": {
+            "pid": 784364,
+            "instructions": 8861151,
+            "peak_rss_bytes": 21438464,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 402198528,
+          "rss_after_gc": 239292416,
+          "rss_after_idle": 239939584,
+          "idle_ns": 12000371805,
+          "info_elapsed_ns": 60365212,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "81MB",
+          "used_heap_after_gc": "45MB",
+          "committed_heap_before_gc": "210MB",
+          "committed_heap_after_gc": "48MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.45757116796448827,
+          "server": {
+            "pid": 784784,
+            "instructions": 3878538566,
+            "peak_rss_bytes": 408399872,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 408264704
+          },
+          "client": {
+            "pid": 784782,
+            "instructions": 1594171,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.7663755679968745,
+          "server": {
+            "pid": 784784,
+            "instructions": 95541534,
+            "peak_rss_bytes": 410664960,
+            "rss_start_bytes": 408264704,
+            "rss_end_bytes": 410664960
+          },
+          "client": {
+            "pid": 785061,
+            "instructions": 8986827,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 410664960,
+          "rss_after_gc": 243240960,
+          "rss_after_idle": 243888128,
+          "idle_ns": 12000370147,
+          "info_elapsed_ns": 58890795,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "81MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "48MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.45926618098746985,
+          "server": {
+            "pid": 785740,
+            "instructions": 3927091422,
+            "peak_rss_bytes": 419278848,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 419278848
+          },
+          "client": {
+            "pid": 785738,
+            "instructions": 8830073,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.01541909301886335,
+          "server": {
+            "pid": 785740,
+            "instructions": 94108038,
+            "peak_rss_bytes": 423890944,
+            "rss_start_bytes": 419278848,
+            "rss_end_bytes": 423890944
+          },
+          "client": {
+            "pid": 786012,
+            "instructions": 8892097,
+            "peak_rss_bytes": 21454848,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 423890944,
+          "rss_after_gc": 254296064,
+          "rss_after_idle": 254947328,
+          "idle_ns": 12000348587,
+          "info_elapsed_ns": 62130152,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "82MB",
+          "used_heap_after_gc": "45MB",
+          "committed_heap_before_gc": "221MB",
+          "committed_heap_after_gc": "49MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4601186669897288,
+          "server": {
+            "pid": 788040,
+            "instructions": 3931880128,
+            "peak_rss_bytes": 417423360,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 417320960
+          },
+          "client": {
+            "pid": 788038,
+            "instructions": 1587447,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.017447361024096608,
+          "server": {
+            "pid": 788040,
+            "instructions": 94916767,
+            "peak_rss_bytes": 421875712,
+            "rss_start_bytes": 417320960,
+            "rss_end_bytes": 421875712
+          },
+          "client": {
+            "pid": 788322,
+            "instructions": 8929280,
+            "peak_rss_bytes": 21438464,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 421875712,
+          "rss_after_gc": 249729024,
+          "rss_after_idle": 250343424,
+          "idle_ns": 12000376098,
+          "info_elapsed_ns": 68199883,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "81MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "220MB",
+          "committed_heap_after_gc": "47MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4684868110343814,
+          "server": {
+            "pid": 788754,
+            "instructions": 3889570720,
+            "peak_rss_bytes": 415518720,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 415461376
+          },
+          "client": {
+            "pid": 788752,
+            "instructions": 1625309,
+            "peak_rss_bytes": 21463040,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.015250728989485651,
+          "server": {
+            "pid": 788754,
+            "instructions": 94794066,
+            "peak_rss_bytes": 417918976,
+            "rss_start_bytes": 415461376,
+            "rss_end_bytes": 417918976
+          },
+          "client": {
+            "pid": 789015,
+            "instructions": 8858466,
+            "peak_rss_bytes": 21438464,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 417918976,
+          "rss_after_gc": 247599104,
+          "rss_after_idle": 248217600,
+          "idle_ns": 12000334928,
+          "info_elapsed_ns": 63764108,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "80MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "219MB",
+          "committed_heap_after_gc": "47MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.4608106089872308,
+          "server": {
+            "pid": 789705,
+            "instructions": 3935287894,
+            "peak_rss_bytes": 415264768,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 415133696
+          },
+          "client": {
+            "pid": 789703,
+            "instructions": 1637310,
+            "peak_rss_bytes": 21446656,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "warm": {
+          "seconds": 0.01583803299581632,
+          "server": {
+            "pid": 789705,
+            "instructions": 94443748,
+            "peak_rss_bytes": 417533952,
+            "rss_start_bytes": 415133696,
+            "rss_end_bytes": 417533952
+          },
+          "client": {
+            "pid": 789969,
+            "instructions": 8888313,
+            "peak_rss_bytes": 21450752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": []
+        },
+        "retention": {
+          "rss_before_gc": 417533952,
+          "rss_after_gc": 243335168,
+          "rss_after_idle": 243986432,
+          "idle_ns": 12000332387,
+          "info_elapsed_ns": 62789212,
+          "gc_count_before": 8,
+          "gc_count_after": 12,
+          "used_heap_before_gc": "81MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "223MB",
+          "committed_heap_after_gc": "47MB"
+        }
+      }
+    ]
+  }
+}
