@@ -33,13 +33,15 @@ Each server handled 30 cycles of the same [TruffleCEL rule](../fixtures.md#local
 
 ## Server memory
 
-Hot RSS fell on all ten Linux targets. Peak RSS rose on seven. See the [sampling method](../ci/README.md).
+Hot RSS measures how much server memory stays resident between builds. The two collectors can run at different times, and the harness sets no common server memory limit. After the timed builds, we [requested GC on each server](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.9/tools/upstream/metrics.py#L39-L84), verified that the GC count rose on the same PID and measured RSS after 12 idle seconds.
+
+Hot RSS fell on all ten Linux targets. [Peak RSS](../ci/README.md) rose on seven.
 
 <picture>
   <source media="(max-width: 565px) and (prefers-color-scheme: dark)" srcset="memory-mobile-dark.png">
   <source media="(max-width: 565px)" srcset="memory-mobile.png">
   <source media="(prefers-color-scheme: dark)" srcset="memory-dark.png">
-  <img src="memory.png" alt="Peak RSS rose from 524.6 to 710.2 MiB. Hot RSS fell from 521.5 to 197.5 MiB.">
+  <img src="memory.png" alt="Across ten Linux targets, median hot server RSS was 197.5 MiB with Banda and 521.5 MiB with stock Bazel, a 62.1% reduction.">
 </picture>
 
 ## Compiler workers
