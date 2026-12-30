@@ -1,4 +1,4 @@
-# ![Banda · Bazel, compiled ahead of time](docs/banda.svg)
+# ![Banda · Native Bazel](docs/banda.png)
 
 **Banda is a native build of Bazel 9.4.0.** GraalVM Native Image compiles the Java server ahead of time. [TruffleStar](https://github.com/elide-dev/trufflestar) JIT-compiles hot Starlark functions. You keep [Bazel’s own Skyframe, action executor and remote execution client](#just-bazel). The server starts without a JVM.
 
