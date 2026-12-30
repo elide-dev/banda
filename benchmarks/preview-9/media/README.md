@@ -44,6 +44,8 @@ Hot RSS fell on all ten Linux targets. [Peak RSS](../ci/README.md) rose on seven
   <img src="memory.png" alt="Across ten Linux targets, median hot server RSS was 197.5 MiB with Banda and 521.5 MiB with stock Bazel, a 62.1% reduction.">
 </picture>
 
+[TruffleCEL with a 512 MiB heap limit](heap-512) compares hot RSS on macOS with both servers set to `-Xmx512m`.
+
 ## Compiler workers
 
 The [worker comparison](../ci/README.md#java-and-kotlin-source-edits) adds native compiler workers to Banda. Closure Compiler took longer. Hilt produced the same public signatures with different class file bytes.
