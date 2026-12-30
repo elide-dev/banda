@@ -17,6 +17,5 @@ if __name__ == "__main__":
         HERE,
         revision=9,
         epoch="1798416000",
-        # The ten-project comparison has not been repeated for Preview 9 on Linux.
-        projects_from=(7, HERE.parent / "preview-7/ci/linux-amd64-retained.json"),
+        projects_from=(9, HERE / "ci/linux-amd64-upstream.json"),
     )

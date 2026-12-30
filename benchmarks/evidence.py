@@ -561,6 +561,10 @@ def project_samples(file, revision, host):
         raise ValueError(f"Unverified control in {file.name}")
     samples = {(t["project"], t["lane"], t["round"]): t for t in data["trials"]}
     expected = {(p, lane, r) for p in names for lane in ("stock", "banda") for r in (1, 2, 3)}
+    # The chart compares the two stock-compiler configurations. The same run
+    # also measures native compiler workers for the six Java and Kotlin targets.
+    if revision == 9:
+        expected.update((p, "elide", r) for p in JVM for r in (1, 2, 3))
     if len(samples) != len(data["trials"]) or samples.keys() != expected:
         raise ValueError(f"Duplicate or missing upstream trials in {file.name}")
     rows = []
@@ -835,8 +839,8 @@ def projects(theme, revision, data):
             [
                 "Each target builds from a new server, rebuilds after an edit and rebuilds "
                 "unchanged. Both servers then get the same collection request.",
-                "Neither server has a heap cap, so the whisker shows the room a collector took "
-                "and the bar shows what it kept.",
+                "Bars show server RSS after 12 idle seconds following collection. Whiskers show "
+                "the highest sampled RSS during the builds.",
                 f"{data['cpu']}, three rounds per target, matching class and object bytes.",
             ],
         ),

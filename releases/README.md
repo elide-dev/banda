@@ -13,6 +13,23 @@ Preview 9 ships four Banda executables, the [signed Rhun installer](https://gith
 
 Projects pinned to Bazel 9.3.3 can use [Preview 5](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5).
 
+## Experimental offline bundle
+
+[Cosmo Preview 9](https://github.com/elide-dev/banda/releases/tag/cosmo-v9.4.0-trufflestar.9) has its own signed tag and [manifest](cosmo-v9.4.0-trufflestar.9/SHA256SUMS). The [build](https://github.com/elide-dev/trufflestar/tree/6a1f0d727468473ef7a7c667ef8889879417f842/tools/banda/cosmo) wraps three original binaries in a Cosmopolitan launcher. [One CI bundle](https://github.com/elide-dev/trufflestar/actions/runs/52672513072) passed installation, digest and query checks on Apple silicon and glibc Linux ARM64 and x86-64.
+
+From a trusted Banda checkout, with both release files downloaded into the current directory, run the following checks.
+
+```sh
+(
+  set -eu
+  tag=cosmo-v9.4.0-trufflestar.9
+  git verify-tag "$tag"
+  git show "${tag}:releases/$tag/SHA256SUMS" | shasum -a 256 -c -
+)
+```
+
+See [offline installation](../README.md#offline-bundle). The ordinary Preview 9 tag and manifest continue to cover the individual native downloads.
+
 ## Check an individual download
 
 From the root of a trusted checkout of this repository, set `asset` to the file for your platform. This example downloads the Apple silicon binary into a fresh directory and checks it before running it. Linux users can replace `darwin-arm64` with `linux-arm64`, `linux-x86_64` or `linux-x86_64-musl`.

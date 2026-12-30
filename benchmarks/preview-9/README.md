@@ -1,6 +1,6 @@
 # Banda Preview 9 benchmarks
 
-[All trials, methodology and instruction counts](fixtures.md) · [Release checksums](../../releases/v9.4.0-trufflestar.9/SHA256SUMS) · [Run upstream builds](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.9/tools/upstream)
+[Ten targets and native compiler comparisons](ci) · [Small builds, edits and instruction counts](fixtures.md) · [Release checksums](../../releases/v9.4.0-trufflestar.9/SHA256SUMS) · [Run upstream builds](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.9/tools/upstream)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="overview-dark.svg">
@@ -40,10 +40,10 @@ The C++ program also appears in the PGO training set. TruffleCEL does not. On a 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="projects-dark.svg">
-  <img src="projects-light.svg" width="960" alt="Hot RSS across ten open-source builds on Linux x86-64. The median fell from 526 MiB with stock Bazel to 198 MiB with Banda, and was lower on all ten.">
+  <img src="projects-light.svg" width="960" alt="Hot RSS across ten open-source builds on Linux x86-64. The median fell from 521.5 MiB with stock Bazel to 197.5 MiB with Banda, and was lower on all ten.">
 </picture>
 
-This comparison has not been repeated for Preview 9. The chart draws the [Preview 7 samples](../preview-7/ci/linux-amd64-retained.md) and says so in its subtitle.
+The [Preview 9 Linux study](ci) compares ten targets with identical compilers and matching class or object bytes. Hot RSS was lower on all ten and peak RSS was higher on seven. A third configuration adds native Elide compiler workers for the six Java and Kotlin targets. The [raw samples](ci/linux-amd64-upstream.json) include all 78 trials.
 
 ## Redraw the charts
 

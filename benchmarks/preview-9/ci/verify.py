@@ -1,0 +1,82 @@
+"""Verify the archived CI samples and reproduce the tables in README.md."""
+
+from hashlib import sha256
+import json
+from pathlib import Path
+from statistics import median
+import sys
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parents[1]))
+from chart import JVM, NATIVE, STOCK  # noqa: E402
+from fixtures import check_gc, check_release  # noqa: E402
+
+HOST = "linux-x86_64"
+LANES = ("stock", "banda", "elide")
+
+
+def read_trials():
+    raw = (HERE / "linux-amd64-upstream.json").read_bytes()
+    if (
+        sha256(raw).hexdigest()
+        != "2dce701f15384da2b8e04e176194513b30eba9f50af6f952668f4caad72d34c4"
+    ):
+        raise ValueError("Samples differ from results.json in artifact 18009335881")
+    data = json.loads(raw)
+    check_release(HOST, data["banda"]["version"], data["banda"]["sha256"], 9)
+    if data["config"]["stock"]["sha256"] != STOCK[HOST] or data["failures"]:
+        raise ValueError("Unexpected control or failed comparison")
+    rows = {(t["project"], t["lane"], t["round"]): t for t in data["trials"]}
+    expected = {
+        (p, lane, r)
+        for p in JVM | NATIVE
+        for lane in (LANES if p in JVM else LANES[:2])
+        for r in (1, 2, 3)
+    }
+    if rows.keys() != expected or len(rows) != len(data["trials"]):
+        raise ValueError("Incomplete or duplicate samples")
+    for (project, lane, r), trial in rows.items():
+        check_gc(trial["retention"])
+        if lane == "elide" and (
+            trial["routes"]["stock"] or not trial["target_routes"]["elide"]
+        ):
+            raise ValueError(f"Unexpected compiler route for {project}")
+        stock = rows[project, "stock", r]["output"]
+        output = trial["output"]
+        if (project, lane) == ("dagger", "elide"):
+            if any(
+                output[key] != stock[key] for key in ("classes", "class_names", "api")
+            ):
+                raise ValueError("Different Dagger class names or public signatures")
+        elif output != stock:
+            raise ValueError(f"Different output for {project} in {lane}")
+    return rows
+
+
+def table_rows(samples):
+    def by_target(project, lane, metric):
+        return median(metric(samples[project, lane, r]) for r in (1, 2, 3))
+
+    def edit(t):
+        return t["phases"]["warm"]["elapsed_ns"] / 1e6
+
+    def peak(t):
+        return max(p["server_peak_rss"] for p in t["phases"].values()) / 2**20
+
+    def hot(t):
+        return t["retention"]["rss_after_idle"] / 2**20
+
+    for project, name in JVM.items():
+        values = [by_target(project, lane, edit) for lane in LANES]
+        yield f"| {name} | " + " | ".join(f"{x:,.1f}" for x in values) + " |"
+    for label, metric in (("Peak RSS", peak), ("Hot RSS", hot)):
+        values = [median(by_target(p, lane, metric) for p in JVM) for lane in LANES]
+        yield f"| {label} | " + " | ".join(f"{x:,.1f}" for x in values) + " |"
+
+
+if __name__ == "__main__":
+    readme = (HERE / "README.md").read_text()
+    for row in table_rows(read_trials()):
+        print(row)
+        if row not in readme.splitlines():
+            raise SystemExit("README.md does not match the recorded medians")
