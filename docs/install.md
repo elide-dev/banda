@@ -77,23 +77,9 @@ Piping a script to a shell trusts the server it came from. To avoid that, pin th
 
 <a id="bazelisk"></a>
 
-## Try once with Bazelisk
-
-Run this in a trusted Bazel 9.4.0 workspace. On Linux it selects glibc.
-
-```sh
-USE_BAZEL_VERSION=9.4.0 \
-BAZELISK_HOME="$HOME/.cache/bazelisk-banda/trufflestar.9" \
-BAZELISK_FORMAT_URL="https://github.com/elide-dev/banda/releases/download/\
-v%v-trufflestar.9/bazel-%v-trufflestar-native-%o-%m" \
-bazelisk --batch --output_user_root="$HOME/.cache/banda-try" query //:all
-```
-
-The query uses a separate output directory. It leaves your usual server running and your Bazelisk configuration untouched.
-
 ## Pin Banda with Bazelisk
 
-To use Banda for the project, keep `.bazelversion` at `9.4.0` and add these two keys to `.bazeliskrc` at the workspace root. Replace older values and remove any conflicting `BAZELISK_BASE_URL`. Each preview gets a separate cache so Bazelisk can distinguish binaries for the same Bazel version.
+With `9.4.0` in `.bazelversion`, add these two lines to `.bazeliskrc` at the workspace root. Replace older values and remove any conflicting `BAZELISK_BASE_URL`. Each preview gets a separate cache so Bazelisk can distinguish binaries for the same Bazel version.
 
 ```ini
 BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.9
@@ -235,8 +221,7 @@ Nothing in your workspace is converted, so switching back is a configuration cha
 
 | Installed with | To return to stock Bazel |
 | --- | --- |
-| Bazelisk, one command | Run your usual command. The example exits after the query. Its output lives in `~/.cache/banda-try`. |
-| Bazelisk, pinned | Remove the two Banda keys from `.bazeliskrc`. Delete `~/.cache/bazelisk-banda` to reclaim the downloads. |
+| Bazelisk | Remove the two Banda keys from `.bazeliskrc`. Delete `~/.cache/bazelisk-banda` to reclaim the downloads. |
 | mise | Remove the Banda entry from `mise.toml` and select stock Bazel. |
 | Install script | Delete the `~/.local/bin/bazel` link and `~/.local/share/banda`, or the `--prefix` directory you chose. |
 | Direct download | Delete the versioned directory under `~/.local/share/banda`. |
