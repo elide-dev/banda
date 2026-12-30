@@ -612,7 +612,7 @@ def project_samples(file, revision, host):
     expected = {(p, lane, r) for p in names for lane in ("stock", "banda") for r in (1, 2, 3)}
     # The chart compares the two stock-compiler configurations. The same run
     # also measures native compiler workers for the six Java and Kotlin targets.
-    if revision == 9:
+    if revision in (9, 10):
         expected.update((p, "elide", r) for p in JVM for r in (1, 2, 3))
     if len(samples) != len(data["trials"]) or samples.keys() != expected:
         raise ValueError(f"Duplicate or missing upstream trials in {file.name}")
