@@ -135,6 +135,7 @@ Run `bazelisk --version` from the workspace, or `bazel --version` if Bazelisk is
 (
   set -eu
   echo 'eb58ca4a828a37b5637914eedaafb7d5db79735c679e400001bf2274747a5f1e  banda.com' | shasum -a 256 -c -
+  chmod +x ./banda.com
   /bin/sh ./banda.com --banda-install "$PWD/banda"
   ./banda --version
 )
