@@ -28,7 +28,7 @@ From a trusted Banda checkout, with both release files downloaded into the curre
 )
 ```
 
-See [offline installation](../README.md#offline-bundle). The ordinary Preview 9 tag and manifest continue to cover the individual native downloads.
+See [offline installation](../docs/install.md#offline-bundle). The ordinary Preview 9 tag and manifest continue to cover the individual native downloads.
 
 ## Check an individual download
 
