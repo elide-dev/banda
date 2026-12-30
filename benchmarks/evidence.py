@@ -102,8 +102,9 @@ TOKENS = {
 # Body weight follows --eld-weight-data: 450 on a light panel, 400 on a dark one.
 BODY = {"light": 450, "dark": 400}
 W, PAD = 960, 36
+# A second drawing of the charts a README leads with, for a phone-width column.
+NARROW = 420
 SOURCE = "github.com/elide-dev/banda"
-SUPPORT = "Open source, supported by the Elide team"
 
 
 def oklch(lightness, chroma, hue):
@@ -201,8 +202,11 @@ def _mark():
 
 
 class Canvas:
-    def __init__(self, theme):
+    def __init__(self, theme, w=W):
         self.theme = theme
+        self.w = w
+        self.narrow = w < 600
+        self.pad = 20 if self.narrow else PAD
         self.t = {k: oklch(*v) for k, v in TOKENS[theme].items()}
         self.body = BODY[theme]
         self.parts = []
@@ -328,13 +332,13 @@ class Canvas:
             classes.append(f".{role[0]}{{font-family:'{family} Chart',{FALLBACK[role]}}}")
         style = "".join(faces + classes) + ".v{font-variant-numeric:tabular-nums}"
         chrome = (
-            f'<rect x=".5" y=".5" width="{W - 1}" height="{height - 1:.0f}" rx="8" '
+            f'<rect x=".5" y=".5" width="{self.w - 1}" height="{height - 1:.0f}" rx="8" '
             f'fill="{self.t["panel"]}" stroke="{self.t["line"]}"/>'
         )
         defs = f"<defs>{''.join(self.defs)}</defs>\n" if self.defs else ""
         return (
             '<svg xmlns="http://www.w3.org/2000/svg" '
-            f'width="{W}" height="{height:.0f}" viewBox="0 0 {W} {height:.0f}" '
+            f'width="{self.w}" height="{height:.0f}" viewBox="0 0 {self.w} {height:.0f}" '
             'role="img" aria-labelledby="t d">\n'
             f'<title id="t">{escape(title)}</title>\n'
             f'<desc id="d">{escape(" ".join(self.said))}</desc>\n'
@@ -384,14 +388,18 @@ def nice(raw):
     return min((m * exp for m in (1, 2, 2.5, 5, 10)), key=lambda step: abs(step - raw))
 
 
-def axis(cv, x0, x1, top, bottom, limit, unit, count=4):
-    """Recessive grid lines and ticks from zero. Returns pixels per unit."""
+def axis(cv, x0, x1, top, bottom, limit, unit, count=4, bands=None):
+    """Recessive grid lines and ticks from zero. Returns pixels per unit.
+
+    bands limits the grid to the given vertical spans, so it stays clear of row labels.
+    """
     scale = (x1 - x0) / limit
     step = nice(limit / count)
     value = 0
     while value <= limit + 1e-9:
         x = x0 + value * scale
-        cv.line(x, top, x, bottom, "sunk" if value else "line")
+        for a, b in bands or [(top, bottom)]:
+            cv.line(x, a, x, b, "sunk" if value else "line")
         label = f"{value:,.0f}" if value == int(value) else f"{value:g}"
         half = cv.text(x, bottom + 17, label, 12, "value", cv.body, "ink3", "middle") / 2
         value += step
@@ -442,35 +450,76 @@ def swarm(xs, r, limit):
     return out
 
 
-def header(cv, title, scope, key=True):
-    cv.text(PAD, 47, title, 21, "display", 600)
-    cv.text(PAD, 70, scope, 13, "text", cv.body, "ink2")
-    if key:
-        x = W - PAD
-        for label, fill in (("Banda", "improved"), (f"Bazel {BASE}", "rest")):
-            x -= width(label, 13, "text", 500)
-            cv.text(x, 46, label, 13, "text", 500, "ink2")
-            x -= 18
-            cv.rect(x, 35.5, 11, 11, fill, 2)
-            x -= 20
+def key(cv, x, y, revision):
+    """Banda first, as in every pair of bars. Returns the width drawn."""
+    start = x
+    for label, fill in ((f"Banda Preview {revision}", "improved"), (f"Bazel {BASE}", "rest")):
+        cv.rect(x, y - 10.5, 11, 11, fill, 2)
+        x += 18 + cv.text(x + 18, y, label, 13, "text", 500, "ink2") + 20
+    return x - 20 - start
+
+
+def header(cv, title, scope, revision):
+    pad, right = cv.pad, cv.w - cv.pad
+    size = 18 if cv.narrow else 21
+    if width(title, size, "display", 600) > right - pad - (0 if cv.narrow else 300):
+        raise ValueError(f"The title does not fit: {title}")
+    y = 40 if cv.narrow else 47
+    cv.text(pad, y, title, size, "display", 600)
     cv.said.append(f"{title}. {scope}.")
-    return 92
+    y += 4 if cv.narrow else 5
+    for part in wrap(scope, 13, right - pad, "text", cv.body):
+        y += 18
+        cv.text(pad, y, part, 13, "text", cv.body, "ink2")
+    if cv.narrow:
+        y += 25
+        key(cv, pad, y, revision)
+        return y + 16
+    labels = (f"Banda Preview {revision}", f"Bazel {BASE}")
+    key(cv, right - sum(18 + width(k, 13, "text", 500) for k in labels) - 20, 46, revision)
+    return y + 22
 
 
-def footer(cv, y, notes):
-    cv.line(PAD, y, W - PAD, y, "line")
-    y += 24
-    for note in notes:
-        cv.said.append(note)
-        for part in wrap(note, 12.5, W - 2 * PAD, "text", cv.body):
-            cv.text(PAD, y, part, 12.5, "text", cv.body, "ink3")
-            y += 19
-    y += 10
-    mw = cv.mark(PAD, y - 14.5, 19)
-    cv.text(PAD + mw + 9, y, SUPPORT, 13.5, "text", 550, "ink")
-    cv.text(W - PAD, y, SOURCE, 12, "mono", 400, "ink3", "end")
-    cv.said.append(SUPPORT + ".")
-    return y + 24
+def headline(cv, y, before, after, unit, caption):
+    """The one large figure of a chart, with its two readings and what they measure."""
+    kind, ink, _ = outcome(before, after)
+    size = 27 if cv.narrow else 31
+    x = cv.pad
+    x += cv.arrow(x, y, size - 1, kind, ink) + 5
+    x += cv.text(x, y, f"{abs(after / before - 1):.0%}", size, "headline", 500, ink) + 18
+    x += width(number(before, unit), 15, "value", cv.body) + 10
+    pair(cv, x, y, before, after, unit, 15)
+    x += 11 + width(number(after, unit), 15, "value", 600) + 3 + width(unit, 13.5, "text", cv.body)
+    cv.said.append(f"{caption}: Bazel {number(before, unit)} {unit}, Banda "
+                   f"{number(after, unit)} {unit}, {outcome(before, after)[2]}.")
+    if cv.narrow:
+        cv.text(cv.pad, y + 24, caption, 13, "text", cv.body, "ink2")
+        return y + 24
+    cv.text(x + 24, y, caption, 13, "text", cv.body, "ink2")
+    return y
+
+
+def footer(cv, y, note):
+    """A rule, one hint that prevents a misreading, the Elide mark and the source."""
+    pad, right = cv.pad, cv.w - cv.pad
+    cv.line(pad, y, right, y, "line")
+    cv.said.append(note)
+    if cv.narrow:
+        y += 23
+        for part in wrap(note, 12.5, right - pad, "text", cv.body):
+            cv.text(pad, y, part, 12.5, "text", cv.body, "ink3")
+            y += 18
+        y += 8
+        mw = cv.mark(pad, y - 13, 17)
+        cv.text(pad + mw + 8, y, SOURCE, 12, "mono", 400, "ink3")
+        return y + 20
+    y += 30
+    mw = cv.mark(pad, y - 14, 18)
+    used = cv.text(pad + mw + 10, y, note, 12.5, "text", cv.body, "ink3")
+    if pad + mw + 10 + used + 24 > right - width(SOURCE, 12, "mono", 400):
+        raise ValueError(f"The hint does not fit: {note}")
+    cv.text(right, y, SOURCE, 12, "mono", 400, "ink3", "end")
+    return y + 22
 
 
 def finish(cv, y, title):
@@ -595,11 +644,37 @@ def project_samples(file, revision, host):
     return {"cpu": cpu, "rows": rows}
 
 
+def capped_samples(file, revision, host):
+    """Paired runs of the edit loop with the same heap limit on both servers."""
+    data = json.loads(file.read_text())
+    check_release(host, data["banda"]["version"], data["banda"]["sha256"], revision)
+    if (
+        data["stock"] != {"version": f"bazel {BASE}", "sha256": STOCK[host]}
+        or data["heap"] != "-Xmx512m"
+        or data["cycles"] != 30
+        or len(data["trials"]) < 3
+    ):
+        raise ValueError(f"Unverified heap limit comparison in {file.name}")
+    lanes = {}
+    for lane in ("stock", "banda"):
+        for trial in data["trials"]:
+            check_gc(trial[lane])
+        lanes[lane] = [t[lane]["rss_after_idle"] / 2**20 for t in data["trials"]]
+        if not math.isclose(median(lanes[lane]), data["median_hot_mib"][lane], rel_tol=1e-9):
+            raise ValueError("The published heap limit summary differs from its samples")
+    for trial in data["trials"]:
+        a, b = trial["stock"], trial["banda"]
+        if a["outputs_sha256"] != b["outputs_sha256"] or a["max_heap"] != b["max_heap"]:
+            raise ValueError("The two servers must match in output and heap limit")
+    return lanes
+
+
 # --- Charts ----------------------------------------------------------------------------
 
 LABEL, GAP = 150, 28
 BLOCK = (W - 2 * PAD - LABEL - GAP) / 2
 COLUMNS = (PAD + LABEL, PAD + LABEL + BLOCK + GAP)
+HOT = "Hot RSS is server memory 12 seconds after a confirmed garbage collection."
 
 
 def host_heads(cv, y, hosts):
@@ -624,17 +699,23 @@ def say(cv, what, host, before, after, unit):
     )
 
 
+def lane_label(cv, x, y, banda):
+    """Banda is the subject of every chart, so its row is first and set heavier."""
+    cv.text(x, y, "Banda" if banda else "Bazel", 12.5, "text", 600 if banda else cv.body,
+            "ink" if banda else "ink2")
+
+
+def fill(before, after):
+    return "caution" if outcome(before, after)[0] == "up" else "improved"
+
+
 def overview(theme, revision, hosts):
     cv = Canvas(theme)
-    y = header(
-        cv,
-        "Building a small C++ program",
-        f"Banda Preview {revision} against stock Bazel {BASE}. Medians. Lower is better.",
-    )
+    y = header(cv, "Building a small C++ program", "Medians · Lower is better", revision)
     y = host_heads(cv, y + 14, hosts)
 
     # Hot RSS leads: one headline number per host over a shared scale.
-    row_label(cv, y + 42, "Hot RSS", ["server memory after", "a forced collection"], 15)
+    row_label(cv, y + 42, "Hot RSS", ["server memory after", "a confirmed collection"], 15)
     top = max(median(h["lanes"]["stock"]["hot"]) for h in hosts)
     for x, host in zip(COLUMNS, hosts, strict=True):
         before, after = (median(host["lanes"][k]["hot"]) for k in ("stock", "banda"))
@@ -645,20 +726,10 @@ def overview(theme, revision, hosts):
         )
         pair(cv, x + aw + 5 + tw + 68, y + 46, before, after, "MiB", 15)
         x0, span = x + 46, BLOCK - 46
-        for i, (label, value, fill) in enumerate(
-            (("Bazel", before, "rest"), ("Banda", after, "improved"))
-        ):
+        for i, (value, color) in enumerate(((after, fill(before, after)), (before, "rest"))):
             by = y + 64 + i * 19
-            cv.text(
-                x,
-                by + 10.5,
-                label,
-                12.5,
-                "text",
-                600 if i else cv.body,
-                "ink" if i else "ink2",
-            )
-            cv.bar(x0, by, span * value / top, 13, fill)
+            lane_label(cv, x, by + 10.5, not i)
+            cv.bar(x0, by, span * value / top, 13, color)
         say(cv, "Hot RSS", host["name"], before, after, "MiB")
     y += 118
     cv.line(PAD, y, W - PAD, y, "line")
@@ -668,30 +739,21 @@ def overview(theme, revision, hosts):
         ("Unchanged build", "same server", "unchanged", "ms"),
         ("CPU instructions", "first build, billions", "work", "bn"),
     )
-    for i, (name, hint, key, unit) in enumerate(rows):
+    for i, (name, hint, lane, unit) in enumerate(rows):
         base = y + 30 + i * 50
         row_label(cv, base, name, [hint])
         for x, host in zip(COLUMNS, hosts, strict=True):
-            before, after = (median(host["lanes"][k][key]) for k in ("stock", "banda"))
+            before, after = (median(host["lanes"][k][lane]) for k in ("stock", "banda"))
             delta(cv, x + 54, base + 8, before, after, 15)
             pair(cv, x + 122, base + 8, before, after, "" if unit == "bn" else unit, 14)
             x0, span = x + 214, BLOCK - 214
-            cv.bar(x0, base - 6, span, 7, "rest")
-            cv.bar(x0, base + 4, span * after / before, 7, outcome(before, after)[0] == "up" and "caution" or "improved")
+            cv.bar(x0, base - 6, span * after / before, 7, fill(before, after))
+            cv.bar(x0, base + 4, span, 7, "rest")
             say(cv, name, host["name"], before, after, "billion" if unit == "bn" else unit)
     y += 30 + 3 * 50 - 8
     return finish(
         cv,
-        footer(
-            cv,
-            y,
-            [
-                "Hot RSS is the Bazel server's resident memory 12 seconds after a confirmed "
-                "garbage collection, requested the same way on both servers.",
-                "Wall time runs from client launch to exit and includes the compiler. "
-                "macOS ran on a development machine and Linux on a dedicated host.",
-            ],
-        ),
+        footer(cv, y, HOT),
         f"Banda Preview {revision} and Bazel {BASE} building a small C++ program",
     )
 
@@ -701,8 +763,8 @@ def trials(theme, revision, hosts):
     y = header(
         cv,
         "A new server, a first build and a rebuild",
-        f"Small C++ program. Banda Preview {revision} against stock Bazel {BASE}. "
-        "Bars are medians and every trial is a dot. Lower is better.",
+        "Small C++ program · Bars are medians and every trial is a dot · Lower is better",
+        revision,
     )
     y = host_heads(cv, y + 14, hosts)
     rows = (
@@ -710,12 +772,12 @@ def trials(theme, revision, hosts):
         ("CPU instructions", ["first build, client", "and server, billions"], "work", "bn"),
         ("Unchanged build", ["same server,", "wall time"], "unchanged", "ms"),
     )
-    for i, (name, hints, key, unit) in enumerate(rows):
+    for i, (name, hints, lane, unit) in enumerate(rows):
         base = y + 34 + i * 112
         row_label(cv, base, name, hints, 15)
         for x, host in zip(COLUMNS, hosts, strict=True):
-            series = [host["lanes"][k][key] for k in ("stock", "banda")]
-            before, after = (median(v) for v in series)
+            series = [host["lanes"][k][lane] for k in ("banda", "stock")]
+            after, before = (median(v) for v in series)
             kind, ink, _ = outcome(before, after)
             aw = cv.arrow(x, base + 2, 22, kind, ink)
             tw = cv.text(
@@ -733,15 +795,15 @@ def trials(theme, revision, hosts):
             limit, beyond = reach(series, before, 1.24)
             x0, x1 = x + 46, x + BLOCK - 24
             scale = axis(cv, x0, x1, base + 14, base + 58, limit, "" if unit == "bn" else unit)
-            for j, (label, values, fill) in enumerate(
-                zip(("Bazel", "Banda"), series, ("rest", "improved"), strict=True)
+            for j, (values, color) in enumerate(
+                zip(series, (fill(before, after), "rest"), strict=True)
             ):
                 by = base + 18 + j * 20
-                cv.text(x, by + 11, label, 12.5, "text", 600 if j else cv.body, "ink" if j else "ink2")
-                cv.bar(x0, by, median(values) * scale, 14, fill, 0.5)
+                lane_label(cv, x, by + 11, not j)
+                cv.bar(x0, by, median(values) * scale, 14, color, 0.5)
                 shown = [v for v in values if v <= limit]
                 for v, dy in zip(shown, swarm([v * scale for v in shown], 2.6, 4.5), strict=True):
-                    cv.dot(x0 + v * scale, by + 7 + dy, 2.6, fill)
+                    cv.dot(x0 + v * scale, by + 7 + dy, 2.6, color)
                 for v in values:
                     if v in beyond:
                         text = number(v, unit) + " ›"
@@ -750,195 +812,182 @@ def trials(theme, revision, hosts):
     y += 34 + 3 * 112 - 26
     return finish(
         cv,
-        footer(
-            cv,
-            y,
-            [
-                "Instructions count Bazel's own client and server and leave out the compiler. "
-                "A figure followed by › marks a trial beyond the axis.",
-                "macOS ran on a development machine and Linux on a dedicated host. "
-                "Linux counts user-mode instructions.",
-            ],
-        ),
+        footer(cv, y, "Instructions count Bazel's client and server. › marks a trial beyond the axis."),
         f"Every trial of the small C++ build with Banda Preview {revision} and Bazel {BASE}",
     )
 
 
-def whisker(cv, x0, x1, y, color):
-    """How far the uncapped heap reached before the collection: a thin line and a cap."""
-    if x1 - x0 < 2:
-        return
-    cv.line(x0, y, x1, y, color, 1.5, 0.55)
-    cv.line(x1, y - 3.5, x1, y + 3.5, color, 1.5, 0.55)
+def capped(theme, revision, lanes, w=W):
+    cv = Canvas(theme, w)
+    runs = len(lanes["banda"])
+    y = header(
+        cv,
+        "Server memory under a 512 MiB heap limit",
+        f"TruffleCEL edit loop · macOS ARM64 · {runs} paired runs of 30 cycles · Lower is better",
+        revision,
+    )
+    before, after = (median(lanes[k]) for k in ("stock", "banda"))
+    lower = sum(b < a for a, b in zip(lanes["stock"], lanes["banda"], strict=True))
+    y = headline(
+        cv, y + 34, before, after, "MiB", f"median hot RSS, lower in {lower} of {runs} runs"
+    )
+    y += 22
+    x0, x1 = cv.pad + 50, cv.w - cv.pad - (10 if cv.narrow else 30)
+    limit = max(v for values in lanes.values() for v in values) * 1.04
+    scale = axis(cv, x0, x1, y, y + 58, limit, "MiB", 3 if cv.narrow else 5)
+    for j, lane in enumerate(("banda", "stock")):
+        color = "rest" if j else fill(before, after)
+        by = y + 7 + j * 26
+        lane_label(cv, cv.pad, by + 12.5, not j)
+        cv.bar(x0, by, median(lanes[lane]) * scale, 18, color, 0.5)
+        xs = [v * scale for v in lanes[lane]]
+        for v, dy in zip(xs, swarm(xs, 2.8, 6), strict=True):
+            cv.dot(x0 + v, by + 9 + dy, 2.8, color)
+        cv.said.append(
+            f"{'Bazel' if j else 'Banda'} runs: "
+            + ", ".join(f"{v:.1f}" for v in lanes[lane])
+            + " MiB."
+        )
+    y += 58 + 36
+    return finish(
+        cv,
+        footer(cv, y, HOT + " Dots mark each run."),
+        f"Hot RSS with a 512 MiB heap limit, Banda Preview {revision} and Bazel {BASE}",
+    )
 
 
-def projects(theme, revision, data):
-    cv = Canvas(theme)
+def projects(theme, revision, data, w=W):
+    cv = Canvas(theme, w)
     rows = data["rows"]
     y = header(
         cv,
         "Hot RSS across ten open-source builds",
-        f"Bazel server memory after a forced collection. Banda Preview {revision} against "
-        f"stock Bazel {BASE} on Linux x86-64. Lower is better.",
+        f"Linux x86-64 · {data['cpu']} · Three rounds per target · Lower is better",
+        revision,
     )
     before, after = (median(r[k] for r in rows) for k in ("stock", "banda"))
     lower = sum(r["banda"] < r["stock"] for r in rows)
-    kind, ink, _ = outcome(before, after)
-    aw = cv.arrow(PAD, y + 36, 30, kind, ink)
-    tw = cv.text(PAD + aw + 5, y + 36, f"{abs(after / before - 1):.0%}", 31, "headline", 500, ink)
-    pair(cv, PAD + aw + 5 + tw + 66, y + 36, before, after, "MiB", 15)
-    cv.text(
-        PAD + aw + tw + 216,
-        y + 36,
+    y = headline(
+        cv, y + 34, before, after, "MiB",
         f"median of ten targets, lower on {lower} of {len(rows)}",
-        13,
-        "text",
-        cv.body,
-        "ink2",
     )
-    cv.said.append(
-        f"Median hot RSS across ten targets: Bazel {before:.1f} MiB, Banda {after:.1f} MiB, "
-        f"lower on {lower} of {len(rows)}."
-    )
-    x0, x1 = 420, W - PAD - 30
-    y += 62
-    # The key sits over the plot and explains the whisker before the reader meets it.
-    cv.bar(x0, y + 11, 26, 9, "rest")
-    kx = x0 + 34 + cv.text(x0 + 34, y + 20, "hot RSS", 12.5, "text", cv.body, "ink2") + 20
-    whisker(cv, kx, kx + 30, y + 15.5, "rest")
-    cv.text(kx + 38, y + 20, "peak during the builds, no heap cap", 12.5, "text", cv.body, "ink2")
-    limit = max(max(r["stock_peak"], r["banda_peak"]) for r in rows) * 1.03
-    height = sum(34 for _ in rows) + 2 * 30
-    scale = axis(cv, x0, x1, y + 30, y + height, limit, "MiB", 5)
-    group = None
+    limit = max(r["stock"] for r in rows) * 1.04
+    pad, right = cv.pad, cv.w - cv.pad
+    if cv.narrow:
+        x0, x1, pitch, head = pad, right - 4, 50, 28
+        y += 12
+    else:
+        x0, x1, pitch, head = 420, right - 30, 34, 30
+        y += 14
+    # Lay the rows out first, so the grid can keep clear of their labels.
+    places, cursor, group = [], y, None
     for r in rows:
         if r["native"] != group:
             group = r["native"]
-            cv.text(PAD, y + 20, "C and C++" if group else "Java and Kotlin", 12.5, "text", cv.body, "ink3")
-            y += 30
-        base = y + 19
-        delta(cv, PAD + 54, base, r["stock"], r["banda"], 14)
-        pair(cv, PAD + 126, base, r["stock"], r["banda"], "", 13.5)
-        cv.text(PAD + 208, base, r["name"], 13.5, "text", 550)
-        worse = outcome(r["stock"], r["banda"])[0] == "up"
-        for j, (lane, fill) in enumerate((("stock", "rest"), ("banda", "caution" if worse else "improved"))):
-            by = y + 6 + j * 12
-            cv.bar(x0, by, r[lane] * scale, 9, fill)
-            whisker(cv, x0 + r[lane] * scale, x0 + r[lane + "_peak"] * scale, by + 4.5, fill)
-        cv.said.append(
-            f"{r['name']}: Bazel {r['stock']:.1f} MiB, Banda {r['banda']:.1f} MiB, peaks "
-            f"{r['stock_peak']:.0f} and {r['banda_peak']:.0f} MiB."
-        )
-        y += 34
-    y += 36
+            places.append((cursor, "C and C++" if group else "Java and Kotlin"))
+            cursor += head
+        places.append((cursor, r))
+        cursor += pitch
+    bottom = cursor + (0 if cv.narrow else 2)
+    bands = [(top + 25, top + 44) for top, r in places if isinstance(r, dict)]
+    scale = axis(
+        cv, x0, x1, y + head, bottom, limit, "MiB", 3 if cv.narrow else 5,
+        bands if cv.narrow else None,
+    )
+    for top, r in places:
+        if isinstance(r, str):
+            cv.text(pad, top + 20, r, 12.5, "text", cv.body, "ink3")
+            continue
+        base = top + 19
+        color = fill(r["stock"], r["banda"])
+        if cv.narrow:
+            cv.text(pad, base, r["name"], 13.5, "text", 550)
+            delta(cv, right, base, r["stock"], r["banda"], 13.5)
+            pair(cv, right - 102, base, r["stock"], r["banda"], "", 13.5)
+            cv.bar(x0, top + 27, r["banda"] * scale, 7, color)
+            cv.bar(x0, top + 36, r["stock"] * scale, 7, "rest")
+        else:
+            delta(cv, pad + 54, base, r["stock"], r["banda"], 14)
+            pair(cv, pad + 126, base, r["stock"], r["banda"], "", 13.5)
+            cv.text(pad + 208, base, r["name"], 13.5, "text", 550)
+            cv.bar(x0, top + 6, r["banda"] * scale, 9, color)
+            cv.bar(x0, top + 18, r["stock"] * scale, 9, "rest")
+        cv.said.append(f"{r['name']}: Bazel {r['stock']:.1f} MiB, Banda {r['banda']:.1f} MiB.")
+    y = bottom + 34
     return finish(
         cv,
-        footer(
-            cv,
-            y,
-            [
-                "Each target builds from a new server, rebuilds after an edit and rebuilds "
-                "unchanged. Both servers then get the same collection request.",
-                "Bars show server RSS after 12 idle seconds following collection. Whiskers show "
-                "the highest sampled RSS during the builds.",
-                f"{data['cpu']}, three rounds per target, matching class and object bytes.",
-            ],
-        ),
+        footer(cv, y, HOT),
         f"Hot RSS across ten open-source builds with Banda Preview {revision} and Bazel {BASE}",
     )
 
 
-def edits(theme, revision, data):
-    cv = Canvas(theme)
+def edits(theme, revision, data, w=W):
+    cv = Canvas(theme, w)
     lanes = data["lanes"]
     y = header(
         cv,
         "Edit, rebuild, repeat",
-        f"TruffleCEL, a project held out of profile training. Banda Preview {revision} against "
-        f"stock Bazel {BASE}. Every cycle is a dot. Lower is better.",
+        f"TruffleCEL · {data['cpu']} · 30 cycles · Held out of profile training · "
+        "Lower is better",
+        revision,
     )
     before, after = (median(lanes[k]["build_edit"]) for k in ("stock", "banda"))
-    kind, ink, _ = outcome(before, after)
-    aw = cv.arrow(PAD, y + 36, 30, kind, ink)
-    tw = cv.text(PAD + aw + 5, y + 36, f"{abs(after / before - 1):.0%}", 31, "headline", 500, ink)
-    pair(cv, PAD + aw + 5 + tw + 58, y + 36, before, after, "ms", 15)
-    cv.text(
-        PAD + aw + tw + 190,
-        y + 36,
-        "median rebuild after a BUILD file edit",
-        13,
-        "text",
-        cv.body,
-        "ink2",
-    )
-    cv.text(W - PAD, y + 36, f"macOS · {data['cpu']} · 30 cycles", 12.5, "text", cv.body, "ink3", "end")
-    y += 62
+    y = headline(cv, y + 34, before, after, "ms", "median rebuild after a BUILD file edit")
     rows = (
         ("Unchanged", "unchanged"),
         ("BUILD edit", "build_edit"),
         (".bzl edit", "module_edit"),
     )
-    x0, x1 = 420, W - PAD - 30
+    pad, right = cv.pad, cv.w - cv.pad
+    if cv.narrow:
+        x0, x1, pitch, first = pad, right - 34, 92, 46
+        y += 14
+    else:
+        x0, x1, pitch, first = 420, right - 30, 66, 20
+        y += 24
     typical = max(median(v) for v in lanes["stock"].values())
     limit, beyond = reach([v for lane in lanes.values() for v in lane.values()], typical, 1.3)
     step = nice(limit / 4)
     limit = math.ceil(limit / step - 1e-9) * step
-    scale = axis(cv, x0, x1, y + 2, y + 3 * 74 - 6, limit, "ms", 4)
-    for name, key in rows:
-        series = [lanes[k][key] for k in ("stock", "banda")]
-        before, after = (median(v) for v in series)
-        base = y + 30
-        delta(cv, PAD + 54, base, before, after, 14)
-        pair(cv, PAD + 122, base, before, after, "ms", 13.5)
-        cv.text(PAD + 226, base, name, 13.5, "mono" if name.startswith(".") else "text", 550)
-        tails = [data["tails"][k][key] for k in ("stock", "banda")]
-        cv.text(
-            PAD + 226,
-            base + 18,
-            f"p95 {number(tails[0], 'ms')} to {number(tails[1], 'ms')} ms",
-            12.5,
-            "text",
-            cv.body,
-            "ink3",
-        )
-        for j, (values, fill) in enumerate(zip(series, ("rest", "improved"), strict=True)):
-            cy = y + 20 + j * 26
-            cv.text(
-                x0 + 8,
-                cy + 4,
-                "Banda" if j else "Bazel",
-                12.5,
-                "text",
-                600 if j else cv.body,
-                "ink" if j else "ink2",
-            )
+    bottom = y + 3 * pitch - (6 if cv.narrow else 4)
+    bands = [(y + i * pitch + first - 14, y + i * pitch + first + 40) for i in range(3)]
+    scale = axis(cv, x0, x1, y + 2, bottom, limit, "ms", 4, bands if cv.narrow else None)
+    for name, phase in rows:
+        series = [lanes[k][phase] for k in ("banda", "stock")]
+        after, before = (median(v) for v in series)
+        role = "mono" if name.startswith(".") else "text"
+        if cv.narrow:
+            cv.text(pad, y + 19, name, 13.5, role, 550)
+            delta(cv, right, y + 19, before, after, 13.5)
+            pair(cv, right - 120, y + 19, before, after, "ms", 13.5)
+        else:
+            delta(cv, pad + 54, y + 38, before, after, 14)
+            pair(cv, pad + 122, y + 38, before, after, "ms", 13.5)
+            cv.text(pad + 226, y + 38, name, 13.5, role, 550)
+        for j, (values, color) in enumerate(
+            zip(series, (fill(before, after), "rest"), strict=True)
+        ):
+            cy = y + first + j * 26
+            lane_label(cv, x0 + 8, cy + 4, not j)
             shown = [v for v in values if v not in beyond]
             for v, dy in zip(shown, swarm([v * scale for v in shown], 2.8, 9.5), strict=True):
-                cv.dot(x0 + v * scale, cy + dy, 2.8, fill, 0.9)
+                cv.dot(x0 + v * scale, cy + dy, 2.8, color, 0.9)
             mx = x0 + median(values) * scale
             cv.line(mx, cy - 11, mx, cy + 11, "ink", 1.5)
             far = [v for v in values if v in beyond]
             if far:
                 text = f"{len(far)} near {max(far):,.0f} ms ›"
                 cv.text(x1, cy + 4, text, 12, "value", cv.body, "ink3", "end")
+        tails = [data["tails"][k][phase] for k in ("stock", "banda")]
         cv.said.append(
             f"{name}: Bazel {before:.2f} ms, Banda {after:.2f} ms, 95th percentiles "
             f"{tails[0]:.1f} and {tails[1]:.1f} ms."
         )
-        y += 74
-    y += 30
+        y += pitch
+    y = bottom + 34
     return finish(
         cv,
-        footer(
-            cv,
-            y,
-            [
-                "Each cycle rebuilds unchanged, edits a BUILD file, then changes a loaded Starlark "
-                "module. The harness checks the output each time.",
-                "The vertical line is the median. A figure followed by › counts cycles beyond "
-                "the axis. Measured on a development machine.",
-            ],
-        ),
+        footer(cv, y, "Every cycle is a dot and the line is its median. › counts cycles beyond the axis."),
         f"Edit and rebuild cycles on TruffleCEL with Banda Preview {revision} and Bazel {BASE}",
     )
 
@@ -955,12 +1004,16 @@ def main(directory, *, revision, epoch, projects_from):
     loop = edit_samples(directory, revision, "darwin-arm64")
     earlier, file = projects_from
     upstream = project_samples(file, earlier, "linux-x86_64")
+    limited = capped_samples(directory / "heap-512/results.json", revision, "darwin-arm64")
     charts = {
         "overview": lambda theme: overview(theme, revision, hosts),
         "trials": lambda theme: trials(theme, revision, hosts),
-        "edits": lambda theme: edits(theme, revision, loop),
-        "projects": lambda theme: projects(theme, earlier, upstream),
     }
+    # The charts a README leads with are also drawn for a phone-width column.
+    for suffix, w in (("", W), ("-narrow", NARROW)):
+        charts["edits" + suffix] = lambda theme, w=w: edits(theme, revision, loop, w)
+        charts["projects" + suffix] = lambda theme, w=w: projects(theme, earlier, upstream, w)
+        charts["heap-512/heap-512" + suffix] = lambda theme, w=w: capped(theme, revision, limited, w)
     for slug, draw in charts.items():
         for theme in ("light", "dark"):
             svg = draw(theme)
