@@ -42,9 +42,18 @@ BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.9
 BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.9/bazel-%v-trufflestar-native-%o-%m
 ```
 
-<a id="mise"></a><a id="github-actions"></a><a id="offline-bundle"></a><a id="switch-back"></a>Your workspace, flags and `.bazelrc` stay as they are. Remove the link or the two keys to [switch back](docs/install.md#switch-back).
+<a id="mise"></a><a id="offline-bundle"></a><a id="switch-back"></a>Your workspace, flags and `.bazelrc` stay as they are. Remove the link or the two keys to [switch back](docs/install.md#switch-back).
 
-Banda also installs with [mise](docs/install.md#mise), [GitHub Actions](docs/install.md#github-actions), an [offline bundle](docs/install.md#offline-bundle) and [direct downloads](docs/install.md#direct-downloads). The [install guide](docs/install.md) covers requirements, installer options and manual verification.
+<a id="github-actions"></a>In GitHub Actions, the [setup action](docs/install.md#github-actions) installs the release you name, verifies it and caches it between runs.
+
+```yaml
+- uses: elide-dev/banda@v1
+  with:
+    version: 9.4.0-trufflestar.9
+- run: bazel build //...
+```
+
+Banda also installs with [mise](docs/install.md#mise), an [offline bundle](docs/install.md#offline-bundle) and [direct downloads](docs/install.md#direct-downloads). The [install guide](docs/install.md) covers requirements, installer options and manual verification.
 
 ## <a id="performance"></a><a id="benchmarks"></a>📊 Performance
 

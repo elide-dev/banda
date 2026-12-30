@@ -124,7 +124,7 @@ mise exec -- bazel --version
 
 ## GitHub Actions
 
-Save this as `.github/workflows/build.yml`. The [setup action](../action.yml) runs the same Rhun installer, checks the installer and the native executable against the signed release’s pinned checksums, and adds `bazel` to the job’s PATH. It leaves shell profiles alone.
+Save this as `.github/workflows/build.yml`. The [setup action](../action.yml) runs the same Rhun installer for the version you name, checks the installer and the native executable against that release’s pinned checksums, and adds `bazel` to the job’s PATH. It leaves shell profiles alone.
 
 ```yaml
 name: Build with Banda
@@ -137,13 +137,30 @@ jobs:
       contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: elide-dev/banda@71fa1a5f71c316b3de8bbb81034e3bc94f7f493b # v9.4.0-trufflestar.9
+      - uses: elide-dev/banda@v1
         id: banda
+        with:
+          version: 9.4.0-trufflestar.9
       - run: bazel --version
       - run: bazel build //...
 ```
 
-The action works [before or after checkout](../.github/workflows/action.yml). The signed Preview 9 tag pins the action and the downloads it verifies. Set `with: {libc: musl}` for static Linux x86-64. The step exposes `path`, `version` and `sha256`. Use `steps.banda.outputs.path` if another tool also changes PATH.
+| Input | Default | Effect |
+| --- | --- | --- |
+| `version` | `9.4.0-trufflestar.9` | Banda release to install, with or without the leading `v`. Previews 7, 8 and 9 are available. |
+| `libc` | `auto` | Set `musl` for the static build on Linux x86-64. |
+| `cache` | `true` | Set `false` to download on every run. |
+
+| Output | Value |
+| --- | --- |
+| `path` | Absolute path to `bazel`. Use it if another tool also changes PATH. |
+| `version` | Installed version without the leading `v`. |
+| `sha256` | SHA-256 of the installed executable. |
+| `cache-hit` | `true` when the installation came from the cache. |
+
+The action works [before or after checkout](../.github/workflows/action.yml). `v1` follows the newest action and its default version follows the newest preview, so set `version` to keep builds reproducible. For a fixed action, pin a commit such as `elide-dev/banda@71fa1a5f71c316b3de8bbb81034e3bc94f7f493b`, the signed Preview 9 tag.
+
+**Caching.** The first run on each runner OS and CPU saves the verified installation, about 90 MiB, in the [GitHub Actions cache](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching). The key combines the version, platform, libc and the pinned checksums. Later runs restore it and check the executable against the same pins before use. A cached copy that fails the check is discarded and installed again. The cache holds the installation alone. Bazel’s output base, repository cache and disk cache are yours to manage. Runs on other branches and pull requests reuse the entry saved on the default branch.
 
 Use a Linux x86-64, Linux ARM64 or Apple silicon runner on macOS 12 or later. On self-hosted runners, check the [requirements](#requirements) and provide Bash, Python 3, system curl and a `RUNNER_TEMP` directory that allows execution. If curl needs a proxy, set `HTTPS_PROXY`.
 

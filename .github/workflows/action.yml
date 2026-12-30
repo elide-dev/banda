@@ -18,14 +18,22 @@ on:
 permissions:
   contents: read
 
+# The smoke jobs clear and refill shared cache entries, so runs take turns.
+concurrency:
+  group: banda-setup-cache
+  cancel-in-progress: false
+
 jobs:
   published:
-    name: Use the published action before checkout
+    name: Use elide-dev/banda@v1 before checkout
+    needs: smoke
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - uses: elide-dev/banda@71fa1a5f71c316b3de8bbb81034e3bc94f7f493b # v9.4.0-trufflestar.9
+      - uses: elide-dev/banda@v1
         id: banda
+        with:
+          version: 9.4.0-trufflestar.9
       - name: Check the installed CLI in a fresh step
         env:
           BAZEL: ${{ steps.banda.outputs.path }}
@@ -77,6 +85,9 @@ jobs:
             libc: musl
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 12
+    permissions:
+      contents: read
+      actions: write # Delete this target's cache entry before the cold install.
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -85,7 +96,33 @@ jobs:
         run: |
           python3 -I -B .github/test_install.py
           python3 -B -m unittest discover -s tools
-      - name: Set up Banda
+      - name: Clear the cached installation
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: banda-9.4.0-trufflestar.9-${{ matrix.target }}-
+        run: |
+          gh cache list --key "$PREFIX" --limit 100 --json id,key --jq '.[] | select(.key | test("-[a-f0-9]{16}$")) | .id' |
+            while read -r id; do gh cache delete "$id"; done
+          test -z "$(gh cache list --key "$PREFIX" --json id --jq '.[].id')"
+      - name: Install without a cache entry
+        id: cold
+        uses: ./
+        with:
+          libc: ${{ matrix.libc }}
+      - name: Check the cold install and remove it
+        shell: bash
+        env:
+          BAZEL: ${{ steps.cold.outputs.path }}
+          HIT: ${{ steps.cold.outputs.cache-hit }}
+          COLD: ${{ github.event_name != 'pull_request' }}
+        run: |
+          if [ "$COLD" = true ]; then test "$HIT" = false; fi
+          test "$(bazel --version)" = "bazel 9.4.0-trufflestar.9"
+          prefix=$(dirname "$(dirname "$BAZEL")")
+          case "$prefix" in "$RUNNER_TEMP"/banda/*) rm -rf "$prefix" ;; *) exit 1 ;; esac
+          test ! -e "$BAZEL"
+      - name: Set up Banda from the cache
         id: banda
         uses: ./
         with:
@@ -96,9 +133,12 @@ jobs:
           BAZEL: ${{ steps.banda.outputs.path }}
           VERSION: ${{ steps.banda.outputs.version }}
           DIGEST: ${{ steps.banda.outputs.sha256 }}
+          HIT: ${{ steps.banda.outputs.cache-hit }}
           TARGET: ${{ matrix.target }}
         run: |
+          test "$HIT" = true
           test "$(command -v bazel)" = "$BAZEL"
+          test "$(find "$RUNNER_TEMP/banda" -type f -path '*/bin/*' | wc -l)" -eq 1
           test "$VERSION" = 9.4.0-trufflestar.9
           grep -Fx "$DIGEST  bazel-9.4.0-trufflestar-native-$TARGET" "releases/v$VERSION/SHA256SUMS"
           test "$(bazel --version)" = "bazel $VERSION"
@@ -115,3 +155,45 @@ jobs:
             --downloader_config="$fixture/offline" \
             --override_repository="bazel_tools=$fixture/tools" \
             --incompatible_autoload_externally= //:hello | grep -Fx '//:hello'
+
+  versions:
+    name: Install ${{ matrix.version }} without the cache
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [9.4.0-trufflestar.7, v9.4.0-trufflestar.8]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./
+        id: banda
+        with:
+          version: ${{ matrix.version }}
+          cache: false
+      - name: Check the selected release
+        env:
+          REQUESTED: ${{ matrix.version }}
+          VERSION: ${{ steps.banda.outputs.version }}
+          HIT: ${{ steps.banda.outputs.cache-hit }}
+        run: |
+          test "$VERSION" = "${REQUESTED#v}"
+          test "$HIT" = false
+          test "$(bazel --version)" = "bazel $VERSION"
+      - name: Reject a release without a pinned installer
+        id: unsupported
+        continue-on-error: true
+        uses: ./
+        with:
+          version: 9.4.0-trufflestar.6
+      - name: Check that the rejected release installed nothing
+        env:
+          OUTCOME: ${{ steps.unsupported.outcome }}
+          BAZEL: ${{ steps.unsupported.outputs.path }}
+          VERSION: ${{ steps.banda.outputs.version }}
+        run: |
+          test "$OUTCOME" = failure
+          test -z "$BAZEL"
+          test "$(bazel --version)" = "bazel $VERSION"

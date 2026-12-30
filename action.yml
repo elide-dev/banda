@@ -7,6 +7,9 @@ inputs:
   libc:
     description: Use auto for host selection or musl for static Linux x86-64.
     default: auto
+  cache:
+    description: Keep the verified installation in the GitHub Actions cache. Set false to download every time.
+    default: "true"
 outputs:
   path:
     description: Absolute path to the installed bazel executable.
@@ -17,12 +20,38 @@ outputs:
   sha256:
     description: SHA-256 of the installed bazel executable.
     value: ${{ steps.install.outputs.sha256 }}
+  cache-hit:
+    description: Whether the installation came from the cache and passed verification.
+    value: ${{ steps.install.outputs.cache-hit }}
 runs:
   using: composite
   steps:
+    - id: plan
+      shell: bash
+      env:
+        BANDA_VERSION: ${{ inputs.version }}
+        BANDA_LIBC: ${{ inputs.libc }}
+        BANDA_CACHE: ${{ inputs.cache }}
+      run: python3 -I -B "$GITHUB_ACTION_PATH/.github/install.py" plan
+    - id: restore
+      if: steps.plan.outputs.cache == 'true'
+      continue-on-error: true
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.plan.outputs.prefix }}
+        key: ${{ steps.plan.outputs.key }}
     - id: install
       shell: bash
       env:
         BANDA_VERSION: ${{ inputs.version }}
         BANDA_LIBC: ${{ inputs.libc }}
-      run: python3 -I "$GITHUB_ACTION_PATH/.github/install.py"
+        BANDA_CACHE: ${{ inputs.cache }}
+        BANDA_CACHE_HIT: ${{ steps.restore.outputs.cache-hit }}
+        BANDA_SCRIPT: ${{ steps.plan.outputs.script }}
+      run: python3 -I -B "$BANDA_SCRIPT" install
+    - if: steps.install.outputs.save == 'true'
+      continue-on-error: true
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.plan.outputs.prefix }}
+        key: ${{ steps.plan.outputs.key }}
