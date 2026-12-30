@@ -2,7 +2,15 @@
 
 [Full Linux report](linux-amd64-upstream.md) · [All 78 trials](linux-amd64-upstream.json) · [Run the suite](https://github.com/elide-dev/trufflestar/tree/b73ac5a57f804d6d5c27f7c338405d9e37628733/tools/upstream#run-locally)
 
-With the same compilers as stock Bazel 9.4.0, **Banda was faster on all ten targets** for first builds, source edits and unchanged builds by median paired speedup. Class or object bytes matched throughout.
+Banda finished first in **88 of 90 paired timings** with the same compilers as stock Bazel 9.4.0. Across the ten targets, all 2,873 class files and 61 object files matched byte for byte.
+
+| Phase | Faster with Banda | Range of per-target median speedups |
+| --- | ---: | ---: |
+| First build | 30 of 30 | 1.13–1.74× |
+| Source edit | 28 of 30 | 1.02–2.17× |
+| Unchanged | 30 of 30 | 2.76–6.39× |
+
+Each trial measures all three phases. We paired the 30 stock trials with the 30 Banda trials by target and round. For each target we took the median of its three stock-to-Banda time ratios. The last column spans those ten medians. The other 18 trials add Elide workers and appear separately below. [Reproduce the counts and tables](verify.py) with `python3 -B verify.py` in this directory.
 
 Peak server RSS rose on seven targets and hot RSS fell on all ten. Across target medians, peak RSS went from 524.6 to 710.2 MiB and hot RSS from 521.5 to 197.5 MiB.
 

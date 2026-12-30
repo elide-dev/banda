@@ -1,28 +1,50 @@
 # ![Banda · Bazel, compiled ahead of time](docs/banda.svg)
 
-[**Try with Bazelisk**](#bazelisk) · [Install](#install-preview-9) · [Performance](#performance) · [Why it is fast](#why-banda-is-fast) · [It’s just Bazel](#just-bazel) · [Samples](#samples) · [Developer tools](#developer-tools) · [Build from source](#build-from-source) · [Releases](https://github.com/elide-dev/banda/releases)
+**Banda is a native build of Bazel 9.4.0.** GraalVM Native Image compiles the Java server ahead of time. [TruffleStar](https://github.com/elide-dev/trufflestar) JIT-compiles hot Starlark functions. You keep [Bazel’s own Skyframe, action executor and remote execution client](#just-bazel). The server starts without a JVM.
 
-**Banda is a native build of Bazel 9.4.0.** The server runs without a JVM. Inside that native executable, [TruffleStar](https://github.com/elide-dev/trufflestar) JIT-compiles hot Starlark functions. Bazel’s own Skyframe tracks dependencies and its execution engine runs your actions, locally or remotely.
+[Preview 9](#install-preview-9) runs on Apple silicon and Linux. Unusual rules and repository fetches can still need [additional Native Image metadata](#status).
 
-[Try it once with Bazelisk](#bazelisk) without changing your project files. See [how the server works](#just-bazel), [compare ten library builds](benchmarks/preview-9/ci) or [take one file offline](#offline-bundle) for Apple silicon and glibc Linux.
+## Quick start
 
-**Banda is open source and supported by the [Elide](https://elide.dev) team.** [Source](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.9/integration/native) · [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT) for original work · [Third-party notices](THIRD_PARTY.md) · [Contribute](CONTRIBUTING.md)
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-9/overview-dark.svg">
-  <img src="benchmarks/preview-9/overview-light.svg" width="960" alt="Small C++ build with Banda Preview 9 and stock Bazel 9.4.0. Hot RSS was 162 MiB against 387 MiB on an Apple M5 Max and 155 MiB against 357 MiB on Linux x86-64. First builds took 4,490 against 5,721 ms and 520 against 2,311 ms.">
-</picture>
-
-These are medians of eight trials on an Apple M5 Max and nine on a dedicated Threadripper PRO 9965WX. **Hot RSS** is the server’s resident memory after an explicit garbage collection. See [every trial](#startup-and-first-build), the [edit loop](#unchanged-builds-and-edits) and [ten upstream targets](#server-memory).
-
-Install it on macOS with Apple silicon or on Linux.
+**Install with [Rhun](#rhun)** to get `~/.local/bin/bazel`, or [try once with Bazelisk](#bazelisk). The [script](install.sh) verifies the installer and can update your shell profile.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/elide-dev/banda/main/install.sh | bash
-bazel --version   # bazel 9.4.0-trufflestar.9
+~/.local/bin/bazel --version
 ```
 
-The script downloads the signed installer, checks it and links `~/.local/bin/bazel`. See [Install](#install-preview-9) for Bazelisk, mise, CI and what the script does.
+Expect `bazel 9.4.0-trufflestar.9`. Your build actions can still require a JDK.
+
+<a id="bazelisk"></a>
+
+**Or try once with [Bazelisk](https://github.com/bazelbuild/bazelisk)** in a trusted Bazel 9.4.0 workspace. Use `bazel` if that’s your launcher and replace `//:all` with a package such as `//app:all` if needed. On Linux this selects glibc.
+
+```sh
+USE_BAZEL_VERSION=9.4.0 \
+BAZELISK_HOME="$HOME/.cache/bazelisk-banda/trufflestar.9" \
+BAZELISK_FORMAT_URL="https://github.com/elide-dev/banda/releases/download/\
+v%v-trufflestar.9/bazel-%v-trufflestar-native-%o-%m" \
+bazelisk --batch --output_user_root="$HOME/.cache/banda-try" query //:all
+```
+
+The query lists targets using a separate output directory. It leaves your usual server running and your Bazelisk configuration untouched. Replace `query //:all` with `build //app:target` to build a target. For repeated builds, [pin Banda](#pin-banda-with-bazelisk) and drop `--batch` to keep the server warm. [Switch back](#switch-back) at any time.
+
+[Install options](#install-preview-9) · [Performance](#performance) · [How it works](#why-banda-is-fast) · [Compatibility](#just-bazel) · [Disable individual optimizations](#toolchain) · [Developer tools](#developer-tools) · [Offline Cosmo installer](#offline-bundle) · [Build from source](#build-from-source) · [Releases](https://github.com/elide-dev/banda/releases)
+
+### What changes on a real build?
+
+We built [ten upstream targets](#ten-upstream-targets) locally on Linux x86-64. Banda finished first in **[88 of 90 paired timings](benchmarks/preview-9/ci)** against stock Bazel 9.4.0. With the same compilers, all 2,873 class files and 61 object files matched byte for byte.
+
+[Hot RSS](#server-memory) fell on all ten targets. Uncapped peak RSS rose on seven. Across the ten target medians, hot RSS went from 521.5 to **197.5 MiB** and peak RSS from 524.6 to **710.2 MiB**. We measure hot RSS after a verified garbage collection and 12 idle seconds. Both figures cover the server alone.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-9/edits-dark.svg">
+  <img src="benchmarks/preview-9/edits-light.svg" width="960" alt="Thirty edit and rebuild cycles on TruffleCEL. The median rebuild after a BUILD file edit took 19.5 ms with Banda and 45.5 ms with stock Bazel.">
+</picture>
+
+On an Apple M5 Max, we [edited a BUILD file and a loaded `.bzl` file](#unchanged-builds-and-edits) in a small TruffleCEL probe. Across 30 cycles, even Banda’s slowest rebuild after an edit (23.82 ms) finished before stock Bazel’s fastest unchanged build (37.57 ms). We kept this probe out of profile-guided optimization (PGO) training. [All samples](benchmarks/preview-9/fixtures.md#local-macos-comparison)
+
+**Banda is open source and supported by the [Elide](https://elide.dev) team.** [Source](https://github.com/elide-dev/trufflestar/tree/v9.4.0-trufflestar.9/integration/native) · [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT) for original work · [Third-party notices](THIRD_PARTY.md) · [Contribute](CONTRIBUTING.md)
 
 <a id="install-preview-7"></a>
 <a id="install-preview-8"></a>
@@ -44,8 +66,8 @@ Check the [full CPU requirements](https://github.com/elide-dev/trufflestar/blob/
 
 | You want | Use | What changes |
 | --- | --- | --- |
-| A `bazel` on your PATH in one command | [The install script](#rhun) | A link at `~/.local/bin/bazel` |
-| The same Banda for everyone on a project | [Bazelisk](#bazelisk) | Two keys in `.bazeliskrc` |
+| A `bazel` on your PATH in one command | [Rhun](#quick-start) | A link at `~/.local/bin/bazel` |
+| The same Banda for everyone on a project | [Bazelisk](#pin-banda-with-bazelisk) | Two keys in `.bazeliskrc` |
 | A managed tool version | [mise](#mise) | One entry in `mise.toml` |
 | Continuous integration | [GitHub Actions](#github-actions) | One step before your first Bazel command |
 | An offline installer for three hosts | [Cosmo](#offline-bundle) | One file carrying three native executables |
@@ -55,13 +77,9 @@ Check the [full CPU requirements](https://github.com/elide-dev/trufflestar/blob/
 
 ### Install script
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/elide-dev/banda/main/install.sh | bash
-```
+[Install with Rhun](#quick-start) and start a new shell if the installer updated your profile. Check `command -v bazel` to see which launcher your shell will use.
 
-That is the whole installation. Open a new shell if it updated your profile, then run `bazel --version`.
-
-The [script](install.sh) is short enough to read. It downloads the [signed Rhun installer](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.9) for Preview 9, a 5.7 MiB executable, and checks its pinned SHA-256. The installer verifies its own OpenPGP signature, selects the native release for your CPU, OS and Linux libc, downloads one archive and checks that too. It installs under `~/.local/share/banda` for your account, links `~/.local/bin/bazel` and can add that directory to your shell profile. It refuses to overwrite another launcher. Your next `bazel` command runs the native binary directly.
+The [script](install.sh) downloads the [signed Rhun installer](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.9) for Preview 9, a 5.7 MiB executable, and checks its pinned SHA-256. The installer verifies its own OpenPGP signature, selects the native release for your CPU, OS and Linux libc, downloads one archive and checks that too. It installs under `~/.local/share/banda` for your account, links `~/.local/bin/bazel` and can add that directory to your shell profile. It refuses to overwrite another launcher. Your next `bazel` command runs the native binary directly.
 
 Pass installer options after `bash -s --`.
 
@@ -106,17 +124,7 @@ Piping a script to a shell trusts the server it came from. To avoid that, pin th
 
 </details>
 
-### Bazelisk
-
-Try it once without changing any project files. Use `bazel` in the last line if that’s the name of your [Bazelisk](https://github.com/bazelbuild/bazelisk) executable.
-
-```sh
-USE_BAZEL_VERSION=9.4.0 \
-BAZELISK_HOME="$HOME/.cache/bazelisk-banda/trufflestar.9" \
-BAZELISK_FORMAT_URL='https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.9/bazel-%v-trufflestar-native-%o-%m' \
-bazelisk --version
-# bazel 9.4.0-trufflestar.9
-```
+### Pin Banda with Bazelisk
 
 To use Banda for the project, keep `.bazelversion` at `9.4.0` and add these two keys to `.bazeliskrc` at the workspace root. Replace older values and remove any conflicting `BAZELISK_BASE_URL`. Each preview gets a separate cache so Bazelisk can distinguish binaries for the same Bazel version.
 
@@ -260,7 +268,8 @@ Nothing in your workspace is converted, so switching back is a configuration cha
 
 | Installed with | To return to stock Bazel |
 | --- | --- |
-| Bazelisk | Remove the two Banda keys from `.bazeliskrc`. Delete `~/.cache/bazelisk-banda` to reclaim the downloads. |
+| Bazelisk, one command | Run your usual command. The example exits after the query. Its output lives in `~/.cache/banda-try`. |
+| Bazelisk, pinned | Remove the two Banda keys from `.bazeliskrc`. Delete `~/.cache/bazelisk-banda` to reclaim the downloads. |
 | mise | Remove the Banda entry from `mise.toml` and select stock Bazel. |
 | Install script | Delete the `~/.local/bin/bazel` link and `~/.local/share/banda`, or the `--prefix` directory you chose. |
 | Direct download | Delete the versioned directory under `~/.local/share/banda`. |
@@ -275,7 +284,17 @@ We compare Banda with stock Bazel 9.4.0 on the same host and inputs. The compile
 
 ### Startup and first build
 
-A first build starts a new server on an empty output base, loads and analyzes the workspace, then compiles and links a small C++ program. Downloads and installation are primed beforehand.
+A first build starts a new server on an empty output base, loads and analyzes the workspace, then compiles and links a small C++ program. Downloads and installation are primed beforehand. We also use this sample for PGO training.
+
+<details>
+<summary>Compare first builds, unchanged builds and memory on macOS and Linux</summary>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-9/overview-dark.svg">
+  <img src="benchmarks/preview-9/overview-light.svg" width="960" alt="Small C++ build with Banda Preview 9 and stock Bazel 9.4.0. Hot RSS was 162 MiB against 387 MiB on an Apple M5 Max and 155 MiB against 357 MiB on Linux x86-64. First builds took 4,490 against 5,721 ms and 520 against 2,311 ms.">
+</picture>
+
+</details>
 
 | Host | Binary | Stock | Banda | Speedup | Server instructions |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -308,11 +327,6 @@ This is the loop you sit in all day. The server is running and you build again, 
 The two edit rows re-evaluate Starlark on every cycle. The [TruffleCEL probe](benchmarks/preview-9/fixtures.md) ran 30 cycles per configuration on one server. Its 95th percentile for a BUILD edit was 23.3 ms with Banda and 62.6 ms with stock. An unchanged C++ build retired 299 million instructions with Banda and 2,367 million with stock.
 
 Stock Bazel’s unchanged build on Linux spread widely in the Preview 9 runs, from 78 to 480 ms, while Banda’s stayed between 12.5 and 24.6 ms. The Preview 8 runs on the same host had stock at [82 ms and Banda at 14.2 ms](benchmarks/preview-8/linux-amd64-glibc-build.md). The chart above shows each trial.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="benchmarks/preview-9/edits-dark.svg">
-  <img src="benchmarks/preview-9/edits-light.svg" width="960" alt="Thirty edit and rebuild cycles on TruffleCEL. The median rebuild after a BUILD file edit took 19.5 ms with Banda and 45.5 ms with stock Bazel.">
-</picture>
 
 ### Server memory
 

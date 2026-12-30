@@ -53,6 +53,35 @@ def read_trials():
     return rows
 
 
+def paired_results(samples):
+    projects = JVM | NATIVE
+    rounds = (1, 2, 3)
+    # Count each target's output once, even though we check every round.
+    classes = sum(samples[p, "stock", 1]["output"]["classes"] for p in JVM)
+    objects = sum(samples[p, "stock", 1]["output"]["objects"] for p in NATIVE)
+    pairs = len(projects) * len(rounds)
+    total = 0
+    phases = {"cold": "First build", "warm": "Source edit", "hot": "Unchanged"}
+    for phase, label in phases.items():
+        wins = 0
+        medians = []
+        for project in projects:
+            ratios = []
+            for r in rounds:
+                stock = samples[project, "stock", r]["phases"][phase]["elapsed_ns"]
+                banda = samples[project, "banda", r]["phases"][phase]["elapsed_ns"]
+                wins += banda < stock
+                ratios.append(stock / banda)
+            medians.append(median(ratios))
+        total += wins
+        yield f"| {label} | {wins} of {pairs} | {min(medians):.2f}–{max(medians):.2f}× |"
+    yield (
+        f"Banda finished first in **{total} of {pairs * len(phases)} paired timings** "
+        f"with the same compilers as stock Bazel 9.4.0. Across the ten targets, "
+        f"all {classes:,} class files and {objects} object files matched byte for byte."
+    )
+
+
 def table_rows(samples):
     def by_target(project, lane, metric):
         return median(metric(samples[project, lane, r]) for r in (1, 2, 3))
@@ -75,8 +104,9 @@ def table_rows(samples):
 
 
 if __name__ == "__main__":
-    readme = (HERE / "README.md").read_text()
-    for row in table_rows(read_trials()):
-        print(row)
-        if row not in readme.splitlines():
-            raise SystemExit("README.md does not match the recorded medians")
+    readme = (HERE / "README.md").read_text().splitlines()
+    samples = read_trials()
+    for line in (*paired_results(samples), *table_rows(samples)):
+        print(line)
+        if line not in readme:
+            raise SystemExit("README.md does not match the recorded results")
