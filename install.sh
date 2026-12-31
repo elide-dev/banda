@@ -15,8 +15,8 @@
 #   --prefix DIR           install under DIR instead of the default
 set -eu
 
-TAG=v9.4.0-trufflestar.10
-SHA256=9308bdfe66a509a00ba4f7a3466a089185df69f222bd578fd8e15287017601b9
+TAG=v9.4.0-trufflestar.11
+SHA256=f4150dcbfb02072c4f125cabc667ab45317e9d4c5b3c89ed76823eed5c8aa2d5
 URL=https://github.com/elide-dev/banda/releases/download/$TAG/banda-install.exe
 
 # Everything runs from main so a truncated download cannot execute half a script.

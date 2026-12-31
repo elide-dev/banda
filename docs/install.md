@@ -2,13 +2,13 @@
 
 [Requirements](#requirements) · [Install script](#rhun) · [Bazelisk](#pin-banda-with-bazelisk) · [mise](#mise) · [GitHub Actions](#github-actions) · [Offline bundle](#offline-bundle) · [Direct downloads](#direct-downloads) · [Switch back](#switch-back)
 
-<a id="install-preview-10"></a>
+<a id="install-preview-11"></a>
 
 ## Requirements
 
-This experimental release tracks **Bazel 9.4.0**. The [previous preview](https://github.com/elide-dev/banda/tree/v9.4.0-trufflestar.9#install-preview-9) remains available.
+This experimental release tracks **Bazel 9.4.0**. The [previous preview](https://github.com/elide-dev/banda/tree/v9.4.0-trufflestar.10#install-preview-10) remains available.
 
-| Requirement | Preview 10 |
+| Requirement | Preview 11 |
 | --- | --- |
 | macOS | Apple silicon, macOS 12 or later. Tested on macOS 26. |
 | Linux x86-64 | Haswell-class CPU or newer. glibc 2.17 or later, or the static musl build. |
@@ -17,7 +17,7 @@ This experimental release tracks **Bazel 9.4.0**. The [previous preview](https:/
 | Java | None for the server. Your build actions can still need a JDK, compiler or SDK. |
 | Download | One executable of 85 to 91 MiB. Bazel unpacks it once per installation. |
 
-Check the [full CPU requirements](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.10/integration/native/platforms/README.md#cpu-targets) for older hosts.
+Check the [full CPU requirements](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.11/integration/native/platforms/README.md#cpu-targets) for older hosts.
 
 <a id="rhun"></a>
 
@@ -30,7 +30,7 @@ curl -fsSL https://raw.githubusercontent.com/elide-dev/banda/main/install.sh | b
 
 Start a new shell if the installer updated your profile. Check `command -v bazel` to see which launcher your shell will use.
 
-The [script](../install.sh) downloads the [signed Rhun installer](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.10) for Preview 10, a 5.7 MiB executable, and checks its pinned SHA-256. The installer verifies its own OpenPGP signature, selects the native release for your CPU, OS and Linux libc, downloads one archive and checks that too. It installs under `~/.local/share/banda` for your account, links `~/.local/bin/bazel` and can add that directory to your shell profile. It refuses to overwrite another launcher. Your next `bazel` command runs the native binary directly.
+The [script](../install.sh) downloads the [signed Rhun installer](https://github.com/elide-dev/banda/releases/tag/v9.4.0-trufflestar.11) for Preview 11, a 5.7 MiB executable, and checks its pinned SHA-256. The installer verifies its own OpenPGP signature, selects the native release for your CPU, OS and Linux libc, downloads one archive and checks that too. It installs under `~/.local/share/banda` for your account, links `~/.local/bin/bazel` and can add that directory to your shell profile. It refuses to overwrite another launcher. Your next `bazel` command runs the native binary directly.
 
 Pass installer options after `bash -s --`.
 
@@ -60,8 +60,8 @@ Piping a script to a shell trusts the server it came from. To avoid that, pin th
   trap 'rm -f "$work/banda-install.exe"; rmdir "$work"' EXIT
   cd "$work"
   curl -fLsS --retry 3 -o banda-install.exe \
-    https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.10/banda-install.exe
-  sha=9308bdfe66a509a00ba4f7a3466a089185df69f222bd578fd8e15287017601b9
+    https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/banda-install.exe
+  sha=f4150dcbfb02072c4f125cabc667ab45317e9d4c5b3c89ed76823eed5c8aa2d5
   if command -v sha256sum >/dev/null; then
     echo "$sha  banda-install.exe" | sha256sum -c -
   else
@@ -82,21 +82,21 @@ Piping a script to a shell trusts the server it came from. To avoid that, pin th
 With `9.4.0` in `.bazelversion`, add these two lines to `.bazeliskrc` at the workspace root. Replace older values and remove any conflicting `BAZELISK_BASE_URL`. Each preview gets a separate cache so Bazelisk can distinguish binaries for the same Bazel version.
 
 ```ini
-BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.10
-BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.10/bazel-%v-trufflestar-native-%o-%m
+BAZELISK_HOME=~/.cache/bazelisk-banda/trufflestar.11
+BAZELISK_FORMAT_URL=https://github.com/elide-dev/banda/releases/download/v%v-trufflestar.11/bazel-%v-trufflestar-native-%o-%m
 ```
 
 Run `bazelisk --version` from the workspace, or `bazel --version` if Bazelisk is installed as `bazel`. The template selects glibc on Linux. For static Linux x86-64, append `-musl` to both values.
 
 ## Offline bundle
 
-[Download `banda.com`](https://github.com/elide-dev/banda/releases/download/cosmo-v9.4.0-trufflestar.10/banda.com) (227 MiB) for Apple silicon and glibc Linux on x86-64 and ARM64. This experimental Cosmopolitan installer carries three complete native executables. Copy the same file to each host. In a directory with no existing file named `banda`, verify the download and install the matching executable once.
+[Download `banda.com`](https://github.com/elide-dev/banda/releases/download/cosmo-v9.4.0-trufflestar.11/banda.com) (227 MiB) for Apple silicon and glibc Linux on x86-64 and ARM64. This experimental Cosmopolitan installer carries three complete native executables. Copy the same file to each host. In a directory with no existing file named `banda`, verify the download and install the matching executable once.
 
 ```sh
 (
   set -eu
   chmod u+rx ./banda.com
-  echo 'b01a28f7b0113ca0f54a4844c94bb3b447d996a2f429cc8014436dd0a0a2a216  banda.com' | shasum -a 256 -c -
+  echo 'e5547a27e0352702f24d64c9220bda0699db1dc59499ee5086d03b9c419512cc  banda.com' | shasum -a 256 -c -
   /bin/sh ./banda.com --banda-install "$PWD/banda"
   ./banda --version
 )
@@ -108,7 +108,7 @@ macOS. For a file you own, `chmod u+rx ./banda.com` restores read and
 execute access. Adding execute permission alone leaves an unreadable file
 unreadable.
 
-Installation works offline. Builds still need their usual toolchains and dependencies. The [Cosmo release](https://github.com/elide-dev/banda/releases/tag/cosmo-v9.4.0-trufflestar.10) includes checksums and notices. See the [launcher and timings](https://github.com/elide-dev/trufflestar/tree/main/tools/banda/cosmo) for how the same file runs on all three hosts.
+Installation works offline. Builds still need their usual toolchains and dependencies. The [Cosmo release](https://github.com/elide-dev/banda/releases/tag/cosmo-v9.4.0-trufflestar.11) includes checksums and notices. See the [launcher and timings](https://github.com/elide-dev/trufflestar/tree/main/tools/banda/cosmo) for how the same file runs on all three hosts.
 
 ## mise
 
@@ -116,7 +116,7 @@ Add this entry to `mise.toml`. If you already use the GitHub entry, update its v
 
 ```toml
 [tools."github:elide-dev/banda"]
-version = "v9.4.0-trufflestar.10"
+version = "v9.4.0-trufflestar.11"
 asset_pattern = 'bazel-9.4.0-trufflestar-native-{{ os(macos="darwin") }}-{{ arch(x64="x86_64") }}'
 bin = "bazel"
 ```
@@ -146,14 +146,14 @@ jobs:
       - uses: elide-dev/banda@v1
         id: banda
         with:
-          version: 9.4.0-trufflestar.10
+          version: 9.4.0-trufflestar.11
       - run: bazel --version
       - run: bazel build //...
 ```
 
 | Input | Default | Effect |
 | --- | --- | --- |
-| `version` | `9.4.0-trufflestar.10` | Banda release to install, with or without the leading `v`. Previews 7, 8, 9 and 10 are available. |
+| `version` | `9.4.0-trufflestar.11` | Banda release to install, with or without the leading `v`. Previews 7, 8, 9, 10 and 11 are available. |
 | `libc` | `auto` | Set `musl` for the static build on Linux x86-64. |
 | `cache` | `true` | Set `false` to download on every run. |
 
@@ -164,7 +164,7 @@ jobs:
 | `sha256` | SHA-256 of the installed executable. |
 | `cache-hit` | `true` when the installation came from the cache. |
 
-The action works [before or after checkout](../.github/workflows/action.yml). `v1` follows the newest action and its default version follows the newest preview, so set `version` to keep builds reproducible. For a fixed action, pin a commit such as `elide-dev/banda@71fa1a5f71c316b3de8bbb81034e3bc94f7f493b`, the signed Preview 9 tag.
+The action works [before or after checkout](../.github/workflows/action.yml). `v1` follows the newest action and its default version follows the newest preview, so set `version` to keep builds reproducible. For a fixed action, pin a commit such as `elide-dev/banda@d496349ffd237c1342e1f093e51076784ef6f82d`, the signed Preview 10 tag.
 
 **Caching.** The first run on each runner OS and CPU saves the verified installation, about 90 MiB, in the [GitHub Actions cache](https://docs.github.com/en/actions/reference/workflows-and-actions/dependency-caching). The key combines the version, platform, libc and the pinned checksums. Later runs restore it and check the executable against the same pins before use. A cached copy that fails the check is discarded and installed again. The cache holds the installation alone. Bazel’s output base, repository cache and disk cache are yours to manage. Runs on other branches and pull requests reuse the entry saved on the default branch. GitHub unpacks a cache entry before the action can check it, so set `cache: false` in release and other privileged workflows.
 
@@ -174,9 +174,9 @@ Use a Linux x86-64, Linux ARM64 or Apple silicon runner on macOS 12 or later. On
 
 | Platform | Download |
 | --- | --- |
-| macOS on Apple silicon, tested on macOS 26 | [ARM64](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.10/bazel-9.4.0-trufflestar-native-darwin-arm64) |
-| Linux on ARM64 | [glibc](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.10/bazel-9.4.0-trufflestar-native-linux-arm64) |
-| Linux on x86-64, Haswell target | [glibc](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.10/bazel-9.4.0-trufflestar-native-linux-x86_64) · [static musl](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.10/bazel-9.4.0-trufflestar-native-linux-x86_64-musl) |
+| macOS on Apple silicon, tested on macOS 26 | [ARM64](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/bazel-9.4.0-trufflestar-native-darwin-arm64) |
+| Linux on ARM64 | [glibc](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/bazel-9.4.0-trufflestar-native-linux-arm64) |
+| Linux on x86-64, Haswell target | [glibc](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/bazel-9.4.0-trufflestar-native-linux-x86_64) · [static musl](https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/bazel-9.4.0-trufflestar-native-linux-x86_64-musl) |
 
 <details>
 <summary><strong>Download, verify and install alongside an existing Bazel</strong></summary>
@@ -186,14 +186,14 @@ This installs the matching binary under the name `banda` in a versioned director
 ```sh
 (
   set -eu
-  tag=v9.4.0-trufflestar.10
+  tag=v9.4.0-trufflestar.11
   case "$(uname -s)-$(uname -m)" in
     Darwin-arm64) platform=darwin-arm64 ;;
     Linux-aarch64|Linux-arm64) platform=linux-arm64 ;;
     Linux-x86_64)
       platform=linux-x86_64
       if [ "${BANDA_LIBC:-glibc}" = musl ]; then platform=linux-x86_64-musl; fi ;;
-    *) echo "No Preview 10 download for this host" >&2; exit 1 ;;
+    *) echo "No Preview 11 download for this host" >&2; exit 1 ;;
   esac
   asset=bazel-9.4.0-trufflestar-native-$platform
   url=https://github.com/elide-dev/banda/releases/download/$tag
@@ -207,7 +207,7 @@ This installs the matching binary under the name `banda` in a versioned director
     else shasum -a 256 -c -
     fi
   }
-  echo 'f544d26702380a4a85f91e36841b64c0ed211d8bbe720509609d7053d927b4e3  SHA256SUMS' | check
+  echo '7f7f1f70f57eae314e1eddb34b02f95c5aa82397f6a1da59e5ecc3197ecf9707  SHA256SUMS' | check
   curl -fsSL "$url/$asset" -o "$asset"
   awk -v file="$asset" '$2 == file' SHA256SUMS | check
   mkdir -p "$dest"
@@ -217,18 +217,18 @@ This installs the matching binary under the name `banda` in a versioned director
 )
 ```
 
-The [checked-in checksums](../releases/v9.4.0-trufflestar.10/SHA256SUMS) cover the entire download. You can also [verify the Git tag](../releases/README.md#verify-the-signed-tag). On macOS, the client and server are ad hoc signed individually. The combined executable includes an appended archive and fails strict `codesign` verification. This preview is unnotarized.
+The [checked-in checksums](../releases/v9.4.0-trufflestar.11/SHA256SUMS) cover the entire download. You can also [verify the Git tag](../releases/README.md#verify-the-signed-tag). On macOS, the client and server are ad hoc signed individually. The combined executable includes an appended archive and fails strict `codesign` verification. This preview is unnotarized.
 
 </details>
 
-**Other Bazel versions.** For [Bazel 9.3.3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5), use Preview 5. In the Bazelisk or mise examples replace `9.4.0` with `9.3.3` and `trufflestar.10` with `trufflestar.5`. The [Bazel 7, 8 and 10 RC builds](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md#bazel-version-qualification) are experimental qualification targets.
+**Other Bazel versions.** For [Bazel 9.3.3](https://github.com/elide-dev/banda/releases/tag/v9.3.3-trufflestar.5), use Preview 5. In the Bazelisk or mise examples replace `9.4.0` with `9.3.3` and `trufflestar.11` with `trufflestar.5`. The [Bazel 7, 8 and 10 RC builds](https://github.com/elide-dev/trufflestar/blob/main/integration/native/platforms/README.md#bazel-version-qualification) are experimental qualification targets.
 
 ## Check your installation
 
 Banda supports the name **`bazel`** everywhere, including symlinks, shims, VS Code, MCP and Tern. Substitute `banda` for a side-by-side installation, or `mise exec -- bazel` for mise. From a trusted workspace, try a small package first.
 
 ```sh
-bazel --version                 # bazel 9.4.0-trufflestar.10
+bazel --version                 # bazel 9.4.0-trufflestar.11
 bazel query //...               # find a target
 bazel build //examples:hello    # substitute a target from the query
 bazel build //examples:hello    # reuse the running server
@@ -236,7 +236,9 @@ bazel build //examples:hello    # reuse the running server
 
 If you see stock Bazel, check `command -v bazel`, the workspace pin and the Bazelisk cache directory. Add `--host_jvm_args=-Dtrufflestar.trace=true` before the command to print each Starlark function TruffleStar runs. Changing startup options restarts the server.
 
-Keep shared startup settings such as `startup --host_jvm_args=-Xmx4g` in `.bazelrc`. Banda warns about HotSpot-only options such as collector selection and continues. See [sharing startup options with JVM Bazel](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.10/integration/native/README.md#sharing-startup-options-with-jvm-bazel).
+Preview 11 uses compact Shenandoah heuristics and a 512 MiB heap for batch commands and persistent servers. For a larger workspace, try `bazel --host_jvm_args=-Xmx2g build //...`. To switch heuristics, pass `--host_jvm_args=-XX:ShenandoahGCHeuristics=adaptive` before the command.
+
+Keep shared startup settings such as `startup --host_jvm_args=-Xmx4g` in `.bazelrc`. Banda warns about HotSpot-only options such as collector selection and continues. See [sharing startup options with JVM Bazel](https://github.com/elide-dev/trufflestar/blob/v9.4.0-trufflestar.11/integration/native/README.md#sharing-startup-options-with-jvm-bazel).
 
 ## Switch back
 

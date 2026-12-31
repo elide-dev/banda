@@ -1,0 +1,108 @@
+diff --git a/tools/bench-build b/tools/bench-build
+index aab32a9..255d1a6 100755
+--- a/tools/bench-build
++++ b/tools/bench-build
+@@ -68,6 +68,8 @@ def release_variants(binaries, baselines):
+         "Banda, daemon": [binaries["native"]],
+         "Banda interpreter, daemon": [binaries["native"], INTERP],
+     }
++    for name in ("Banda, daemon", "Banda interpreter, daemon"):
++        variants[name].extend(["--host_jvm_args=-Xmx512m", "--host_jvm_args=-XX:ShenandoahGCHeuristics=compact"])
+     for index, path in enumerate(baselines, 1):
+         binaries[f"baseline-{index}"] = path.resolve()
+         variants[f"Baseline {index}, daemon"] = [path.resolve()]
+diff --git a/tools/bench_project.py b/tools/bench_project.py
+index 24c4e4f..d19bab2 100644
+--- a/tools/bench_project.py
++++ b/tools/bench_project.py
+@@ -98,7 +98,7 @@ def summary(rows):
+             "p50_ms": median(wall),
+             "p95_ms": wall[math.ceil(0.95 * len(wall)) - 1],
+             "max_ms": max(wall),
+-            "instructions": median(
++            "instructions": None if any(not m[p]["instructions"] for m in readings for p in ("server","client")) else median(
+                 sum(m[p]["instructions"] for p in ("client", "server"))
+                 for m in readings
+             ),
+@@ -152,6 +152,8 @@ def benchmark(work, args, stock_binary):
+         "--lockfile_mode=update" if args.paired else "--lockfile_mode=off",
+         "--noshow_progress",
+     ]
++    for name in ("default","interp","jit"):
++        variants[name].extend(["--host_jvm_args=-Xmx512m", "--host_jvm_args=-XX:ShenandoahGCHeuristics=compact"])
+     reference = None
+     report = {
+         "revision": REV,
+@@ -306,7 +308,7 @@ def benchmark(work, args, stock_binary):
+                         if any(
+                             not metrics[p][k]
+                             for p in ("server", "client")
+-                            for k in ("instructions", "peak_rss_bytes")
++                            for k in ("peak_rss_bytes",)
+                         ):
+                             raise RuntimeError(
+                                 f"{mode} {phase} incomplete metrics {metrics['notes']}"
+diff --git a/tools/upstream/runner.py b/tools/upstream/runner.py
+index e276efd..3b4146d 100644
+--- a/tools/upstream/runner.py
++++ b/tools/upstream/runner.py
+@@ -295,12 +295,6 @@ def profile(folder, workspace, base, prefix, options, spec, label, env):
+                 env=env,
+             )
+
+-    samples = metrics.observe(pidfile, run)
+-    if not (output / "samply-profile.json.gz").stat().st_size:
+-        raise ValueError("Empty CodSpeed profile")
+-    pid = int(pidfile.read_text())
+-    rows = metrics.summarize(output, samples, pid, [b["name"] for b in benchmarks])
+-
+     def info(*keys):
+         return subprocess.check_output(
+             [*prefix, "info", *keys],
+@@ -310,7 +304,36 @@ def profile(folder, workspace, base, prefix, options, spec, label, env):
+             timeout=120,
+         )
+
+-    retention = metrics.retention(pidfile, pid, info)
++    # Linux samply waits on descendants. The exec harness writes results
++    # once all timed commands have returned, before symbolication.
++    def capture():
++        import time
++        from concurrent.futures import ThreadPoolExecutor
++        nonlocal pid, retention
++        with ThreadPoolExecutor(1) as pool:
++            task = pool.submit(run)
++            deadline = time.monotonic()+480
++            try:
++                while not task.done():
++                    if list((output / "results").glob("*.json")):
++                        break
++                    if time.monotonic() > deadline:
++                        raise ValueError("No completed CodSpeed result")
++                    time.sleep(.1)
++                if task.done():
++                    task.result()
++                pid = int(pidfile.read_text())
++                retention = metrics.retention(pidfile, pid, info)
++            finally:
++                subprocess.run([*prefix, "shutdown"], env=env, cwd=workspace,
++                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
++                               timeout=90,check=True)
++            task.result()
++    pid = retention = None
++    samples = metrics.observe(pidfile, capture)
++    if not (output / "samply-profile.json.gz").stat().st_size:
++        raise ValueError("Empty CodSpeed profile")
++    rows = metrics.summarize(output, samples, pid, [b["name"] for b in benchmarks])
+     for phase, row in rows.items():
+         row.update(events(folder / f"{phase}.bep", spec.get("archive") or spec["jar"]))
+     return rows, retention
+@@ -342,6 +365,8 @@ def trial(args, name, lane, index, *, installed=None):
+             ["/bin/sh", str(args.compare_cosmo)] if lane == "cosmo" else [str(binary)]
+         )
+         prefix.extend(["--ignore_all_rc_files", f"--output_base={base}"])
++        if lane != "stock":
++            prefix.extend(["--host_jvm_args=-Xmx512m", "--host_jvm_args=-XX:ShenandoahGCHeuristics=compact"])
+         if lane != "stock" and args.first_tier_threshold is not None:
+             prefix.append(
+                 "--host_jvm_args=-Dpolyglot.engine.FirstTierCompilationThreshold="

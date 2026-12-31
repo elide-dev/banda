@@ -1,0 +1,2402 @@
+{
+  "columns": [
+    "cold_s",
+    "warm_s",
+    "cold_instructions",
+    "warm_instructions",
+    "cold_rss_bytes",
+    "warm_rss_bytes",
+    "cold_client_instructions",
+    "warm_client_instructions",
+    "cold_client_rss_bytes",
+    "warm_client_rss_bytes"
+  ],
+  "samples": {
+    "Stock, daemon": [
+      [
+        1.7610028670169413,
+        0.0785565119876992,
+        null,
+        null,
+        593428480,
+        517447680,
+        null,
+        null,
+        14426112,
+        14368768
+      ],
+      [
+        1.7447257679887116,
+        0.07692566400510259,
+        null,
+        null,
+        577978368,
+        517083136,
+        null,
+        null,
+        14475264,
+        14348288
+      ],
+      [
+        1.8008232599822804,
+        0.07625765301054344,
+        null,
+        null,
+        633618432,
+        560984064,
+        null,
+        null,
+        14385152,
+        14393344
+      ],
+      [
+        1.8041963019932155,
+        0.07531578998896293,
+        null,
+        null,
+        605868032,
+        535162880,
+        null,
+        null,
+        14503936,
+        14360576
+      ],
+      [
+        1.7800066850031726,
+        0.08310156699735671,
+        null,
+        null,
+        614150144,
+        553144320,
+        null,
+        null,
+        14434304,
+        14376960
+      ],
+      [
+        1.8012191879970487,
+        0.07785285901627503,
+        null,
+        null,
+        596971520,
+        533733376,
+        null,
+        null,
+        14512128,
+        14315520
+      ],
+      [
+        1.7837366360181477,
+        0.07474444000399671,
+        null,
+        null,
+        580444160,
+        534839296,
+        null,
+        null,
+        14483456,
+        14270464
+      ],
+      [
+        1.8878451650089119,
+        0.07587185001466423,
+        null,
+        null,
+        618536960,
+        558383104,
+        null,
+        null,
+        14512128,
+        14344192
+      ]
+    ],
+    "Banda, daemon": [
+      [
+        0.6137931349803694,
+        0.01583842298714444,
+        null,
+        null,
+        216748032,
+        199192576,
+        null,
+        null,
+        13180928,
+        13135872
+      ],
+      [
+        0.6158189600100741,
+        0.015239953994750977,
+        null,
+        null,
+        216276992,
+        202973184,
+        null,
+        null,
+        13033472,
+        13000704
+      ],
+      [
+        0.6116751029912848,
+        0.01233934800256975,
+        null,
+        null,
+        216809472,
+        199262208,
+        null,
+        null,
+        13045760,
+        12955648
+      ],
+      [
+        0.6094117930042557,
+        0.015586685010930523,
+        null,
+        null,
+        214962176,
+        199442432,
+        null,
+        null,
+        13258752,
+        13004800
+      ],
+      [
+        0.6123067869921215,
+        0.01623853499768302,
+        null,
+        null,
+        215826432,
+        202215424,
+        null,
+        null,
+        13025280,
+        13037568
+      ],
+      [
+        0.6208473890146706,
+        0.01301561901345849,
+        null,
+        null,
+        214507520,
+        198410240,
+        null,
+        null,
+        13123584,
+        13180928
+      ],
+      [
+        0.6119715860113502,
+        0.012047679017996415,
+        null,
+        null,
+        213417984,
+        199798784,
+        null,
+        null,
+        13291520,
+        12959744
+      ],
+      [
+        0.6115682780218776,
+        0.012410365015966818,
+        null,
+        null,
+        217669632,
+        203567104,
+        null,
+        null,
+        13107200,
+        12943360
+      ]
+    ],
+    "Banda interpreter, daemon": [
+      [
+        0.6433804020052776,
+        0.012731294002151117,
+        null,
+        null,
+        213721088,
+        212877312,
+        null,
+        null,
+        13271040,
+        13090816
+      ],
+      [
+        0.6315586159762461,
+        0.014748474990483373,
+        null,
+        null,
+        210759680,
+        209809408,
+        null,
+        null,
+        13299712,
+        12746752
+      ],
+      [
+        0.6468320580024738,
+        0.012446067004930228,
+        null,
+        null,
+        209461248,
+        208498688,
+        null,
+        null,
+        13127680,
+        12959744
+      ],
+      [
+        0.6348280380188953,
+        0.01506589399650693,
+        null,
+        null,
+        211005440,
+        210235392,
+        null,
+        null,
+        13103104,
+        12996608
+      ],
+      [
+        0.6324442899785936,
+        0.014866176003124565,
+        null,
+        null,
+        208347136,
+        208232448,
+        null,
+        null,
+        13131776,
+        13127680
+      ],
+      [
+        0.6349191770132165,
+        0.012935548991663381,
+        null,
+        null,
+        210747392,
+        210210816,
+        null,
+        null,
+        13123584,
+        12943360
+      ],
+      [
+        0.6434721570112742,
+        0.012163050007075071,
+        null,
+        null,
+        209887232,
+        208932864,
+        null,
+        null,
+        13049856,
+        13049856
+      ],
+      [
+        0.6466725160134956,
+        0.015180072980001569,
+        null,
+        null,
+        214073344,
+        213483520,
+        null,
+        null,
+        13258752,
+        12992512
+      ]
+    ],
+    "Baseline 1, daemon": [
+      [
+        0.690484455000842,
+        0.47970555699430406,
+        null,
+        null,
+        373846016,
+        206880768,
+        null,
+        null,
+        13172736,
+        13078528
+      ],
+      [
+        0.7087991900043562,
+        0.01514425000641495,
+        null,
+        null,
+        406253568,
+        243093504,
+        null,
+        null,
+        13258752,
+        13160448
+      ],
+      [
+        0.6752446190221235,
+        0.01307287800591439,
+        null,
+        null,
+        370864128,
+        206016512,
+        null,
+        null,
+        13115392,
+        13160448
+      ],
+      [
+        0.6832660679938272,
+        0.015341455000452697,
+        null,
+        null,
+        370417664,
+        206282752,
+        null,
+        null,
+        13062144,
+        13029376
+      ],
+      [
+        0.6742586229811423,
+        0.014872886007651687,
+        null,
+        null,
+        408875008,
+        243445760,
+        null,
+        null,
+        13209600,
+        13062144
+      ],
+      [
+        0.6988203299988527,
+        0.014079176995437592,
+        null,
+        null,
+        371372032,
+        205492224,
+        null,
+        null,
+        13062144,
+        13008896
+      ],
+      [
+        0.6865390769962687,
+        0.011542569991433993,
+        null,
+        null,
+        407773184,
+        243793920,
+        null,
+        null,
+        13139968,
+        12972032
+      ],
+      [
+        0.713723819993902,
+        0.015717800008133054,
+        null,
+        null,
+        371531776,
+        205332480,
+        null,
+        null,
+        13242368,
+        13119488
+      ]
+    ]
+  },
+  "metadata": {
+    "os": "Linux",
+    "arch": "x86_64",
+    "cpu": "AMD Ryzen Threadripper PRO 9965WX 24-Cores",
+    "kernel": "7.0.0-56-generic",
+    "diagnostic": false,
+    "bazel": "9.4.0",
+    "native_version": "bazel 9.4.0-trufflestar.10",
+    "matrix": "release",
+    "sha256": {
+      "native": "67b679970e673e09ccd653f50ab857a16117ca044bdec1185d5213ea5e60eb93",
+      "stock": "f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685",
+      "baseline-1": "67b679970e673e09ccd653f50ab857a16117ca044bdec1185d5213ea5e60eb93"
+    },
+    "baseline_versions": {
+      "baseline-1": "bazel 9.4.0-trufflestar.10"
+    },
+    "retention": {
+      "idle_seconds": 12,
+      "info_keys": [
+        "server_pid",
+        "used-heap-size",
+        "committed-heap-size",
+        "gc-count",
+        "used-heap-size-after-gc",
+        "gc-count",
+        "committed-heap-size"
+      ],
+      "rss_unit": "bytes"
+    },
+    "complete": false
+  },
+  "observations": {
+    "Stock, daemon": [
+      {
+        "cold": {
+          "seconds": 1.7610028670169413,
+          "server": {
+            "pid": 4066507,
+            "instructions": null,
+            "peak_rss_bytes": 593428480,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 494227456
+          },
+          "client": {
+            "pid": 4066505,
+            "instructions": null,
+            "peak_rss_bytes": 14426112,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.0785565119876992,
+          "server": {
+            "pid": 4066507,
+            "instructions": null,
+            "peak_rss_bytes": 517447680,
+            "rss_start_bytes": 494276608,
+            "rss_end_bytes": 503308288
+          },
+          "client": {
+            "pid": 4067345,
+            "instructions": null,
+            "peak_rss_bytes": 14368768,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 503308288,
+          "rss_after_gc": 510242816,
+          "rss_after_idle": 460001280,
+          "idle_ns": 12000303390,
+          "info_elapsed_ns": 133152434,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "50MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.7447257679887116,
+          "server": {
+            "pid": 4074136,
+            "instructions": null,
+            "peak_rss_bytes": 577978368,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 494645248
+          },
+          "client": {
+            "pid": 4074134,
+            "instructions": null,
+            "peak_rss_bytes": 14475264,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.07692566400510259,
+          "server": {
+            "pid": 4074136,
+            "instructions": null,
+            "peak_rss_bytes": 517083136,
+            "rss_start_bytes": 494702592,
+            "rss_end_bytes": 502808576
+          },
+          "client": {
+            "pid": 4074980,
+            "instructions": null,
+            "peak_rss_bytes": 14348288,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 502812672,
+          "rss_after_gc": 510033920,
+          "rss_after_idle": 461553664,
+          "idle_ns": 12000314548,
+          "info_elapsed_ns": 147071784,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "67MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.8008232599822804,
+          "server": {
+            "pid": 4077116,
+            "instructions": null,
+            "peak_rss_bytes": 633618432,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 539463680
+          },
+          "client": {
+            "pid": 4077114,
+            "instructions": null,
+            "peak_rss_bytes": 14385152,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.07625765301054344,
+          "server": {
+            "pid": 4077116,
+            "instructions": null,
+            "peak_rss_bytes": 560984064,
+            "rss_start_bytes": 539508736,
+            "rss_end_bytes": 547450880
+          },
+          "client": {
+            "pid": 4077936,
+            "instructions": null,
+            "peak_rss_bytes": 14393344,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 547450880,
+          "rss_after_gc": 554971136,
+          "rss_after_idle": 504070144,
+          "idle_ns": 12000297808,
+          "info_elapsed_ns": 135644808,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "50MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.8041963019932155,
+          "server": {
+            "pid": 4080043,
+            "instructions": null,
+            "peak_rss_bytes": 605868032,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 512491520
+          },
+          "client": {
+            "pid": 4080041,
+            "instructions": null,
+            "peak_rss_bytes": 14503936,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.07531578998896293,
+          "server": {
+            "pid": 4080043,
+            "instructions": null,
+            "peak_rss_bytes": 535162880,
+            "rss_start_bytes": 512544768,
+            "rss_end_bytes": 523345920
+          },
+          "client": {
+            "pid": 4080927,
+            "instructions": null,
+            "peak_rss_bytes": 14360576,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 523350016,
+          "rss_after_gc": 529801216,
+          "rss_after_idle": 478969856,
+          "idle_ns": 12000324042,
+          "info_elapsed_ns": 142896571,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "50MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.7800066850031726,
+          "server": {
+            "pid": 4082997,
+            "instructions": null,
+            "peak_rss_bytes": 614150144,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 530382848
+          },
+          "client": {
+            "pid": 4082995,
+            "instructions": null,
+            "peak_rss_bytes": 14434304,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.08310156699735671,
+          "server": {
+            "pid": 4082997,
+            "instructions": null,
+            "peak_rss_bytes": 553144320,
+            "rss_start_bytes": 530432000,
+            "rss_end_bytes": 540610560
+          },
+          "client": {
+            "pid": 4083833,
+            "instructions": null,
+            "peak_rss_bytes": 14376960,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 540610560,
+          "rss_after_gc": 548720640,
+          "rss_after_idle": 497995776,
+          "idle_ns": 12000279342,
+          "info_elapsed_ns": 135554039,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "50MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.8012191879970487,
+          "server": {
+            "pid": 4089431,
+            "instructions": null,
+            "peak_rss_bytes": 596971520,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 511692800
+          },
+          "client": {
+            "pid": 4089429,
+            "instructions": null,
+            "peak_rss_bytes": 14512128,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.07785285901627503,
+          "server": {
+            "pid": 4089431,
+            "instructions": null,
+            "peak_rss_bytes": 533733376,
+            "rss_start_bytes": 511741952,
+            "rss_end_bytes": 520474624
+          },
+          "client": {
+            "pid": 4090290,
+            "instructions": null,
+            "peak_rss_bytes": 14315520,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 520474624,
+          "rss_after_gc": 525774848,
+          "rss_after_idle": 474894336,
+          "idle_ns": 12000340522,
+          "info_elapsed_ns": 132139879,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "67MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.7837366360181477,
+          "server": {
+            "pid": 4092412,
+            "instructions": null,
+            "peak_rss_bytes": 580444160,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 512544768
+          },
+          "client": {
+            "pid": 4092410,
+            "instructions": null,
+            "peak_rss_bytes": 14483456,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.07474444000399671,
+          "server": {
+            "pid": 4092412,
+            "instructions": null,
+            "peak_rss_bytes": 534839296,
+            "rss_start_bytes": 512598016,
+            "rss_end_bytes": 521011200
+          },
+          "client": {
+            "pid": 4093236,
+            "instructions": null,
+            "peak_rss_bytes": 14270464,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 521011200,
+          "rss_after_gc": 529620992,
+          "rss_after_idle": 479703040,
+          "idle_ns": 12000314298,
+          "info_elapsed_ns": 135745978,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "50MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 1.8878451650089119,
+          "server": {
+            "pid": 4095318,
+            "instructions": null,
+            "peak_rss_bytes": 618536960,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 536367104
+          },
+          "client": {
+            "pid": 4095316,
+            "instructions": null,
+            "peak_rss_bytes": 14512128,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.07587185001466423,
+          "server": {
+            "pid": 4095318,
+            "instructions": null,
+            "peak_rss_bytes": 558383104,
+            "rss_start_bytes": 536412160,
+            "rss_end_bytes": 546598912
+          },
+          "client": {
+            "pid": 4096152,
+            "instructions": null,
+            "peak_rss_bytes": 14344192,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 546598912,
+          "rss_after_gc": 554557440,
+          "rss_after_idle": 504459264,
+          "idle_ns": 12000292091,
+          "info_elapsed_ns": 144655017,
+          "gc_count_before": 16,
+          "gc_count_after": 17,
+          "used_heap_before_gc": "49MB",
+          "used_heap_after_gc": "44MB",
+          "committed_heap_before_gc": "218MB",
+          "committed_heap_after_gc": "167MB"
+        }
+      }
+    ],
+    "Banda, daemon": [
+      {
+        "cold": {
+          "seconds": 0.6137931349803694,
+          "server": {
+            "pid": 4067733,
+            "instructions": null,
+            "peak_rss_bytes": 216748032,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 190279680
+          },
+          "client": {
+            "pid": 4067731,
+            "instructions": null,
+            "peak_rss_bytes": 13180928,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01583842298714444,
+          "server": {
+            "pid": 4067733,
+            "instructions": null,
+            "peak_rss_bytes": 199192576,
+            "rss_start_bytes": 190279680,
+            "rss_end_bytes": 199192576
+          },
+          "client": {
+            "pid": 4068470,
+            "instructions": null,
+            "peak_rss_bytes": 13135872,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 199192576,
+          "rss_after_gc": 160600064,
+          "rss_after_idle": 161316864,
+          "idle_ns": 12000236296,
+          "info_elapsed_ns": 23736354,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "97MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "98MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6158189600100741,
+          "server": {
+            "pid": 4071502,
+            "instructions": null,
+            "peak_rss_bytes": 216276992,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 194105344
+          },
+          "client": {
+            "pid": 4071500,
+            "instructions": null,
+            "peak_rss_bytes": 13033472,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.015239953994750977,
+          "server": {
+            "pid": 4071502,
+            "instructions": null,
+            "peak_rss_bytes": 202973184,
+            "rss_start_bytes": 194105344,
+            "rss_end_bytes": 202973184
+          },
+          "client": {
+            "pid": 4072251,
+            "instructions": null,
+            "peak_rss_bytes": 13000704,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 202973184,
+          "rss_after_gc": 161828864,
+          "rss_after_idle": 161939456,
+          "idle_ns": 12000306121,
+          "info_elapsed_ns": 22498884,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "100MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "102MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6116751029912848,
+          "server": {
+            "pid": 4078324,
+            "instructions": null,
+            "peak_rss_bytes": 216809472,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 190291968
+          },
+          "client": {
+            "pid": 4078322,
+            "instructions": null,
+            "peak_rss_bytes": 13045760,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01233934800256975,
+          "server": {
+            "pid": 4078324,
+            "instructions": null,
+            "peak_rss_bytes": 199262208,
+            "rss_start_bytes": 190291968,
+            "rss_end_bytes": 199262208
+          },
+          "client": {
+            "pid": 4079057,
+            "instructions": null,
+            "peak_rss_bytes": 12955648,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 199262208,
+          "rss_after_gc": 160886784,
+          "rss_after_idle": 161591296,
+          "idle_ns": 12000333615,
+          "info_elapsed_ns": 20040997,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "97MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "98MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6094117930042557,
+          "server": {
+            "pid": 4081254,
+            "instructions": null,
+            "peak_rss_bytes": 214962176,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 190472192
+          },
+          "client": {
+            "pid": 4081252,
+            "instructions": null,
+            "peak_rss_bytes": 13258752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.015586685010930523,
+          "server": {
+            "pid": 4081254,
+            "instructions": null,
+            "peak_rss_bytes": 199442432,
+            "rss_start_bytes": 190472192,
+            "rss_end_bytes": 199442432
+          },
+          "client": {
+            "pid": 4081988,
+            "instructions": null,
+            "peak_rss_bytes": 13004800,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 199442432,
+          "rss_after_gc": 161366016,
+          "rss_after_idle": 161996800,
+          "idle_ns": 12000291192,
+          "info_elapsed_ns": 23317498,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "97MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "98MB",
+          "committed_heap_after_gc": "54MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6123067869921215,
+          "server": {
+            "pid": 4084175,
+            "instructions": null,
+            "peak_rss_bytes": 215826432,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 193318912
+          },
+          "client": {
+            "pid": 4084173,
+            "instructions": null,
+            "peak_rss_bytes": 13025280,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01623853499768302,
+          "server": {
+            "pid": 4084175,
+            "instructions": null,
+            "peak_rss_bytes": 202215424,
+            "rss_start_bytes": 193318912,
+            "rss_end_bytes": 202215424
+          },
+          "client": {
+            "pid": 4084911,
+            "instructions": null,
+            "peak_rss_bytes": 13037568,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 202215424,
+          "rss_after_gc": 161738752,
+          "rss_after_idle": 161435648,
+          "idle_ns": 12000282196,
+          "info_elapsed_ns": 22959273,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "100MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "103MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6208473890146706,
+          "server": {
+            "pid": 4086791,
+            "instructions": null,
+            "peak_rss_bytes": 214507520,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 189472768
+          },
+          "client": {
+            "pid": 4086789,
+            "instructions": null,
+            "peak_rss_bytes": 13123584,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01301561901345849,
+          "server": {
+            "pid": 4086791,
+            "instructions": null,
+            "peak_rss_bytes": 198410240,
+            "rss_start_bytes": 189472768,
+            "rss_end_bytes": 198410240
+          },
+          "client": {
+            "pid": 4087526,
+            "instructions": null,
+            "peak_rss_bytes": 13180928,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 198410240,
+          "rss_after_gc": 161370112,
+          "rss_after_idle": 160202752,
+          "idle_ns": 12000265513,
+          "info_elapsed_ns": 21805844,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "96MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "98MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6119715860113502,
+          "server": {
+            "pid": 4093564,
+            "instructions": null,
+            "peak_rss_bytes": 213417984,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 190861312
+          },
+          "client": {
+            "pid": 4093562,
+            "instructions": null,
+            "peak_rss_bytes": 13291520,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.012047679017996415,
+          "server": {
+            "pid": 4093564,
+            "instructions": null,
+            "peak_rss_bytes": 199798784,
+            "rss_start_bytes": 190861312,
+            "rss_end_bytes": 199798784
+          },
+          "client": {
+            "pid": 4094293,
+            "instructions": null,
+            "peak_rss_bytes": 12959744,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 199798784,
+          "rss_after_gc": 161271808,
+          "rss_after_idle": 161378304,
+          "idle_ns": 12000292785,
+          "info_elapsed_ns": 20781972,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "97MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "98MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6115682780218776,
+          "server": {
+            "pid": 4096487,
+            "instructions": null,
+            "peak_rss_bytes": 217669632,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 194674688
+          },
+          "client": {
+            "pid": 4096485,
+            "instructions": null,
+            "peak_rss_bytes": 13107200,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.012410365015966818,
+          "server": {
+            "pid": 4096487,
+            "instructions": null,
+            "peak_rss_bytes": 203567104,
+            "rss_start_bytes": 194674688,
+            "rss_end_bytes": 203567104
+          },
+          "client": {
+            "pid": 4097223,
+            "instructions": null,
+            "peak_rss_bytes": 12943360,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 203567104,
+          "rss_after_gc": 163373056,
+          "rss_after_idle": 162000896,
+          "idle_ns": 12000329377,
+          "info_elapsed_ns": 20633612,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "101MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "102MB",
+          "committed_heap_after_gc": "55MB"
+        }
+      }
+    ],
+    "Banda interpreter, daemon": [
+      {
+        "cold": {
+          "seconds": 0.6433804020052776,
+          "server": {
+            "pid": 4068590,
+            "instructions": null,
+            "peak_rss_bytes": 213721088,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 212422656
+          },
+          "client": {
+            "pid": 4068588,
+            "instructions": null,
+            "peak_rss_bytes": 13271040,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.012731294002151117,
+          "server": {
+            "pid": 4068590,
+            "instructions": null,
+            "peak_rss_bytes": 212877312,
+            "rss_start_bytes": 212422656,
+            "rss_end_bytes": 212877312
+          },
+          "client": {
+            "pid": 4069324,
+            "instructions": null,
+            "peak_rss_bytes": 13090816,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 212877312,
+          "rss_after_gc": 155660288,
+          "rss_after_idle": 156291072,
+          "idle_ns": 12000261201,
+          "info_elapsed_ns": 20355281,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "96MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "310MB",
+          "committed_heap_after_gc": "50MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6315586159762461,
+          "server": {
+            "pid": 4072361,
+            "instructions": null,
+            "peak_rss_bytes": 210759680,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 209444864
+          },
+          "client": {
+            "pid": 4072359,
+            "instructions": null,
+            "peak_rss_bytes": 13299712,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.014748474990483373,
+          "server": {
+            "pid": 4072361,
+            "instructions": null,
+            "peak_rss_bytes": 209809408,
+            "rss_start_bytes": 209444864,
+            "rss_end_bytes": 209809408
+          },
+          "client": {
+            "pid": 4073106,
+            "instructions": null,
+            "peak_rss_bytes": 12746752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 209809408,
+          "rss_after_gc": 157122560,
+          "rss_after_idle": 157478912,
+          "idle_ns": 12000329683,
+          "info_elapsed_ns": 19757854,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "94MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "309MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6468320580024738,
+          "server": {
+            "pid": 4075336,
+            "instructions": null,
+            "peak_rss_bytes": 209461248,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 208154624
+          },
+          "client": {
+            "pid": 4075334,
+            "instructions": null,
+            "peak_rss_bytes": 13127680,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.012446067004930228,
+          "server": {
+            "pid": 4075336,
+            "instructions": null,
+            "peak_rss_bytes": 208498688,
+            "rss_start_bytes": 208154624,
+            "rss_end_bytes": 208498688
+          },
+          "client": {
+            "pid": 4076136,
+            "instructions": null,
+            "peak_rss_bytes": 12959744,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 208498688,
+          "rss_after_gc": 157900800,
+          "rss_after_idle": 157478912,
+          "idle_ns": 12000305956,
+          "info_elapsed_ns": 22875137,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "96MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "307MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6348280380188953,
+          "server": {
+            "pid": 4082105,
+            "instructions": null,
+            "peak_rss_bytes": 211005440,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 209698816
+          },
+          "client": {
+            "pid": 4082103,
+            "instructions": null,
+            "peak_rss_bytes": 13103104,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01506589399650693,
+          "server": {
+            "pid": 4082105,
+            "instructions": null,
+            "peak_rss_bytes": 210235392,
+            "rss_start_bytes": 209698816,
+            "rss_end_bytes": 210235392
+          },
+          "client": {
+            "pid": 4082819,
+            "instructions": null,
+            "peak_rss_bytes": 12996608,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 210235392,
+          "rss_after_gc": 158707712,
+          "rss_after_idle": 158789632,
+          "idle_ns": 12000254722,
+          "info_elapsed_ns": 19881722,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "96MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "308MB",
+          "committed_heap_after_gc": "54MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6324442899785936,
+          "server": {
+            "pid": 4085088,
+            "instructions": null,
+            "peak_rss_bytes": 208347136,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 207028224
+          },
+          "client": {
+            "pid": 4085086,
+            "instructions": null,
+            "peak_rss_bytes": 13131776,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.014866176003124565,
+          "server": {
+            "pid": 4085088,
+            "instructions": null,
+            "peak_rss_bytes": 208232448,
+            "rss_start_bytes": 207028224,
+            "rss_end_bytes": 208232448
+          },
+          "client": {
+            "pid": 4085820,
+            "instructions": null,
+            "peak_rss_bytes": 13127680,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 208232448,
+          "rss_after_gc": 156495872,
+          "rss_after_idle": 157081600,
+          "idle_ns": 12000243665,
+          "info_elapsed_ns": 19949997,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "98MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "307MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6349191770132165,
+          "server": {
+            "pid": 4087706,
+            "instructions": null,
+            "peak_rss_bytes": 210747392,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 209428480
+          },
+          "client": {
+            "pid": 4087704,
+            "instructions": null,
+            "peak_rss_bytes": 13123584,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.012935548991663381,
+          "server": {
+            "pid": 4087706,
+            "instructions": null,
+            "peak_rss_bytes": 210210816,
+            "rss_start_bytes": 209428480,
+            "rss_end_bytes": 210210816
+          },
+          "client": {
+            "pid": 4088436,
+            "instructions": null,
+            "peak_rss_bytes": 12943360,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 210210816,
+          "rss_after_gc": 156286976,
+          "rss_after_idle": 155906048,
+          "idle_ns": 12000281510,
+          "info_elapsed_ns": 19967275,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "95MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "309MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6434721570112742,
+          "server": {
+            "pid": 4090619,
+            "instructions": null,
+            "peak_rss_bytes": 209887232,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 208596992
+          },
+          "client": {
+            "pid": 4090617,
+            "instructions": null,
+            "peak_rss_bytes": 13049856,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.012163050007075071,
+          "server": {
+            "pid": 4090619,
+            "instructions": null,
+            "peak_rss_bytes": 208932864,
+            "rss_start_bytes": 208596992,
+            "rss_end_bytes": 208932864
+          },
+          "client": {
+            "pid": 4091363,
+            "instructions": null,
+            "peak_rss_bytes": 13049856,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 208932864,
+          "rss_after_gc": 158486528,
+          "rss_after_idle": 157003776,
+          "idle_ns": 12000297578,
+          "info_elapsed_ns": 19325774,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "96MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "309MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6466725160134956,
+          "server": {
+            "pid": 4097401,
+            "instructions": null,
+            "peak_rss_bytes": 214073344,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 212774912
+          },
+          "client": {
+            "pid": 4097399,
+            "instructions": null,
+            "peak_rss_bytes": 13258752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.015180072980001569,
+          "server": {
+            "pid": 4097401,
+            "instructions": null,
+            "peak_rss_bytes": 213483520,
+            "rss_start_bytes": 212774912,
+            "rss_end_bytes": 213483520
+          },
+          "client": {
+            "pid": 4098132,
+            "instructions": null,
+            "peak_rss_bytes": 12992512,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 213483520,
+          "rss_after_gc": 160215040,
+          "rss_after_idle": 160337920,
+          "idle_ns": 12000313568,
+          "info_elapsed_ns": 22625112,
+          "gc_count_before": 12,
+          "gc_count_after": 14,
+          "used_heap_before_gc": "98MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "311MB",
+          "committed_heap_after_gc": "54MB"
+        }
+      }
+    ],
+    "Baseline 1, daemon": [
+      {
+        "cold": {
+          "seconds": 0.690484455000842,
+          "server": {
+            "pid": 4070574,
+            "instructions": null,
+            "peak_rss_bytes": 373846016,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 196526080
+          },
+          "client": {
+            "pid": 4070572,
+            "instructions": null,
+            "peak_rss_bytes": 13172736,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.47970555699430406,
+          "server": {
+            "pid": 4070574,
+            "instructions": null,
+            "peak_rss_bytes": 206880768,
+            "rss_start_bytes": 196526080,
+            "rss_end_bytes": 169033728
+          },
+          "client": {
+            "pid": 4071352,
+            "instructions": null,
+            "peak_rss_bytes": 13078528,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 169033728,
+          "rss_after_gc": 170029056,
+          "rss_after_idle": 174501888,
+          "idle_ns": 12000315869,
+          "info_elapsed_ns": 135933634,
+          "gc_count_before": 6,
+          "gc_count_after": 8,
+          "used_heap_before_gc": "54MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "54MB",
+          "committed_heap_after_gc": "53MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.7087991900043562,
+          "server": {
+            "pid": 4073286,
+            "instructions": null,
+            "peak_rss_bytes": 406253568,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 234086400
+          },
+          "client": {
+            "pid": 4073284,
+            "instructions": null,
+            "peak_rss_bytes": 13258752,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01514425000641495,
+          "server": {
+            "pid": 4073286,
+            "instructions": null,
+            "peak_rss_bytes": 243093504,
+            "rss_start_bytes": 234086400,
+            "rss_end_bytes": 243093504
+          },
+          "client": {
+            "pid": 4074007,
+            "instructions": null,
+            "peak_rss_bytes": 13160448,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 243093504,
+          "rss_after_gc": 209416192,
+          "rss_after_idle": 212094976,
+          "idle_ns": 12000291082,
+          "info_elapsed_ns": 140933078,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "95MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "96MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6752446190221235,
+          "server": {
+            "pid": 4076250,
+            "instructions": null,
+            "peak_rss_bytes": 370864128,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 197017600
+          },
+          "client": {
+            "pid": 4076248,
+            "instructions": null,
+            "peak_rss_bytes": 13115392,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.01307287800591439,
+          "server": {
+            "pid": 4076250,
+            "instructions": null,
+            "peak_rss_bytes": 206016512,
+            "rss_start_bytes": 197017600,
+            "rss_end_bytes": 206016512
+          },
+          "client": {
+            "pid": 4076982,
+            "instructions": null,
+            "peak_rss_bytes": 13160448,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 206016512,
+          "rss_after_gc": 172498944,
+          "rss_after_idle": 175210496,
+          "idle_ns": 12000318834,
+          "info_elapsed_ns": 139186224,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "95MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "96MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6832660679938272,
+          "server": {
+            "pid": 4079176,
+            "instructions": null,
+            "peak_rss_bytes": 370417664,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 197292032
+          },
+          "client": {
+            "pid": 4079174,
+            "instructions": null,
+            "peak_rss_bytes": 13062144,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.015341455000452697,
+          "server": {
+            "pid": 4079176,
+            "instructions": null,
+            "peak_rss_bytes": 206282752,
+            "rss_start_bytes": 197292032,
+            "rss_end_bytes": 206282752
+          },
+          "client": {
+            "pid": 4079884,
+            "instructions": null,
+            "peak_rss_bytes": 13029376,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 206282752,
+          "rss_after_gc": 173658112,
+          "rss_after_idle": 176287744,
+          "idle_ns": 12000298926,
+          "info_elapsed_ns": 145597628,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "94MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "95MB",
+          "committed_heap_after_gc": "52MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6742586229811423,
+          "server": {
+            "pid": 4085938,
+            "instructions": null,
+            "peak_rss_bytes": 408875008,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 234459136
+          },
+          "client": {
+            "pid": 4085936,
+            "instructions": null,
+            "peak_rss_bytes": 13209600,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.014872886007651687,
+          "server": {
+            "pid": 4085938,
+            "instructions": null,
+            "peak_rss_bytes": 243445760,
+            "rss_start_bytes": 234459136,
+            "rss_end_bytes": 243445760
+          },
+          "client": {
+            "pid": 4086664,
+            "instructions": null,
+            "peak_rss_bytes": 13062144,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 243445760,
+          "rss_after_gc": 209301504,
+          "rss_after_idle": 212013056,
+          "idle_ns": 12000317717,
+          "info_elapsed_ns": 141987302,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "97MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "98MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6988203299988527,
+          "server": {
+            "pid": 4088554,
+            "instructions": null,
+            "peak_rss_bytes": 371372032,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 196489216
+          },
+          "client": {
+            "pid": 4088552,
+            "instructions": null,
+            "peak_rss_bytes": 13062144,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.014079176995437592,
+          "server": {
+            "pid": 4088554,
+            "instructions": null,
+            "peak_rss_bytes": 205492224,
+            "rss_start_bytes": 196489216,
+            "rss_end_bytes": 205492224
+          },
+          "client": {
+            "pid": 4089280,
+            "instructions": null,
+            "peak_rss_bytes": 13008896,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 205492224,
+          "rss_after_gc": 172683264,
+          "rss_after_idle": 175472640,
+          "idle_ns": 12000313446,
+          "info_elapsed_ns": 142589382,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "93MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "94MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.6865390769962687,
+          "server": {
+            "pid": 4091483,
+            "instructions": null,
+            "peak_rss_bytes": 407773184,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 234778624
+          },
+          "client": {
+            "pid": 4091481,
+            "instructions": null,
+            "peak_rss_bytes": 13139968,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.011542569991433993,
+          "server": {
+            "pid": 4091483,
+            "instructions": null,
+            "peak_rss_bytes": 243793920,
+            "rss_start_bytes": 234778624,
+            "rss_end_bytes": 243793920
+          },
+          "client": {
+            "pid": 4092206,
+            "instructions": null,
+            "peak_rss_bytes": 12972032,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 243793920,
+          "rss_after_gc": 209260544,
+          "rss_after_idle": 211922944,
+          "idle_ns": 12000315540,
+          "info_elapsed_ns": 147931598,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "95MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "96MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      },
+      {
+        "cold": {
+          "seconds": 0.713723819993902,
+          "server": {
+            "pid": 4094433,
+            "instructions": null,
+            "peak_rss_bytes": 371531776,
+            "rss_start_bytes": null,
+            "rss_end_bytes": 196337664
+          },
+          "client": {
+            "pid": 4094431,
+            "instructions": null,
+            "peak_rss_bytes": 13242368,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "warm": {
+          "seconds": 0.015717800008133054,
+          "server": {
+            "pid": 4094433,
+            "instructions": null,
+            "peak_rss_bytes": 205332480,
+            "rss_start_bytes": 196337664,
+            "rss_end_bytes": 205332480
+          },
+          "client": {
+            "pid": 4095189,
+            "instructions": null,
+            "peak_rss_bytes": 13119488,
+            "rss_start_bytes": null,
+            "rss_end_bytes": null
+          },
+          "instruction_source": "perf_event_open instructions:u from attachment",
+          "rss_sample_ms": 10,
+          "notes": [
+            "linux server: perf_event_open unavailable ([Errno 13] Permission denied)",
+            "linux client: perf_event_open unavailable ([Errno 13] Permission denied)"
+          ]
+        },
+        "retention": {
+          "rss_before_gc": 205332480,
+          "rss_after_gc": 172462080,
+          "rss_after_idle": 175095808,
+          "idle_ns": 12000318000,
+          "info_elapsed_ns": 145907262,
+          "gc_count_before": 4,
+          "gc_count_after": 6,
+          "used_heap_before_gc": "94MB",
+          "used_heap_after_gc": "46MB",
+          "committed_heap_before_gc": "95MB",
+          "committed_heap_after_gc": "51MB"
+        }
+      }
+    ]
+  }
+}

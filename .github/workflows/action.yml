@@ -33,7 +33,7 @@ jobs:
       - uses: elide-dev/banda@v1
         id: banda
         with:
-          version: 9.4.0-trufflestar.10
+          version: 9.4.0-trufflestar.11
       - name: Check the installed CLI in a fresh step
         env:
           BAZEL: ${{ steps.banda.outputs.path }}
@@ -41,7 +41,7 @@ jobs:
           SHA256: ${{ steps.banda.outputs.sha256 }}
         run: |
           test "$(command -v bazel)" = "$BAZEL"
-          test "$VERSION" = 9.4.0-trufflestar.10
+          test "$VERSION" = 9.4.0-trufflestar.11
           test "$(bazel --version)" = "bazel $VERSION"
           printf '%s  %s\n' "$SHA256" "$BAZEL" | sha256sum -c -
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -100,7 +100,7 @@ jobs:
         if: github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
-          PREFIX: banda-9.4.0-trufflestar.10-${{ matrix.target }}-
+          PREFIX: banda-9.4.0-trufflestar.11-${{ matrix.target }}-
         run: |
           gh cache list --key "$PREFIX" --limit 100 --json id,key --jq '.[] | select(.key | test("-[a-f0-9]{16}$")) | .id' |
             while read -r id; do gh cache delete "$id"; done
@@ -118,7 +118,7 @@ jobs:
           COLD: ${{ github.event_name != 'pull_request' }}
         run: |
           if [ "$COLD" = true ]; then test "$HIT" = false; fi
-          test "$(bazel --version)" = "bazel 9.4.0-trufflestar.10"
+          test "$(bazel --version)" = "bazel 9.4.0-trufflestar.11"
           prefix=$(dirname "$(dirname "$BAZEL")")
           case "$prefix" in "$RUNNER_TEMP"/banda/*) rm -rf "$prefix" ;; *) exit 1 ;; esac
           test ! -e "$BAZEL"
@@ -139,7 +139,7 @@ jobs:
           test "$HIT" = true
           test "$(command -v bazel)" = "$BAZEL"
           test "$(find "$RUNNER_TEMP/banda" -type f -path '*/bin/*' | wc -l)" -eq 1
-          test "$VERSION" = 9.4.0-trufflestar.10
+          test "$VERSION" = 9.4.0-trufflestar.11
           grep -Fx "$DIGEST  bazel-9.4.0-trufflestar-native-$TARGET" "releases/v$VERSION/SHA256SUMS"
           test "$(bazel --version)" = "bazel $VERSION"
           fixture=$(mktemp -d "$RUNNER_TEMP/banda-smoke.XXXXXXXX")
@@ -161,7 +161,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        version: [9.4.0-trufflestar.7, v9.4.0-trufflestar.8, v9.4.0-trufflestar.9]
+        version: [9.4.0-trufflestar.7, v9.4.0-trufflestar.8, v9.4.0-trufflestar.9, v9.4.0-trufflestar.10]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:

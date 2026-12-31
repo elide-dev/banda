@@ -1,0 +1,118 @@
+{
+  "platform": "Linux",
+  "arch": "x86_64",
+  "heap": "-Xmx512m",
+  "cycles": 30,
+  "trufflecel": "b2d861b04420fa6640a98fe9a3390358fb4d76a7",
+  "archive_sha256": "1b2da24e53fe650b1138540a71b7c7a790e4051e9e02fdc1b45d7f49a73fbfa3",
+  "trials": [
+    {
+      "stock": {
+        "max_heap": "536MB",
+        "outputs_sha256": "925b536ea33644236b289e4dcc88c1e152c4eda4633219ec159972b69e807078",
+        "rss_before_gc": 600559616,
+        "rss_after_gc": 603426816,
+        "rss_after_idle": 603496448,
+        "idle_ns": 12000335080,
+        "info_elapsed_ns": 61080687,
+        "gc_count_before": 31,
+        "gc_count_after": 32,
+        "used_heap_before_gc": "86MB",
+        "used_heap_after_gc": "39MB",
+        "committed_heap_before_gc": "112MB",
+        "committed_heap_after_gc": "112MB"
+      },
+      "banda": {
+        "max_heap": "536MB",
+        "outputs_sha256": "925b536ea33644236b289e4dcc88c1e152c4eda4633219ec159972b69e807078",
+        "rss_before_gc": 208461824,
+        "rss_after_gc": 157536256,
+        "rss_after_idle": 157048832,
+        "idle_ns": 12000305113,
+        "info_elapsed_ns": 16263152,
+        "gc_count_before": 62,
+        "gc_count_after": 64,
+        "used_heap_before_gc": "61MB",
+        "used_heap_after_gc": "36MB",
+        "committed_heap_before_gc": "294MB",
+        "committed_heap_after_gc": "41MB"
+      }
+    },
+    {
+      "banda": {
+        "max_heap": "536MB",
+        "outputs_sha256": "925b536ea33644236b289e4dcc88c1e152c4eda4633219ec159972b69e807078",
+        "rss_before_gc": 192749568,
+        "rss_after_gc": 153550848,
+        "rss_after_idle": 153096192,
+        "idle_ns": 12000322191,
+        "info_elapsed_ns": 19655841,
+        "gc_count_before": 50,
+        "gc_count_after": 52,
+        "used_heap_before_gc": "69MB",
+        "used_heap_after_gc": "36MB",
+        "committed_heap_before_gc": "290MB",
+        "committed_heap_after_gc": "44MB"
+      },
+      "stock": {
+        "max_heap": "536MB",
+        "outputs_sha256": "925b536ea33644236b289e4dcc88c1e152c4eda4633219ec159972b69e807078",
+        "rss_before_gc": 516120576,
+        "rss_after_gc": 518160384,
+        "rss_after_idle": 518152192,
+        "idle_ns": 12000314062,
+        "info_elapsed_ns": 59459932,
+        "gc_count_before": 66,
+        "gc_count_after": 67,
+        "used_heap_before_gc": "58MB",
+        "used_heap_after_gc": "39MB",
+        "committed_heap_before_gc": "76MB",
+        "committed_heap_after_gc": "76MB"
+      }
+    },
+    {
+      "stock": {
+        "max_heap": "536MB",
+        "outputs_sha256": "925b536ea33644236b289e4dcc88c1e152c4eda4633219ec159972b69e807078",
+        "rss_before_gc": 580300800,
+        "rss_after_gc": 583061504,
+        "rss_after_idle": 583434240,
+        "idle_ns": 12000425302,
+        "info_elapsed_ns": 71950113,
+        "gc_count_before": 32,
+        "gc_count_after": 33,
+        "used_heap_before_gc": "90MB",
+        "used_heap_after_gc": "39MB",
+        "committed_heap_before_gc": "110MB",
+        "committed_heap_after_gc": "110MB"
+      },
+      "banda": {
+        "max_heap": "536MB",
+        "outputs_sha256": "925b536ea33644236b289e4dcc88c1e152c4eda4633219ec159972b69e807078",
+        "rss_before_gc": 195665920,
+        "rss_after_gc": 154234880,
+        "rss_after_idle": 154820608,
+        "idle_ns": 12000336687,
+        "info_elapsed_ns": 18918642,
+        "gc_count_before": 50,
+        "gc_count_after": 52,
+        "used_heap_before_gc": "70MB",
+        "used_heap_after_gc": "36MB",
+        "committed_heap_before_gc": "83MB",
+        "committed_heap_after_gc": "42MB"
+      }
+    }
+  ],
+  "stock": {
+    "version": "bazel 9.4.0",
+    "sha256": "f7d70d1e2a3d34957b5dfe9c6af5951d86067c3ae0da424bbd8418c01fad7685"
+  },
+  "banda": {
+    "version": "bazel 9.4.0-trufflestar.10",
+    "sha256": "67b679970e673e09ccd653f50ab857a16117ca044bdec1185d5213ea5e60eb93"
+  },
+  "median_hot_mib": {
+    "stock": 556.40625,
+    "banda": 147.6484375
+  }
+}

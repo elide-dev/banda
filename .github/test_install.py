@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import install  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "9.4.0-trufflestar.10"
+VERSION = "9.4.0-trufflestar.11"
 OLDER = "9.3.3-trufflestar.4"
 ASSETS = ["linux-x86_64", "linux-x86_64-musl"]
 
@@ -289,8 +289,8 @@ class SetupTest(unittest.TestCase):
         )
         for key, value in (
             ("BANDA_VERSION", "../other"),
-            ("BANDA_VERSION", "9.4.0-trufflestar.10/../v9.3.3-trufflestar.4"),
-            ("BANDA_VERSION", "9.4.0-trufflestar.10\n"),
+            ("BANDA_VERSION", "9.4.0-trufflestar.11/../v9.3.3-trufflestar.4"),
+            ("BANDA_VERSION", "9.4.0-trufflestar.11\n"),
             ("BANDA_VERSION", "9.4.0-trufflestar.6"),
             ("BANDA_VERSION", "9.4.0-trufflestar.99999"),
             ("BANDA_VERSION", "latest"),
@@ -341,7 +341,7 @@ class ReleaseTest(unittest.TestCase):
         versions = install.supported()
         self.assertEqual(
             versions,
-            ["9.4.0-trufflestar.7", "9.4.0-trufflestar.8", "9.4.0-trufflestar.9", "9.4.0-trufflestar.10"],
+            ["9.4.0-trufflestar.7", "9.4.0-trufflestar.8", "9.4.0-trufflestar.9", "9.4.0-trufflestar.10", "9.4.0-trufflestar.11"],
         )
         config = (ROOT / "action.yml").read_text()
         self.assertIn(f"    default: {versions[-1]}\n", config)

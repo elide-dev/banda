@@ -1,0 +1,12 @@
+Banda 9.4.0-trufflestar.11 39 aurora #599BFF #29B4AD #8DE1B6
+destination xdg banda BANDA_HOME
+manifest .banda-manifest
+launcher bazel
+macos arm64 base default macos>=12.0 store 79239845 4e36e847317aa858d2811aba823b10e75a6334221740c4dc4c947fd72a387770 https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/banda-darwin-arm64.zip
+contents 8 79238739 bin,share
+linux arm64 base default glibc>=2.17 store 79800219 489295ef73696ed61d83797e2c062a277fd83ddce2a659248d9d1177be21159d https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/banda-linux-arm64.zip
+contents 8 79799113 bin,share
+linux amd64 avx2 default glibc>=2.17 store 81266650 a0887c748a66d2447a00d4c2810e90e4b6e40db718933d320e0029b62c3aaef5 https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/banda-linux-x86_64.zip
+contents 8 81265544 bin,share
+linux amd64 avx2 default musl store 81260892 8ae00919f741a6033d65d7a6cf35cb5d79b4e44ff6ac7536cbbb41d6ac2f755b https://github.com/elide-dev/banda/releases/download/v9.4.0-trufflestar.11/banda-linux-x86_64-musl.zip
+contents 8 81259786 bin,share

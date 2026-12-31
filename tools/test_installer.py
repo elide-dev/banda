@@ -15,7 +15,7 @@ class InstallerTests(unittest.TestCase):
         temp = TemporaryDirectory()
         self.addCleanup(temp.cleanup)
         self.base = Path(temp.name)
-        self.tag = "v9.4.0-trufflestar.10"
+        self.tag = "v9.4.0-trufflestar.11"
         self.pins = {}
         for key in [*installer.NOTICES, *installer.TARGETS]:
             name = (

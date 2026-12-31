@@ -1,0 +1,39 @@
+diff --git a/tools/bench-build b/tools/bench-build
+index aab32a9..255d1a6 100755
+--- a/tools/bench-build
++++ b/tools/bench-build
+@@ -68,6 +68,8 @@ def release_variants(binaries, baselines):
+         "Banda, daemon": [binaries["native"]],
+         "Banda interpreter, daemon": [binaries["native"], INTERP],
+     }
++    for name in ("Banda, daemon", "Banda interpreter, daemon"):
++        variants[name].extend(["--host_jvm_args=-Xmx512m", "--host_jvm_args=-XX:ShenandoahGCHeuristics=compact"])
+     for index, path in enumerate(baselines, 1):
+         binaries[f"baseline-{index}"] = path.resolve()
+         variants[f"Baseline {index}, daemon"] = [path.resolve()]
+diff --git a/tools/bench_project.py b/tools/bench_project.py
+index 24c4e4f..dcc5121 100644
+--- a/tools/bench_project.py
++++ b/tools/bench_project.py
+@@ -152,6 +152,8 @@ def benchmark(work, args, stock_binary):
+         "--lockfile_mode=update" if args.paired else "--lockfile_mode=off",
+         "--noshow_progress",
+     ]
++    for name in ("default","interp","jit"):
++        variants[name].extend(["--host_jvm_args=-Xmx512m", "--host_jvm_args=-XX:ShenandoahGCHeuristics=compact"])
+     reference = None
+     report = {
+         "revision": REV,
+diff --git a/tools/upstream/runner.py b/tools/upstream/runner.py
+index e276efd..4c86acd 100644
+--- a/tools/upstream/runner.py
++++ b/tools/upstream/runner.py
+@@ -342,6 +342,8 @@ def trial(args, name, lane, index, *, installed=None):
+             ["/bin/sh", str(args.compare_cosmo)] if lane == "cosmo" else [str(binary)]
+         )
+         prefix.extend(["--ignore_all_rc_files", f"--output_base={base}"])
++        if lane != "stock":
++            prefix.extend(["--host_jvm_args=-Xmx512m", "--host_jvm_args=-XX:ShenandoahGCHeuristics=compact"])
+         if lane != "stock" and args.first_tier_threshold is not None:
+             prefix.append(
+                 "--host_jvm_args=-Dpolyglot.engine.FirstTierCompilationThreshold="
