@@ -228,7 +228,7 @@ checksum = "3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4"
 [[package]]
 name = "keris_core"
 version = "0.1.0"
-source = "git+https://github.com/elide-dev/keris?rev=602406145013c4c2e3f849660b76309009d653af#602406145013c4c2e3f849660b76309009d653af"
+source = "git+https://github.com/elide-dev/keris?rev=088b1083fc5c2f1f7a827d6c8482be8cda6914f1#088b1083fc5c2f1f7a827d6c8482be8cda6914f1"
 dependencies = [
  "base64ct",
  "serde",
@@ -241,7 +241,7 @@ dependencies = [
 [[package]]
 name = "keris_minter"
 version = "0.1.0"
-source = "git+https://github.com/elide-dev/keris?rev=602406145013c4c2e3f849660b76309009d653af#602406145013c4c2e3f849660b76309009d653af"
+source = "git+https://github.com/elide-dev/keris?rev=088b1083fc5c2f1f7a827d6c8482be8cda6914f1#088b1083fc5c2f1f7a827d6c8482be8cda6914f1"
 dependencies = [
  "base64ct",
  "keris_core",
