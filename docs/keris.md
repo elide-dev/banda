@@ -41,3 +41,13 @@ the corresponding public client certificate. This requires a TLS transport
 presenting that same leaf. The helper supplies metadata only. It does not install
 a TLS provider or enroll hardware. PIV and TPM 2.0 minting still need Keris CLI
 providers. Never convert device keys to software key files.
+
+## Embedding in Banda
+
+The Rust library in [auth](../auth) pins the Keris crates for native integration.
+It supplies service audiences, fresh nonces, SSH cache credentials and
+certificate-bound device token inputs. Under WSL the library delegates P-384
+signing to Keris through the Windows TPM. The embedder supplies an enrolled
+handle and a protected ML-DSA-87 signer. No Keris CLI is needed by this library.
+The published Bazel binary does not yet link it. The Python helper above is
+an independent compatibility path.
