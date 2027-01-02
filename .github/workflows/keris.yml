@@ -1,0 +1,25 @@
+name: Banda Keris library
+on:
+  pull_request:
+    paths: &inputs
+      - auth/**
+      - .github/workflows/keris.yml
+  push:
+    branches: [main]
+    paths: *inputs
+permissions:
+  contents: read
+jobs:
+  auth:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - working-directory: auth
+        run: |
+          rustup toolchain install 1.100.1 --profile minimal --component clippy,rustfmt
+          cargo +1.100.1 fmt --check
+          cargo +1.100.1 test --locked
+          cargo +1.100.1 clippy --locked --all-targets -- -D warnings

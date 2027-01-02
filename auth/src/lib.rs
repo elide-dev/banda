@@ -98,4 +98,37 @@ mod tests {
         }
         assert_ne!(nonce().unwrap(), nonce().unwrap());
     }
+
+    #[test]
+    fn hardware_profiles_and_binding() {
+        use keris_core::{Curve, EcPublicJwk, MlDsa87PublicJwk};
+        for (curve, size, alg) in [
+            (Curve::P384, 48, Algorithm::Es384MlDsa87),
+            (Curve::P256, 32, Algorithm::Es256MlDsa87),
+        ] {
+            let key = CompositePublicKey::new(
+                alg,
+                EcPublicJwk::new(curve, &vec![1; size], &vec![2; size]).unwrap(),
+                MlDsa87PublicJwk::new(&[3; 2592]).unwrap(),
+            )
+            .unwrap();
+            for hardware in [Hardware::Piv, Hardware::Tpm2, Hardware::AppleSecureEnclave] {
+                let make = |der: &[u8]| {
+                    device_input(
+                        "rbc.elide.dev",
+                        "github:123".parse().unwrap(),
+                        123,
+                        der,
+                        &key,
+                        hardware,
+                    )
+                };
+                assert!(make(&[]).is_err());
+                assert_eq!(
+                    make(&[42]).is_ok(),
+                    matches!(hardware, Hardware::AppleSecureEnclave) == (curve == Curve::P256)
+                );
+            }
+        }
+    }
 }
