@@ -1,0 +1,10 @@
+[package]
+name = "banda-keris"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+keris_core = { git = "https://github.com/elide-dev/keris", rev = "088b1083fc5c2f1f7a827d6c8482be8cda6914f1" }
+keris_minter = { git = "https://github.com/elide-dev/keris", rev = "088b1083fc5c2f1f7a827d6c8482be8cda6914f1", features = ["wsl-tpm"] }
+getrandom = { version = "0.4", features = ["std"] }
