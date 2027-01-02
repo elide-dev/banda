@@ -159,3 +159,5 @@ Banda is an experimental preview for Apple silicon, Linux x86-64 and Linux ARM64
 [Apache-2.0](LICENSE-APACHE) or [MIT](LICENSE-MIT) for original work · [Third-party notices](THIRD_PARTY.md) · [Contributing](CONTRIBUTING.md)
 
 Banda is open source and supported by the [Elide](https://elide.dev) team.
+
+[Opt-in Keris credential helper](docs/keris.md)
