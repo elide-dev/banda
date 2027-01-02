@@ -5,6 +5,18 @@ edition = "2024"
 publish = false
 
 [dependencies]
-keris_core = { git = "https://github.com/elide-dev/keris", rev = "088b1083fc5c2f1f7a827d6c8482be8cda6914f1" }
-keris_minter = { git = "https://github.com/elide-dev/keris", rev = "088b1083fc5c2f1f7a827d6c8482be8cda6914f1", features = ["wsl-tpm"] }
+keris_core = { git = "https://github.com/elide-dev/keris", rev = "ab9edb594f2163d98c4ae04775218b3ce2b0b9de" }
+keris_minter = { git = "https://github.com/elide-dev/keris", rev = "ab9edb594f2163d98c4ae04775218b3ce2b0b9de", features = ["wsl-tpm"] }
 getrandom = { version = "0.4", features = ["std"] }
+keris_verifier = { git = "https://github.com/elide-dev/keris", rev = "ab9edb594f2163d98c4ae04775218b3ce2b0b9de", features = ["es384"] }
+rustls-pki-types = { version="1",features=["std"] }
+bemo = { git="https://github.com/elide-dev/bemo",rev="bc2dd123a10e0d9121856a48a27132a67ed04bca",default-features=false,features=["rust-allocator"] }
+rustls = {version="=0.23.49",default-features=false,features=["aws-lc-rs","std"]}
+webpki-roots="1"
+tokio = {version="1",features=["io-util","rt-multi-thread","macros","net","time","process"]}
+base64ct={version="1",features=["alloc"]}
+tempfile="3"
+p384={version="0.14",features=["ecdsa"]}
+hyper = {version="1",features=["http2","server","client"]}
+hyper-util={version="0.1",features=["tokio"]}
+x509-parser="0.18"
